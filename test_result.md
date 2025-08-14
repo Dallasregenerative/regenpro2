@@ -843,10 +843,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Protocol Generation User Experience - RESOLVED"
-  stuck_tasks: []
+    - "Enhanced GPT-5 7-Section Protocol Format Testing"
+  stuck_tasks:
+    - "Enhanced GPT-5 7-Section Protocol Format Testing"
   test_all: false
-  test_priority: "validation_complete"
+  test_priority: "connectivity_investigation_required"
 
   - task: "Living Evidence Engine System"
     implemented: true
