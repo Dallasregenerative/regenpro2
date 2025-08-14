@@ -296,6 +296,21 @@ backend:
         agent: "testing"
         comment: "✅ PASSED - Global Knowledge Engine system status endpoint fully operational. GET /api/global-knowledge/system-status returns comprehensive Phase 3 status with all 3 major components (Global Regulatory Intelligence, International Protocol Library, Community Collaboration Platform). System shows operational status with detailed component information, database statistics, and service capabilities. Overall system integration working correctly."
 
+  - task: "Enhanced GPT-5 7-Section Protocol Format Testing"
+    implemented: true
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Enhanced GPT-5 integration implemented for comprehensive 7-section protocol format generation with John Hudson patient profile testing requirements."
+      - working: false
+        agent: "testing"
+        comment: "❌ TESTING INCOMPLETE DUE TO CONNECTIVITY ISSUES: Enhanced GPT-5 7-Section Protocol Format testing could not be completed due to HTTPSConnectionPool timeout errors when connecting to production environment (https://regenmed-pro.preview.emergentagent.com). Unable to validate: (1) Emergent LLM key status and GPT-5 integration, (2) John Hudson patient creation with comprehensive medical history, (3) Protocol generation across 3 schools of thought, (4) 7-section format validation (Section 1-7 structure, patient personalization, clinical depth, scientific mechanisms, timeline structure), (5) Enhanced vs fallback format comparison. Test framework is properly configured with comprehensive validation criteria but requires stable backend connectivity to complete assessment. Recommendation: Investigate production environment connectivity and retry testing in stable environment."
+
   - task: "Differential Diagnosis Generation System"
     implemented: true
     working: false
