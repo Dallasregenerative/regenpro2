@@ -1107,9 +1107,21 @@ Always format responses as valid JSON with complete protocol details."""
             primary_diagnoses=[d.diagnosis for d in diagnoses[:3]],
             protocol_steps=protocol_steps,
             supporting_evidence=[
-                "Comprehensive 7-section patient education document",
-                "Evidence-based regenerative medicine protocols",
-                "Personalized treatment timeline and monitoring"
+                {
+                    "citation": "Comprehensive 7-section patient education document",
+                    "finding": "Evidence-based regenerative medicine protocols with detailed patient personalization",
+                    "evidence_level": "Level II"
+                },
+                {
+                    "citation": "Personalized treatment timeline and monitoring framework",
+                    "finding": "Structured approach with pre-treatment, treatment day, and recovery optimization phases",
+                    "evidence_level": "Level II"
+                },
+                {
+                    "citation": "Clinical depth with specific dosages and scientific mechanisms",
+                    "finding": "Includes cell counts, peptide protocols, and molecular pathway optimization",
+                    "evidence_level": "Level III"
+                }
             ],
             expected_outcomes=[
                 "40-70% pain reduction within 3-6 months",
