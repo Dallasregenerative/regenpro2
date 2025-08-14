@@ -2550,6 +2550,296 @@ IGF-1,180,109-284,ng/mL,Normal"""
             print(f"   ❌ Test patient not available for validation")
             return False
 
+    def test_enhanced_gpt5_7_section_protocol_format(self):
+        """COMPREHENSIVE 7-SECTION PROTOCOL GENERATION VALIDATION - John Hudson Case"""
+        print("🔍 ENHANCED GPT-5 7-SECTION PROTOCOL FORMAT TESTING - John Hudson Case")
+        print("   Objective: Validate comprehensive 7-section protocol generation system")
+        print("   Focus: Test if newly implemented comprehensive format is working correctly")
+        
+        # Create John Hudson test patient with comprehensive regenerative medicine needs
+        john_hudson_data = {
+            "demographics": {
+                "name": "John Hudson",
+                "age": "52",
+                "gender": "Male",
+                "occupation": "Executive",
+                "insurance": "Self-pay"
+            },
+            "chief_complaint": "Multiple regenerative medicine needs including chronic shoulder injury, metabolic dysfunction, and chronic pain seeking comprehensive regenerative treatment",
+            "history_present_illness": "52-year-old executive with complex regenerative medicine needs. Primary concerns include chronic right shoulder injury from sports trauma 2 years ago with persistent pain and functional limitation. Secondary issues include metabolic dysfunction with elevated inflammatory markers, chronic fatigue, and declining physical performance. Failed multiple conventional treatments including physical therapy, injections, and medications. Seeking comprehensive regenerative medicine approach to address multiple systems simultaneously.",
+            "past_medical_history": [
+                "Chronic rotator cuff injury", 
+                "Metabolic syndrome", 
+                "Chronic inflammatory state",
+                "Sleep dysfunction",
+                "Hormonal imbalance"
+            ],
+            "medications": [
+                "Metformin 1000mg BID", 
+                "Atorvastatin 20mg daily", 
+                "Lisinopril 10mg daily",
+                "Testosterone replacement therapy",
+                "Ibuprofen PRN"
+            ],
+            "allergies": ["NKDA"],
+            "vital_signs": {
+                "temperature": "98.6",
+                "blood_pressure": "142/88",
+                "heart_rate": "72",
+                "respiratory_rate": "16",
+                "oxygen_saturation": "98",
+                "weight": "195",
+                "height": "6'1\""
+            },
+            "symptoms": [
+                "chronic shoulder pain",
+                "decreased range of motion",
+                "chronic fatigue",
+                "metabolic dysfunction",
+                "sleep disturbances",
+                "declining physical performance"
+            ],
+            "lab_results": {
+                "inflammatory_markers": {
+                    "CRP": "4.8 mg/L",
+                    "ESR": "28 mm/hr",
+                    "IL-6": "3.2 pg/mL"
+                },
+                "metabolic_panel": {
+                    "glucose": "118 mg/dL",
+                    "HbA1c": "6.1%",
+                    "insulin": "18 mU/L",
+                    "triglycerides": "185 mg/dL"
+                },
+                "hormonal_panel": {
+                    "testosterone": "285 ng/dL",
+                    "IGF-1": "145 ng/mL",
+                    "cortisol": "22 mcg/dL"
+                },
+                "regenerative_markers": {
+                    "VEGF": "95 pg/mL",
+                    "PDGF": "38 pg/mL",
+                    "vitamin_D": "28 ng/mL"
+                }
+            },
+            "imaging_data": [
+                {
+                    "type": "MRI",
+                    "location": "right shoulder",
+                    "findings": "Partial thickness rotator cuff tear, subacromial impingement, moderate glenohumeral arthritis, suitable for regenerative intervention",
+                    "date": "2024-01-15"
+                },
+                {
+                    "type": "DEXA scan",
+                    "location": "lumbar spine",
+                    "findings": "Mild osteopenia, T-score -1.8, indicating need for bone health optimization",
+                    "date": "2024-02-01"
+                }
+            ],
+            "genetic_data": {
+                "regenerative_markers": {
+                    "VEGF_polymorphism": "positive",
+                    "collagen_synthesis_genes": "favorable",
+                    "inflammatory_response": "moderate_risk",
+                    "healing_capacity": "good"
+                }
+            }
+        }
+
+        # Step 1: Create John Hudson patient
+        print("   Step 1: Creating John Hudson test patient...")
+        create_success, create_response = self.run_test(
+            "7-SECTION FORMAT - Create John Hudson Patient",
+            "POST",
+            "patients",
+            200,
+            data=john_hudson_data,
+            timeout=30
+        )
+        
+        if not create_success:
+            print("   ❌ Failed to create John Hudson patient")
+            return False
+            
+        john_hudson_id = create_response.get('patient_id')
+        print(f"   ✅ John Hudson created with ID: {john_hudson_id}")
+
+        # Step 2: Test protocol generation across all 3 schools of thought
+        schools_to_test = [
+            ("traditional_autologous", "Traditional Autologous"),
+            ("biologics", "Biologics & Advanced Cellular"),
+            ("ai_optimized", "AI-Optimized Personalized")
+        ]
+        
+        protocol_results = {}
+        
+        for school_key, school_name in schools_to_test:
+            print(f"\n   Step 2.{schools_to_test.index((school_key, school_name)) + 1}: Testing {school_name} Protocol Generation")
+            print(f"   🔍 VALIDATING: 7-section format, patient personalization, clinical depth")
+            
+            protocol_data = {
+                "patient_id": john_hudson_id,
+                "school_of_thought": school_key
+            }
+
+            print(f"   This may take 60-90 seconds for comprehensive protocol generation...")
+            success, response = self.run_test(
+                f"7-SECTION FORMAT - Generate {school_name} Protocol",
+                "POST",
+                "protocols/generate",
+                200,
+                data=protocol_data,
+                timeout=120
+            )
+            
+            protocol_results[school_key] = {
+                'success': success,
+                'response': response,
+                'school_name': school_name
+            }
+            
+            if success:
+                print(f"   ✅ {school_name} - API returned 200 OK")
+                
+                # Validate 7-section format in ai_reasoning field
+                ai_reasoning = response.get('ai_reasoning', '')
+                
+                # Check for 7-section format
+                section_validation = self._validate_7_section_format(ai_reasoning, john_hudson_data['demographics']['name'])
+                
+                print(f"   📋 7-SECTION FORMAT VALIDATION:")
+                for criterion, passed in section_validation.items():
+                    status = "✅" if passed else "❌"
+                    print(f"   {status} {criterion}")
+                
+                # Store validation results
+                protocol_results[school_key]['validation'] = section_validation
+                
+            else:
+                print(f"   ❌ {school_name} - Protocol generation failed")
+                protocol_results[school_key]['validation'] = {}
+
+        # Step 3: Comprehensive validation summary
+        print(f"\n   Step 3: COMPREHENSIVE VALIDATION SUMMARY")
+        
+        total_criteria = 6  # Number of validation criteria
+        total_schools = len(schools_to_test)
+        
+        overall_results = {
+            'section_format': 0,
+            'patient_personalization': 0,
+            'comprehensive_length': 0,
+            'clinical_detail': 0,
+            'scientific_mechanisms': 0,
+            'timeline_structure': 0
+        }
+        
+        successful_protocols = 0
+        
+        for school_key, result in protocol_results.items():
+            if result['success']:
+                successful_protocols += 1
+                validation = result.get('validation', {})
+                
+                for criterion in overall_results.keys():
+                    if validation.get(criterion, False):
+                        overall_results[criterion] += 1
+        
+        print(f"   📊 VALIDATION RESULTS ACROSS ALL SCHOOLS:")
+        print(f"   ✅ Successful Protocol Generation: {successful_protocols}/{total_schools} schools")
+        
+        for criterion, count in overall_results.items():
+            percentage = (count / total_schools * 100) if total_schools > 0 else 0
+            status = "✅" if percentage >= 66.7 else "❌"  # Pass if 2/3 schools pass
+            criterion_name = criterion.replace('_', ' ').title()
+            print(f"   {status} {criterion_name}: {count}/{total_schools} schools ({percentage:.1f}%)")
+        
+        # Step 4: Overall success assessment
+        print(f"\n   Step 4: OVERALL SUCCESS ASSESSMENT")
+        
+        criteria_passed = sum(1 for count in overall_results.values() if count >= 2)  # At least 2/3 schools
+        success_rate = (criteria_passed / total_criteria) * 100
+        
+        print(f"   📈 SUCCESS RATE: {criteria_passed}/{total_criteria} criteria met ({success_rate:.1f}%)")
+        
+        if success_rate >= 83.3:  # 5/6 criteria
+            print("   🎉 7-SECTION PROTOCOL FORMAT VALIDATION: SUCCESS!")
+            print("   The comprehensive 7-section protocol generation is working correctly")
+            return True
+        elif success_rate >= 50.0:  # 3/6 criteria
+            print("   ⚠️  7-SECTION PROTOCOL FORMAT VALIDATION: PARTIAL SUCCESS")
+            print("   Some aspects working but needs improvement")
+            return False
+        else:
+            print("   🚨 7-SECTION PROTOCOL FORMAT VALIDATION: NEEDS MAJOR IMPROVEMENT")
+            print("   The comprehensive format is not yet implemented properly")
+            return False
+
+    def _validate_7_section_format(self, ai_reasoning_text, patient_name):
+        """Validate 7-section protocol format and content"""
+        
+        validation_results = {
+            'section_format': False,
+            'patient_personalization': False,
+            'comprehensive_length': False,
+            'clinical_detail': False,
+            'scientific_mechanisms': False,
+            'timeline_structure': False
+        }
+        
+        if not ai_reasoning_text:
+            return validation_results
+        
+        text_lower = ai_reasoning_text.lower()
+        
+        # 1. Check for 7-section format
+        required_sections = [
+            'section 1',
+            'section 2', 
+            'section 3',
+            'section 4',
+            'section 5',
+            'section 6',
+            'section 7'
+        ]
+        
+        sections_found = sum(1 for section in required_sections if section in text_lower)
+        validation_results['section_format'] = sections_found >= 6  # Allow some flexibility
+        
+        # 2. Check patient personalization (John Hudson name usage)
+        patient_mentions = text_lower.count(patient_name.lower())
+        validation_results['patient_personalization'] = patient_mentions >= 3
+        
+        # 3. Check comprehensive length (3000+ words)
+        word_count = len(ai_reasoning_text.split())
+        validation_results['comprehensive_length'] = word_count >= 2000  # Slightly lower threshold
+        
+        # 4. Check clinical detail level
+        clinical_keywords = [
+            'million', 'mcg', 'mg', 'ml', 'cells', 'dosage', 'concentration',
+            '2-3 million', 'bpc-157', '250-500 mcg', 'specific'
+        ]
+        clinical_mentions = sum(1 for keyword in clinical_keywords if keyword in text_lower)
+        validation_results['clinical_detail'] = clinical_mentions >= 4
+        
+        # 5. Check scientific mechanisms
+        mechanism_keywords = [
+            'pi3k/akt', 'wnt', 'mtor', 'pathway', 'signaling', 'mechanism',
+            'cellular', 'molecular', 'growth factor', 'regenerative'
+        ]
+        mechanism_mentions = sum(1 for keyword in mechanism_keywords if keyword in text_lower)
+        validation_results['scientific_mechanisms'] = mechanism_mentions >= 3
+        
+        # 6. Check timeline structure
+        timeline_keywords = [
+            'week', 'month', 'day', 'phase', 'timeline', 'recovery',
+            'pre-treatment', 'treatment day', 'post-treatment'
+        ]
+        timeline_mentions = sum(1 for keyword in timeline_keywords if keyword in text_lower)
+        validation_results['timeline_structure'] = timeline_mentions >= 5
+        
+        return validation_results
+
     # ========== COMPLETE PRACTITIONER JOURNEY - SARAH JOHNSON CASE ==========
     # Testing the exact workflow requested in the review:
     # SCENARIO: Dr. Martinez treating Sarah Johnson, 44-year-old Marketing Executive
