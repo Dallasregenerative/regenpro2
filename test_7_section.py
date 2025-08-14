@@ -7,7 +7,7 @@ import sys
 def test_7_section_protocol():
     """Test the enhanced 7-section protocol generation system"""
     
-    base_url = "https://a5405ec9-bfc7-45f4-af6d-6fb1a12b2148.preview.emergentagent.com"
+    base_url = "https://regenmed-pro.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     headers = {
         'Content-Type': 'application/json',
