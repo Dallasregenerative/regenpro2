@@ -55,7 +55,10 @@ import {
   Settings,
   CloudDownload,
   Scan,
-  ChevronDown
+  ChevronDown,
+  MessageCircle,
+  Send,
+  X
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
