@@ -121,7 +121,7 @@ function App() {
   const [selectedSchool, setSelectedSchool] = useState("ai_optimized");
   const [advancedSystemStatus, setAdvancedSystemStatus] = useState(null);
   const [literatureUpdates, setLiteratureUpdates] = useState(null);
-  const [outcomePredictiion, setOutcomePrediction] = useState(null);
+  const [outcomePrediction, setOutcomePrediction] = useState(null);
   const [federatedLearningStatus, setFederatedLearningStatus] = useState(null);
   const [uploadedFiles, setUploadedFiles] = useState([]);
   const [isUploading, setIsUploading] = useState(false);
