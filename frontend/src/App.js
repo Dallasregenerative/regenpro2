@@ -602,7 +602,7 @@ function App() {
               <Dna className="h-6 w-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-900">RegenMed AI Pro</h1>
+              <h1 className="text-xl font-bold text-slate-900">RegenPro.ai</h1>
               <p className="text-sm text-slate-600">Regenerative Medicine Clinical Decision Support</p>
             </div>
           </div>
