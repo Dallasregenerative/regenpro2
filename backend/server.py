@@ -4324,7 +4324,7 @@ async def get_advanced_system_status():
 # API Endpoints
 @api_router.get("/")
 async def root():
-    return {"message": "RegenMed AI Pro - Advanced Regenerative Medicine Platform v2.0"}
+    return {"message": "RegenPro.ai - Advanced Regenerative Medicine Platform v2.0"}
 
 @api_router.get("/health")
 async def health_check():
