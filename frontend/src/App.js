@@ -2146,7 +2146,7 @@ function App() {
                               <div className="bg-blue-50 p-4 rounded-lg">
                                 <h4 className="font-semibold text-blue-800 mb-3">ML-Generated Recommendations:</h4>
                                 <ul className="space-y-2">
-                                  {outcomePredictiion.recommendations.map((rec, i) => (
+                                  {outcomePrediction.recommendations.map((rec, i) => (
                                     <li key={i} className="flex items-start gap-2 text-blue-700">
                                       <CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
                                       <span className="text-sm">{rec}</span>
