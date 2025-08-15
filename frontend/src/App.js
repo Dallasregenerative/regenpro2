@@ -2080,7 +2080,7 @@ function App() {
                             </div>
 
                             {/* Timeline Breakdown */}
-                            {outcomePredictiion.predictions.expected_timeline?.category_probabilities && (
+                            {outcomePrediction.predictions.expected_timeline?.category_probabilities && (
                               <div className="space-y-3">
                                 <h4 className="font-semibold">Response Timeline Probabilities:</h4>
                                 {Object.entries(outcomePredictiion.predictions.expected_timeline.category_probabilities).map(([category, probability]) => (
