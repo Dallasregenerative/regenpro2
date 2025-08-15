@@ -2083,7 +2083,7 @@ function App() {
                             {outcomePrediction.predictions.expected_timeline?.category_probabilities && (
                               <div className="space-y-3">
                                 <h4 className="font-semibold">Response Timeline Probabilities:</h4>
-                                {Object.entries(outcomePredictiion.predictions.expected_timeline.category_probabilities).map(([category, probability]) => (
+                                {Object.entries(outcomePrediction.predictions.expected_timeline.category_probabilities).map(([category, probability]) => (
                                   <div key={category} className="flex items-center justify-between">
                                     <span className="text-sm capitalize">{category}</span>
                                     <div className="flex items-center gap-2">
