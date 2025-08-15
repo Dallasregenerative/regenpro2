@@ -2101,7 +2101,7 @@ function App() {
                             )}
 
                             {/* Risk Assessment */}
-                            {outcomePredictiion.risk_assessment && (
+                            {outcomePrediction.risk_assessment && (
                               <div className="space-y-3">
                                 <h4 className="font-semibold">Risk Assessment:</h4>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
