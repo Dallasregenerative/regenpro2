@@ -575,7 +575,7 @@ function App() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
-                  RegenMed AI Pro
+                  RegenPro.ai
                 </h1>
                 <p className="text-sm text-slate-600">Advanced Regenerative Medicine Knowledge Platform</p>
               </div>
