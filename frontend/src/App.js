@@ -2034,7 +2034,7 @@ function App() {
                       )}
 
                       {/* Prediction Results */}
-                      {outcomePredictiion && (
+                      {outcomePrediction && (
                         <Card className="bg-gradient-to-br from-purple-50 to-indigo-50 border-purple-200">
                           <CardHeader>
                             <CardTitle className="flex items-center gap-2 text-purple-800">
