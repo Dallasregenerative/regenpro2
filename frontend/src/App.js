@@ -127,6 +127,19 @@ function App() {
   const [isUploading, setIsUploading] = useState(false);
   const [comprehensiveAnalysis, setComprehensiveAnalysis] = useState(null);
   
+  // Dr. Regenabot Chat State
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatMessages, setChatMessages] = useState([
+    {
+      id: 1,
+      sender: 'dr-regenabot',
+      message: "👋 Hi! I'm Dr. Regenabot, your AI Regenerative Medicine expert. I can help you understand regenerative therapies, interpret lab results, analyze patient cases, and discuss treatment protocols. What would you like to know?",
+      timestamp: new Date()
+    }
+  ]);
+  const [chatInput, setChatInput] = useState('');
+  const [chatLoading, setChatLoading] = useState(false);
+  
   // File upload state
   const [fileUpload, setFileUpload] = useState({
     uploading: false,
