@@ -2142,7 +2142,7 @@ function App() {
                             )}
 
                             {/* AI Recommendations */}
-                            {outcomePredictiion.recommendations && (
+                            {outcomePrediction.recommendations && (
                               <div className="bg-blue-50 p-4 rounded-lg">
                                 <h4 className="font-semibold text-blue-800 mb-3">ML-Generated Recommendations:</h4>
                                 <ul className="space-y-2">
