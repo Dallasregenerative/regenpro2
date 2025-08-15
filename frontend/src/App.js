@@ -2049,7 +2049,7 @@ function App() {
                                 <CardContent className="pt-6">
                                   <div className="text-center">
                                     <div className="text-3xl font-bold text-green-600 mb-2">
-                                      {Math.round(outcomePredictiion.predictions.success_probability * 100)}%
+                                      {Math.round(outcomePrediction.predictions.success_probability * 100)}%
                                     </div>
                                     <p className="text-sm text-slate-600">Success Probability</p>
                                   </div>
