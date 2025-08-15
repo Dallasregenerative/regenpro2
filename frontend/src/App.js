@@ -2127,7 +2127,7 @@ function App() {
                                     </div>
                                   )}
                                   
-                                  {outcomePredictiion.risk_assessment.high_risk?.length > 0 && (
+                                  {outcomePrediction.risk_assessment.high_risk?.length > 0 && (
                                     <div className="bg-red-50 p-3 rounded-lg">
                                       <h5 className="font-medium text-red-800 mb-2">High Risk Factors</h5>
                                       <ul className="text-sm text-red-700 space-y-1">
