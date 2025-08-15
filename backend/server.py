@@ -6178,53 +6178,124 @@ async def chat_with_regenabot(
         
         # Use Emergent LLM for chat response
         if EMERGENT_LLM_KEY:
-            from emergentintegrations import LLM
-            
-            # Build context-aware prompt for Dr. Regenabot
-            system_prompt = """You are Dr. Regenabot, an expert AI assistant specializing in regenerative medicine. You have deep knowledge of stem cell therapies, PRP protocols, exosome therapy, peptide therapy, growth factors, tissue engineering, lab interpretation, patient selection criteria, and clinical outcomes.
+            try:
+                from emergentintegrations import LLM
+                
+                # Build context-aware prompt for Dr. Regenabot
+                system_prompt = """You are Dr. Regenabot, an expert AI assistant specializing in regenerative medicine. You have deep knowledge of stem cell therapies, PRP protocols, exosome therapy, peptide therapy, growth factors, tissue engineering, lab interpretation, patient selection criteria, and clinical outcomes.
 
 Guidelines: Be professional yet conversational, provide evidence-based information, include specific dosages and protocols when appropriate, always recommend consulting qualified practitioners, and include safety considerations."""
 
-            user_prompt = f"Question: {message}"
-            
-            # Add patient context if available
-            if patient_context:
-                patient_info = f"""
+                user_prompt = f"Question: {message}"
+                
+                # Add patient context if available
+                if patient_context:
+                    patient_info = f"""
 Patient Context:
 - Name: {patient_context.get('demographics', {}).get('name', 'Patient')}
 - Age: {patient_context.get('demographics', {}).get('age', 'N/A')}
 - Gender: {patient_context.get('demographics', {}).get('gender', 'N/A')}
 - Chief Complaint: {patient_context.get('chief_complaint', 'Not provided')}
 """
-                user_prompt = f"{patient_info}\n{user_prompt}"
+                    user_prompt = f"{patient_info}\n{user_prompt}"
 
-            llm = LLM(api_key=EMERGENT_LLM_KEY)
-            
-            response = llm.complete(
-                model="gpt-5",
-                prompt=f"{system_prompt}\n\n{user_prompt}",
-                max_tokens=800,
-                temperature=0.7
-            )
-            
-            bot_response = response.get('choices', [{}])[0].get('text', '').strip()
-            
-            if not bot_response:
-                bot_response = "I apologize, but I'm having trouble processing your question right now. Could you please rephrase it or try asking about a specific regenerative medicine topic?"
+                llm = LLM(api_key=EMERGENT_LLM_KEY)
                 
-        else:
-            # Fallback response when no LLM available
-            bot_response = """👋 Hello! I'm Dr. Regenabot, your AI regenerative medicine expert.
+                response = llm.complete(
+                    model="gpt-5",
+                    prompt=f"{system_prompt}\n\n{user_prompt}",
+                    max_tokens=800,
+                    temperature=0.7
+                )
+                
+                bot_response = response.get('choices', [{}])[0].get('text', '').strip()
+                
+                if not bot_response:
+                    raise Exception("Empty response from LLM")
+                    
+            except Exception as llm_error:
+                # If LLM fails, use fallback response
+                message_lower = message.lower()
+                
+                if any(keyword in message_lower for keyword in ['prp', 'platelet', 'plasma']):
+                    bot_response = """🩸 **PRP Therapy Overview:**
+
+**What is PRP?**
+Platelet-Rich Plasma (PRP) is a concentration of platelets and growth factors from your own blood that promotes healing and tissue regeneration.
+
+**Common Protocols:**
+- Standard concentration: 3-5ml per injection site
+- Platelet concentration: 4-8x baseline levels
+- Treatment series: 1-3 injections, 4-6 weeks apart
+
+**Best Applications:**
+- Osteoarthritis (knee, hip, shoulder)
+- Tendinopathies (tennis elbow, Achilles tendon)
+- Hair restoration and cosmetic applications
+- Wound healing and soft tissue injuries
+
+**How it works:**
+PRP releases growth factors (PDGF, TGF-β, IGF-1) that stimulate tissue repair, reduce inflammation, and promote angiogenesis.
+
+**Patient Selection:**
+✅ Good candidates: Active patients, mild-moderate arthritis
+❌ Avoid: Active infection, malignancy, severe coagulopathy
+
+Would you like specific PRP protocols for any particular condition?"""
+
+                elif any(keyword in message_lower for keyword in ['stem cell', 'msc', 'mesenchymal']):
+                    bot_response = """🧬 **Stem Cell Therapy Overview:**
+
+**Mesenchymal Stem Cells (MSCs)** are the most common type used in regenerative medicine.
+
+**Common Sources:**
+- **Bone Marrow**: Gold standard, proven safety record
+- **Adipose Tissue**: Higher yield, easier collection
+- **Wharton's Jelly**: Youngest cells, high potency
+
+**Typical Dosing:**
+- Joint injections: 25-100 million cells
+- IV systemic delivery: 1-2 million cells/kg
+- Multiple treatments often needed for optimal results
+
+**Mechanisms of Action:**
+- Differentiate into cartilage, bone, tendon cells
+- Release anti-inflammatory cytokines
+- Promote tissue repair through paracrine signaling
+- Modulate immune system response
+
+**Clinical Applications:**
+- Orthopedic conditions (arthritis, tendinopathy)
+- Autoimmune disorders
+- Cardiovascular disease
+- Anti-aging and wellness protocols
+
+What specific MSC application are you interested in discussing?"""
+
+                else:
+                    bot_response = f"""👋 Hello! I'm Dr. Regenabot, your AI regenerative medicine expert.
 
 I can help you with:
-🧬 **Stem Cell Therapies** - MSCs, iPSCs, protocols
-🩸 **PRP Treatment** - Preparation, dosing, applications  
-📦 **Exosome Therapy** - Protocols and clinical use
-💊 **Peptide Therapy** - Regenerative applications
-📊 **Lab Interpretation** - Biomarkers, testing panels
-📋 **Protocol Development** - Evidence-based treatments
 
-What would you like to explore? Feel free to ask specific questions about regenerative medicine treatments, protocols, or patient cases!"""
+🧬 **Stem Cell Therapies** - MSCs, protocols, patient selection
+🩸 **PRP Treatment** - Preparation, dosing, clinical applications  
+📦 **Exosome Therapy** - Protocols and therapeutic use
+💊 **Peptide Therapy** - BPC-157, TB-500, growth hormone peptides
+📊 **Lab Interpretation** - Inflammatory markers, growth factors
+📋 **Protocol Development** - Evidence-based treatment plans
+⚡ **Patient Assessment** - Selection criteria, contraindications
+
+You asked: "{message}"
+
+Could you be more specific about what aspect of regenerative medicine you'd like to discuss? For example:
+- Specific treatment protocols
+- Patient selection criteria  
+- Dosing and administration
+- Expected outcomes and timelines
+- Safety considerations"""
+                
+        else:
+            bot_response = "I'm currently unable to access my AI capabilities. Please contact support for assistance with regenerative medicine questions."
         
         # Log the chat interaction
         await db.chat_log.insert_one({
