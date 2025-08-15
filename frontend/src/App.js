@@ -2195,6 +2195,26 @@ function App() {
 
           {/* Advanced Imaging AI Tab */}
           <TabsContent value="imaging-ai" className="space-y-6">
+            {/* Patient Context Display */}
+            {selectedPatient && (
+              <Card className="shadow-lg border-0 bg-gradient-to-r from-purple-50 to-pink-50">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <User className="h-5 w-5 text-purple-600" />
+                    Imaging Analysis for: {selectedPatient.demographics?.name || 'Patient'}
+                  </CardTitle>
+                  <CardDescription>
+                    <div className="flex gap-4 text-sm">
+                      <span>Age: {selectedPatient.demographics?.age || 'N/A'}</span>
+                      <span>Gender: {selectedPatient.demographics?.gender || 'N/A'}</span>
+                      <span>Patient ID: {selectedPatient.patient_id?.substring(0, 8)}...</span>
+                    </div>
+                    <p className="mt-2 text-sm">Upload and analyze medical images for this patient's regenerative medicine evaluation</p>
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            )}
+
             <Card className="shadow-lg border-0 bg-white/70 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
