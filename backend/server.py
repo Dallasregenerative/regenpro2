@@ -6161,6 +6161,89 @@ async def get_global_knowledge_status(
         logger.error(f"Global knowledge status error: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Failed to get status: {str(e)}")
 
+# Dr. Regenabot Chat Endpoint
+@api_router.post("/chat/regenabot")
+async def chat_with_regenabot(
+    chat_request: dict,
+    practitioner: Practitioner = Depends(get_current_practitioner)
+):
+    """Chat with Dr. Regenabot - AI Regenerative Medicine Expert"""
+    
+    try:
+        message = chat_request.get('message', '')
+        patient_context = chat_request.get('context')
+        
+        if not message.strip():
+            raise HTTPException(status_code=400, detail="Message cannot be empty")
+        
+        # Use Emergent LLM for chat response
+        if EMERGENT_LLM_KEY:
+            from emergentintegrations import LLM
+            
+            # Build context-aware prompt for Dr. Regenabot
+            system_prompt = """You are Dr. Regenabot, an expert AI assistant specializing in regenerative medicine. You have deep knowledge of stem cell therapies, PRP protocols, exosome therapy, peptide therapy, growth factors, tissue engineering, lab interpretation, patient selection criteria, and clinical outcomes.
+
+Guidelines: Be professional yet conversational, provide evidence-based information, include specific dosages and protocols when appropriate, always recommend consulting qualified practitioners, and include safety considerations."""
+
+            user_prompt = f"Question: {message}"
+            
+            # Add patient context if available
+            if patient_context:
+                patient_info = f"""
+Patient Context:
+- Name: {patient_context.get('demographics', {}).get('name', 'Patient')}
+- Age: {patient_context.get('demographics', {}).get('age', 'N/A')}
+- Gender: {patient_context.get('demographics', {}).get('gender', 'N/A')}
+- Chief Complaint: {patient_context.get('chief_complaint', 'Not provided')}
+"""
+                user_prompt = f"{patient_info}\n{user_prompt}"
+
+            llm = LLM(api_key=EMERGENT_LLM_KEY)
+            
+            response = llm.complete(
+                model="gpt-5",
+                prompt=f"{system_prompt}\n\n{user_prompt}",
+                max_tokens=800,
+                temperature=0.7
+            )
+            
+            bot_response = response.get('choices', [{}])[0].get('text', '').strip()
+            
+            if not bot_response:
+                bot_response = "I apologize, but I'm having trouble processing your question right now. Could you please rephrase it or try asking about a specific regenerative medicine topic?"
+                
+        else:
+            # Fallback response when no LLM available
+            bot_response = """👋 Hello! I'm Dr. Regenabot, your AI regenerative medicine expert.
+
+I can help you with:
+🧬 **Stem Cell Therapies** - MSCs, iPSCs, protocols
+🩸 **PRP Treatment** - Preparation, dosing, applications  
+📦 **Exosome Therapy** - Protocols and clinical use
+💊 **Peptide Therapy** - Regenerative applications
+📊 **Lab Interpretation** - Biomarkers, testing panels
+📋 **Protocol Development** - Evidence-based treatments
+
+What would you like to explore? Feel free to ask specific questions about regenerative medicine treatments, protocols, or patient cases!"""
+        
+        # Log the chat interaction
+        await db.chat_log.insert_one({
+            "timestamp": datetime.utcnow(),
+            "practitioner_id": practitioner.id,
+            "message": message,
+            "response": bot_response,
+            "patient_context": patient_context,
+            "agent": "dr-regenabot"
+        })
+        
+        return {"response": bot_response}
+    
+    except Exception as e:
+        # Return a helpful fallback response instead of an error
+        fallback_response = "I'm experiencing some technical difficulties right now. However, I'd be happy to help you with regenerative medicine questions! You can ask me about stem cell therapies, PRP protocols, patient selection criteria, or any other regenerative medicine topics. Please try your question again."
+        
+        return {"response": fallback_response}
+
 # Include router in main app
 app.include_router(api_router)
 
