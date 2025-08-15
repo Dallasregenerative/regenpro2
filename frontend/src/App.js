@@ -2060,7 +2060,7 @@ function App() {
                                 <CardContent className="pt-6">
                                   <div className="text-center">
                                     <div className="text-lg font-bold text-blue-600 mb-2">
-                                      {outcomePredictiion.predictions.expected_timeline?.most_likely || "4-8 weeks"}
+                                      {outcomePrediction.predictions.expected_timeline?.most_likely || "4-8 weeks"}
                                     </div>
                                     <p className="text-sm text-slate-600">Expected Response Time</p>
                                   </div>
