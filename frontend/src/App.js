@@ -592,7 +592,7 @@ function App() {
     setChatLoading(true);
     
     try {
-      const response = await fetch(`${backendUrl}/api/chat/regenabot`, {
+      const response = await fetch(`${API}/chat/regenabot`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
