@@ -58,7 +58,7 @@ OPENAI_BASE_URL = "https://api.openai.com/v1"
 security = HTTPBearer()
 
 # Create the main app
-app = FastAPI(title="RegenMed AI Pro - Advanced Regenerative Medicine Platform", version="2.0.0")
+app = FastAPI(title="RegenPro.ai - Advanced Regenerative Medicine Platform", version="2.0.0")
 api_router = APIRouter(prefix="/api")
 
 # Enums and Models
