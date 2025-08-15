@@ -2120,7 +2120,7 @@ function App() {
                                     <div className="bg-yellow-50 p-3 rounded-lg">
                                       <h5 className="font-medium text-yellow-800 mb-2">Moderate Risk Factors</h5>
                                       <ul className="text-sm text-yellow-700 space-y-1">
-                                        {outcomePredictiion.risk_assessment.moderate_risk.map((risk, i) => (
+                                        {outcomePrediction.risk_assessment.moderate_risk.map((risk, i) => (
                                           <li key={i}>• {risk}</li>
                                         ))}
                                       </ul>
