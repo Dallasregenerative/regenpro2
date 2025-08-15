@@ -1965,6 +1965,24 @@ function App() {
           <TabsContent value="outcome-prediction" className="space-y-6">
             {selectedPatient ? (
               <>
+                {/* Patient Context Display */}
+                <Card className="shadow-lg border-0 bg-gradient-to-r from-blue-50 to-indigo-50">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <User className="h-5 w-5 text-indigo-600" />
+                      Selected Patient: {selectedPatient.demographics?.name || 'Patient'}
+                    </CardTitle>
+                    <CardDescription>
+                      <div className="flex gap-4 text-sm">
+                        <span>Age: {selectedPatient.demographics?.age || 'N/A'}</span>
+                        <span>Gender: {selectedPatient.demographics?.gender || 'N/A'}</span>
+                        <span>ID: {selectedPatient.patient_id?.substring(0, 8)}...</span>
+                      </div>
+                      <p className="mt-2 text-sm">{selectedPatient.chief_complaint || 'No chief complaint provided'}</p>
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+
                 <Card className="shadow-lg border-0 bg-white/70 backdrop-blur-sm">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
