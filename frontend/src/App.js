@@ -2039,7 +2039,7 @@ function App() {
                           <CardHeader>
                             <CardTitle className="flex items-center gap-2 text-purple-800">
                               <Cpu className="h-6 w-6" />
-                              ML Prediction Results - {outcomePredictiion.therapy}
+                              ML Prediction Results - {outcomePrediction.therapy}
                             </CardTitle>
                           </CardHeader>
                           <CardContent className="space-y-6">
