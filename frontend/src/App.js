@@ -2071,7 +2071,7 @@ function App() {
                                 <CardContent className="pt-6">
                                   <div className="text-center">
                                     <div className="text-lg font-bold text-purple-600 mb-2">
-                                      v{outcomePredictiion.model_version}
+                                      v{outcomePrediction.model_version}
                                     </div>
                                     <p className="text-sm text-slate-600">Model Version</p>
                                   </div>
