@@ -2105,7 +2105,7 @@ function App() {
                               <div className="space-y-3">
                                 <h4 className="font-semibold">Risk Assessment:</h4>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                  {outcomePredictiion.risk_assessment.low_risk?.length > 0 && (
+                                  {outcomePrediction.risk_assessment.low_risk?.length > 0 && (
                                     <div className="bg-green-50 p-3 rounded-lg">
                                       <h5 className="font-medium text-green-800 mb-2">Low Risk Factors</h5>
                                       <ul className="text-sm text-green-700 space-y-1">
