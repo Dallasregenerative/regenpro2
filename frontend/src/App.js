@@ -667,9 +667,14 @@ function App() {
                 <Activity className="h-4 w-4 mr-2" />
                 AI Systems Active
               </Badge>
-              <Badge variant="outline" className="px-3 py-1">
-                Dr. Regenerative Medicine
-              </Badge>
+              <Button 
+                onClick={() => setChatOpen(true)}
+                variant="outline" 
+                className="px-3 py-1 hover:bg-blue-50 hover:border-blue-300 transition-colors"
+              >
+                <MessageCircle className="h-4 w-4 mr-2" />
+                Dr. Regenabot
+              </Button>
             </div>
           </div>
         </div>
