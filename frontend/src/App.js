@@ -2319,14 +2319,35 @@ function App() {
                     <p className="text-slate-600 mb-4">
                       Drag and drop DICOM files or click to browse
                     </p>
-                    <Button className="bg-indigo-600 hover:bg-indigo-700">
+                    <Button 
+                      className="bg-indigo-600 hover:bg-indigo-700"
+                      disabled={!selectedPatient}
+                    >
                       <Upload className="mr-2 h-4 w-4" />
                       Select DICOM Files
                     </Button>
+                    {!selectedPatient && (
+                      <p className="text-sm text-amber-600 mt-3 font-medium">
+                        ⚠️ Select a patient first to upload imaging files
+                      </p>
+                    )}
                   </CardContent>
                 </Card>
               </CardContent>
             </Card>
+
+            {/* No Patient Selected State */}
+            {!selectedPatient && (
+              <Card className="shadow-lg border-0 bg-white/70 backdrop-blur-sm">
+                <CardContent className="text-center py-12">
+                  <Image className="h-16 w-16 mx-auto text-slate-400 mb-4" />
+                  <h3 className="text-xl font-semibold mb-2">No Patient Selected</h3>
+                  <p className="text-slate-600">
+                    Please select a patient from Patient Records before uploading imaging files.
+                  </p>
+                </CardContent>
+              </Card>
+            )}
           </TabsContent>
 
           {/* Literature Integration Tab */}
