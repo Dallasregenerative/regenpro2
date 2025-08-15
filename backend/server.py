@@ -6241,7 +6241,7 @@ Patient Context:
             llm = LLM(api_key=EMERGENT_LLM_KEY)
             
             response = llm.complete(
-                model="gpt-4",  # Using GPT-4 for more conversational responses
+                model="gpt-5",  # Using GPT-5 for consistency with the platform
                 prompt=f"{system_prompt}\n\n{user_prompt}",
                 max_tokens=800,
                 temperature=0.7
