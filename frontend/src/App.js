@@ -575,6 +575,75 @@ function App() {
       default: return <TestTube className="h-4 w-4 text-gray-500" />;
     }
   };
+  
+  // Dr. Regenabot Chat Functions
+  const handleChatSend = async () => {
+    if (!chatInput.trim()) return;
+    
+    const userMessage = {
+      id: chatMessages.length + 1,
+      sender: 'user',
+      message: chatInput,
+      timestamp: new Date()
+    };
+    
+    setChatMessages(prev => [...prev, userMessage]);
+    setChatInput('');
+    setChatLoading(true);
+    
+    try {
+      const response = await fetch(`${backendUrl}/api/chat/regenabot`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer demo-token'
+        },
+        body: JSON.stringify({
+          message: chatInput,
+          context: selectedPatient ? {
+            patient_id: selectedPatient.patient_id,
+            demographics: selectedPatient.demographics,
+            chief_complaint: selectedPatient.chief_complaint
+          } : null
+        })
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        const botMessage = {
+          id: chatMessages.length + 2,
+          sender: 'dr-regenabot',
+          message: data.response,
+          timestamp: new Date()
+        };
+        setChatMessages(prev => [...prev, botMessage]);
+      } else {
+        throw new Error('Chat response failed');
+      }
+    } catch (error) {
+      console.error('Chat error:', error);
+      const errorMessage = {
+        id: chatMessages.length + 2,
+        sender: 'dr-regenabot',
+        message: "I apologize, but I'm experiencing technical difficulties. Please try again in a moment. In the meantime, you can explore the Protocol Generation or AI Analysis features for your regenerative medicine needs.",
+        timestamp: new Date()
+      };
+      setChatMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setChatLoading(false);
+    }
+  };
+
+  const clearChat = () => {
+    setChatMessages([
+      {
+        id: 1,
+        sender: 'dr-regenabot',
+        message: "👋 Hi! I'm Dr. Regenabot, your AI Regenerative Medicine expert. I can help you understand regenerative therapies, interpret lab results, analyze patient cases, and discuss treatment protocols. What would you like to know?",
+        timestamp: new Date()
+      }
+    ]);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
