@@ -118,7 +118,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the newly integrated Emergent LLM key system with GPT-5 model for the RegenMed AI Pro platform. Focus on validating: (1) AI Analysis Engine Testing with GPT-5 for differential diagnosis generation, (2) Protocol Generation Testing across all schools with GPT-5 integration, (3) File Processing AI Integration with enhanced extraction, (4) Fallback System Validation from Emergent LLM to OpenAI to rule-based, (5) Enhanced Clinical Outputs with GPT-5's superior medical knowledge for regenerative medicine specificity."
+user_problem_statement: "Implement the final, comprehensive, automated protocol generation feature for RegenPro.ai. This feature must provide complete treatment protocols with step-by-step clinical plans, specific dosages, injection details, procedural steps, adjunctive therapies, contraindications, cost estimates, timelines, and supporting literature with evidence strength indicators. Protocols must appear immediately after philosophy selection (no extra clicks), be editable/downloadable/printable, and transform RegenPro.ai from an advisory tool to a true clinical decision support platform ready for commercial launch."
 
 backend:
   - task: "Emergent LLM Key System Integration with GPT-5"
