@@ -6470,27 +6470,7 @@ if __name__ == "__main__":
         return all_steps_success
 
 
-# Override the main execution to run Sarah Johnson workflow
-if __name__ == "__main__":
-    # Run the specific Sarah Johnson workflow as requested in the review
-    tester = RegenMedAIProTester()
-    
-    print("🎯 EXECUTING COMPLETE PRACTITIONER JOURNEY - SARAH JOHNSON CASE")
-    print("As requested in review: End-to-End Live Demonstration")
-    print("=" * 80)
-    
-    # Run the complete Sarah Johnson workflow
-    workflow_success = tester.run_sarah_johnson_complete_workflow()
-    
-    if workflow_success:
-        print("\n🎉 SUCCESS: Complete practitioner journey demonstrated successfully!")
-        print("✅ System ready for regenerative medicine practitioners")
-        print("✅ Real clinical decision support validated")
-        sys.exit(0)
-    else:
-        print("\n❌ WORKFLOW INCOMPLETE: Some steps failed")
-        print("⚠️  Review required before production deployment")
-        sys.exit(1)
+# Main execution moved to end of file
     def test_advanced_differential_diagnosis_engine_status(self):
         """Test GET /api/diagnosis/engine-status - Should return engine status (not 404)"""
         success, response = self.run_test(
