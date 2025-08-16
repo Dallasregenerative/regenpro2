@@ -8,7 +8,7 @@ import json
 import sys
 
 def quick_reality_check():
-    base_url = "https://regenmed-pro.preview.emergentagent.com"
+    base_url = "https://regenabot.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer demo-token'}
     

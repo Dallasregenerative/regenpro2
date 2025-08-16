@@ -6,7 +6,7 @@ from datetime import datetime
 
 class FocusedTester:
     def __init__(self):
-        self.base_url = "https://regenmed-pro.preview.emergentagent.com"
+        self.base_url = "https://regenabot.preview.emergentagent.com"
         self.api_url = f"{self.base_url}/api"
         self.patient_id = "c458d177-712c-4eb9-8fd3-5f5e41fe7b71"
         self.headers = {

@@ -6,7 +6,7 @@ from datetime import datetime
 
 class ComprehensiveVerificationTester:
     def __init__(self):
-        self.base_url = "https://regenmed-pro.preview.emergentagent.com"
+        self.base_url = "https://regenabot.preview.emergentagent.com"
         self.api_url = f"{self.base_url}/api"
         self.headers = {
             'Content-Type': 'application/json',
