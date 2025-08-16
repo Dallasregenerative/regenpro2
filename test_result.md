@@ -868,11 +868,13 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Enhanced GPT-5 7-Section Protocol Format Testing"
-  stuck_tasks:
-    - "Enhanced GPT-5 7-Section Protocol Format Testing"
+    - "Final Comprehensive Protocol Generation System"
+    - "Auto-Generate Protocol on School Selection"
+    - "Comprehensive Protocol Display Enhancement"
+    - "Export and Print Functionality"
+  stuck_tasks: []
   test_all: false
-  test_priority: "connectivity_investigation_required"
+  test_priority: "high_first"
 
   - task: "Living Evidence Engine System"
     implemented: true
