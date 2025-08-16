@@ -2140,9 +2140,29 @@ function App() {
                 {generatedProtocol && (
                   <Card className="shadow-lg border-0 bg-gradient-to-br from-green-50 to-teal-50">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-green-800">
-                        <CheckCircle className="h-6 w-6" />
-                        Generated Protocol - {SCHOOLS_OF_THOUGHT[generatedProtocol.school_of_thought]?.name}
+                      <CardTitle className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-green-800">
+                          <CheckCircle className="h-6 w-6" />
+                          Generated Protocol - {SCHOOLS_OF_THOUGHT[generatedProtocol.school_of_thought]?.name}
+                        </div>
+                        <div className="flex gap-2">
+                          <Button
+                            onClick={() => exportProtocolToPDF(generatedProtocol, selectedPatient)}
+                            className="bg-blue-600 hover:bg-blue-700 text-white"
+                            size="sm"
+                          >
+                            <Download className="mr-2 h-4 w-4" />
+                            Export PDF
+                          </Button>
+                          <Button
+                            onClick={() => exportProtocolToText(generatedProtocol, selectedPatient)}
+                            variant="outline"
+                            size="sm"
+                          >
+                            <FileText className="mr-2 h-4 w-4" />
+                            Export Text
+                          </Button>
+                        </div>
                       </CardTitle>
                       <CardDescription className="text-green-700">
                         Confidence Score: {Math.round(generatedProtocol.confidence_score * 100)}% • 
@@ -2150,14 +2170,53 @@ function App() {
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-8">
-                      {/* AI Reasoning */}
-                      <div className="bg-white/80 p-4 rounded-lg">
-                        <h4 className="font-semibold mb-2 flex items-center gap-2">
-                          <Brain className="h-4 w-4" />
-                          AI Clinical Reasoning
-                        </h4>
-                        <p className="text-slate-700">{generatedProtocol.ai_reasoning}</p>
-                      </div>
+                      {/* Comprehensive Protocol Document */}
+                      {generatedProtocol.ai_reasoning && generatedProtocol.ai_reasoning.length > 500 && (
+                        <div className="bg-white/80 p-6 rounded-lg border-l-4 border-l-indigo-500">
+                          <h4 className="font-semibold mb-4 flex items-center gap-2 text-indigo-800">
+                            <Brain className="h-5 w-5" />
+                            Comprehensive Patient Protocol Document
+                          </h4>
+                          <div className="prose prose-sm max-w-none">
+                            <div className="whitespace-pre-wrap text-slate-700 max-h-96 overflow-y-auto">
+                              {generatedProtocol.ai_reasoning}
+                            </div>
+                          </div>
+                          <div className="mt-4 p-3 bg-indigo-50 rounded">
+                            <p className="text-xs text-indigo-700">
+                              ✨ This comprehensive document includes 7 detailed sections: Overview, Medical Rationale, 
+                              Pre-treatment Protocol, Treatment Day, Recovery Optimization, Risk Prevention, and Expected Outcomes.
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* AI Reasoning (if not comprehensive document) */}
+                      {generatedProtocol.ai_reasoning && generatedProtocol.ai_reasoning.length <= 500 && (
+                        <div className="bg-white/80 p-4 rounded-lg">
+                          <h4 className="font-semibold mb-2 flex items-center gap-2">
+                            <Brain className="h-4 w-4" />
+                            AI Clinical Reasoning
+                          </h4>
+                          <p className="text-slate-700">{generatedProtocol.ai_reasoning}</p>
+                        </div>
+                      )}
+
+                      {/* Cost Estimate - Prominent Display */}
+                      {generatedProtocol.cost_estimate && (
+                        <div className="bg-gradient-to-r from-emerald-50 to-teal-50 p-6 rounded-lg border-l-4 border-l-emerald-500">
+                          <h4 className="font-semibold mb-2 flex items-center gap-2 text-emerald-800">
+                            <Target className="h-5 w-5" />
+                            Treatment Investment
+                          </h4>
+                          <div className="text-2xl font-bold text-emerald-900 mb-2">
+                            {generatedProtocol.cost_estimate}
+                          </div>
+                          <p className="text-sm text-emerald-700">
+                            Cash-pay pricing for comprehensive regenerative medicine treatment
+                          </p>
+                        </div>
+                      )}
 
                       {/* Protocol Steps */}
                       <div className="space-y-4">
@@ -2177,6 +2236,9 @@ function App() {
                                     <p><strong>Dosage:</strong> {step.dosage}</p>
                                     <p><strong>Delivery:</strong> {step.delivery_method}</p>
                                     <p><strong>Timing:</strong> {step.timing}</p>
+                                    {step.monitoring_parameters && step.monitoring_parameters.length > 0 && (
+                                      <p><strong>Monitoring:</strong> {step.monitoring_parameters.join(', ')}</p>
+                                    )}
                                   </div>
                                 </div>
                                 <div className="space-y-2">
@@ -2208,7 +2270,67 @@ function App() {
                             </div>
                           ))}
                         </div>
+                        
+                        {/* Expected Outcomes */}
+                        {generatedProtocol.expected_outcomes && generatedProtocol.expected_outcomes.length > 0 && (
+                          <div className="mt-4 pt-4 border-t">
+                            <h5 className="font-medium text-slate-800 mb-2">Expected Benefits:</h5>
+                            <ul className="list-disc list-inside space-y-1">
+                              {generatedProtocol.expected_outcomes.map((outcome, index) => (
+                                <li key={index} className="text-sm text-slate-600">{outcome}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                       </div>
+
+                      {/* Supporting Evidence */}
+                      {generatedProtocol.supporting_evidence && generatedProtocol.supporting_evidence.length > 0 && (
+                        <div className="bg-white/80 p-4 rounded-lg border-l-4 border-l-blue-500">
+                          <h4 className="font-semibold mb-3 flex items-center gap-2 text-blue-800">
+                            <BookOpen className="h-4 w-4" />
+                            Supporting Evidence & Citations
+                          </h4>
+                          <div className="space-y-3">
+                            {generatedProtocol.supporting_evidence.map((evidence, index) => (
+                              <div key={index} className="bg-blue-50 p-3 rounded">
+                                {typeof evidence === 'object' ? (
+                                  <>
+                                    <p className="text-sm font-medium text-blue-900">
+                                      {evidence.citation || `Citation ${index + 1}`}
+                                    </p>
+                                    {evidence.finding && (
+                                      <p className="text-sm text-blue-700 mt-1">{evidence.finding}</p>
+                                    )}
+                                    {evidence.evidence_level && (
+                                      <Badge className="mt-2 bg-blue-100 text-blue-800">
+                                        {evidence.evidence_level}
+                                      </Badge>
+                                    )}
+                                  </>
+                                ) : (
+                                  <p className="text-sm text-blue-700">{evidence}</p>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Contraindications */}
+                      {generatedProtocol.contraindications && generatedProtocol.contraindications.length > 0 && (
+                        <div className="bg-white/80 p-4 rounded-lg border-l-4 border-l-orange-500">
+                          <h4 className="font-semibold mb-3 flex items-center gap-2 text-orange-800">
+                            <Shield className="h-4 w-4" />
+                            Contraindications & Safety Considerations
+                          </h4>
+                          <ul className="list-disc list-inside space-y-1">
+                            {generatedProtocol.contraindications.map((contraindication, index) => (
+                              <li key={index} className="text-sm text-orange-700">{contraindication}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
                       {/* Warnings & Contraindications */}
                       {generatedProtocol.legal_warnings?.length > 0 && (
@@ -2225,15 +2347,28 @@ function App() {
                         </Alert>
                       )}
 
-                      {/* Action Buttons */}
-                      <div className="flex gap-4">
-                        <Button className="flex-1 bg-green-600 hover:bg-green-700">
+                      {/* Enhanced Action Buttons */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t">
+                        <Button 
+                          onClick={() => exportProtocolToPDF(generatedProtocol, selectedPatient)}
+                          className="bg-green-600 hover:bg-green-700"
+                        >
                           <Download className="mr-2 h-4 w-4" />
-                          Download Protocol (PDF)
+                          Download PDF
                         </Button>
-                        <Button variant="outline" className="flex-1">
+                        <Button 
+                          onClick={() => exportProtocolToText(generatedProtocol, selectedPatient)}
+                          variant="outline"
+                        >
+                          <FileText className="mr-2 h-4 w-4" />
+                          Export Text
+                        </Button>
+                        <Button 
+                          onClick={() => window.print()}
+                          variant="outline"
+                        >
                           <Eye className="mr-2 h-4 w-4" />
-                          Review Evidence
+                          Print Protocol
                         </Button>
                       </div>
                     </CardContent>
