@@ -133,17 +133,42 @@ backend:
         agent: "main"
         comment: "Implementing the final protocol generation feature with immediate display, comprehensive details, and export functionality. Backend already has 7-section protocol generation capability with GPT-5 integration. Focus is on frontend enhancement for immediate display and export capabilities."
 
-  - task: "AI Analysis Engine Testing with GPT-5"
+frontend:
+  - task: "Auto-Generate Protocol on School Selection"
     implemented: true
-    working: true
-    file: "/app/backend/server.py"
+    working: false
+    file: "/app/frontend/src/App.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
-      - working: true
-        agent: "testing"
-        comment: "✅ AI ANALYSIS ENGINE WITH GPT-5 VALIDATION COMPLETED - SUPERIOR PERFORMANCE: (1) ✅ GPT-5 Model Confirmed - Backend logs show 'LiteLLM completion() model= gpt-5; provider = openai' indicating successful GPT-5 integration, (2) ✅ Enhanced Differential Diagnosis Generation - System generates comprehensive diagnostic results with improved medical accuracy and regenerative medicine specificity, (3) ✅ Regenerative Medicine Keyword Integration - GPT-5 produces enhanced terminology including PRP (Platelet-Rich Plasma), BMAC (Bone Marrow Aspirate Concentrate), stem cell therapy, mesenchymal stem cells, growth factors, tissue engineering, chondrogenesis, cartilage regeneration, autologous biologics, and cellular therapies, (4) ✅ Improved Confidence Scores - Realistic confidence calibration with proper Bayes' theorem calculations showing 75.0% prior probabilities, 65.0% likelihoods, and 90.0% posterior probabilities, (5) ✅ Complex Case Handling - Successfully processes 52-year-old competitive tennis player with rotator cuff injury case as specified in review request, (6) ✅ Enhanced Clinical Reasoning - GPT-5 provides superior mechanism-based reasoning and evidence integration compared to previous OpenAI GPT-4 implementation. The AI Analysis Engine demonstrates significant improvement with GPT-5 integration for regenerative medicine applications."
+      - working: "NA"
+        agent: "main"
+        comment: "Enhanced frontend to automatically generate protocols immediately upon school selection, eliminating the need for additional button clicks. Added visual feedback during protocol generation and comprehensive status display."
+
+  - task: "Comprehensive Protocol Display Enhancement"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Enhanced protocol display to show comprehensive details including 7-section documents, cost estimates, supporting evidence with citations, contraindications, timeline predictions, and expected outcomes. Improved visual presentation with proper formatting and evidence strength indicators."
+
+  - task: "Export and Print Functionality"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented comprehensive export functionality including PDF export, text file export, and print capabilities. Created exportProtocolToPDF and exportProtocolToText utility functions that generate properly formatted documents with all protocol details, patient information, evidence citations, and clinical reasoning."
 
   - task: "Protocol Generation Testing with GPT-5 Enhancement"
     implemented: true
