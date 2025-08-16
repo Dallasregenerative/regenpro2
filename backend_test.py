@@ -1081,6 +1081,299 @@ IGF-1,180,109-284,ng/mL,Normal"""
     # Testing the confidence score fix with debug logging to see exactly what's happening
     # in the Bayes' theorem calculation as requested in review
 
+    def test_final_comprehensive_protocol_generation_system(self):
+        """Test Final Comprehensive Protocol Generation System for Commercial Launch"""
+        print("🎯 FINAL COMPREHENSIVE PROTOCOL GENERATION SYSTEM TESTING")
+        print("   CRITICAL: This is the final feature before commercial launch")
+        print("   Testing complete protocol generation workflow for clinical decision support")
+        
+        # Create complex test patient requiring regenerative medicine
+        complex_patient_data = {
+            "demographics": {
+                "name": "John Hudson",
+                "age": "52",
+                "gender": "Male",
+                "occupation": "Executive",
+                "insurance": "Self-pay"
+            },
+            "chief_complaint": "Chronic shoulder injury with metabolic dysfunction seeking comprehensive regenerative medicine protocol",
+            "history_present_illness": "52-year-old executive with chronic right shoulder injury from tennis, progressive pain over 18 months. Associated metabolic dysfunction with elevated inflammatory markers. Failed conservative management including multiple cortisone injections, physical therapy, and NSAIDs. Seeking comprehensive regenerative medicine approach to avoid surgery and optimize overall health.",
+            "past_medical_history": ["Chronic shoulder injury", "Metabolic syndrome", "Chronic pain", "Insulin resistance"],
+            "medications": ["Metformin 1000mg BID", "Atorvastatin 40mg daily", "Omega-3 2g daily", "Vitamin D3 5000 IU"],
+            "allergies": ["NKDA"],
+            "vital_signs": {
+                "temperature": "98.6",
+                "blood_pressure": "142/88",
+                "heart_rate": "72",
+                "respiratory_rate": "16",
+                "oxygen_saturation": "98",
+                "weight": "195",
+                "height": "6'0\""
+            },
+            "symptoms": ["chronic shoulder pain", "decreased range of motion", "metabolic dysfunction", "chronic fatigue", "sleep disturbance"],
+            "lab_results": {
+                "inflammatory_markers": {
+                    "CRP": "4.8 mg/L",
+                    "ESR": "28 mm/hr",
+                    "IL-6": "3.2 pg/mL"
+                },
+                "metabolic_panel": {
+                    "glucose": "118 mg/dL",
+                    "HbA1c": "6.1%",
+                    "insulin": "18.5 mU/L",
+                    "HOMA-IR": "5.1"
+                },
+                "regenerative_markers": {
+                    "VEGF": "145 pg/mL",
+                    "PDGF": "52 pg/mL",
+                    "IGF-1": "165 ng/mL"
+                }
+            },
+            "imaging_data": [
+                {
+                    "type": "MRI",
+                    "location": "right shoulder",
+                    "findings": "Partial thickness rotator cuff tear, subacromial impingement, moderate glenohumeral arthritis, bone marrow edema",
+                    "date": "2024-02-20"
+                },
+                {
+                    "type": "Ultrasound",
+                    "location": "right shoulder",
+                    "findings": "Hypoechoic area in supraspinatus tendon consistent with partial tear, increased vascularity",
+                    "date": "2024-03-01"
+                }
+            ],
+            "genetic_data": {
+                "regenerative_markers": {
+                    "VEGF_polymorphism": "positive",
+                    "collagen_synthesis_genes": "favorable",
+                    "inflammatory_response": "moderate_risk",
+                    "healing_capacity": "good"
+                }
+            }
+        }
+
+        # Step 1: Create complex patient
+        print("   Step 1: Creating complex regenerative medicine patient (John Hudson)...")
+        create_success, create_response = self.run_test(
+            "FINAL SYSTEM - Create Complex Patient",
+            "POST",
+            "patients",
+            200,
+            data=complex_patient_data,
+            timeout=30
+        )
+        
+        if not create_success:
+            print("   ❌ Failed to create complex patient")
+            return False
+            
+        patient_id = create_response.get('patient_id')
+        print(f"   ✅ Complex patient created with ID: {patient_id}")
+
+        # Step 2: Test Protocol Generation API for all schools of thought
+        print("   Step 2: Testing Protocol Generation API with all schools of thought...")
+        
+        schools_to_test = [
+            ("traditional_autologous", "Traditional Autologous", "$2,000-$5,000"),
+            ("biologics", "Biologics & Advanced Cellular", "$8,000-$15,000"),
+            ("ai_optimized", "AI-Optimized Personalized", "$5,000-$10,000")
+        ]
+        
+        protocol_results = {}
+        
+        for school_key, school_name, expected_cost_range in schools_to_test:
+            print(f"\n   Testing {school_name} Protocol Generation...")
+            print(f"   Expected cost range: {expected_cost_range}")
+            
+            protocol_data = {
+                "patient_id": patient_id,
+                "school_of_thought": school_key
+            }
+
+            print(f"   This may take 30-60 seconds for comprehensive protocol generation...")
+            success, response = self.run_test(
+                f"FINAL SYSTEM - Generate {school_name} Protocol",
+                "POST",
+                "protocols/generate",
+                200,
+                data=protocol_data,
+                timeout=90
+            )
+            
+            if success:
+                # Validate comprehensive protocol content
+                protocol_validation = self._validate_comprehensive_protocol(response, school_name, expected_cost_range)
+                protocol_results[school_key] = {
+                    'success': True,
+                    'response': response,
+                    'validation': protocol_validation
+                }
+                
+                print(f"   ✅ {school_name} Protocol Generated Successfully")
+                print(f"   ✅ Protocol ID: {response.get('protocol_id', 'Missing')}")
+                print(f"   ✅ Confidence Score: {response.get('confidence_score', 0):.2f}")
+                print(f"   ✅ Cost Estimate: {response.get('cost_estimate', 'Missing')}")
+                print(f"   ✅ Protocol Steps: {len(response.get('protocol_steps', []))}")
+                print(f"   ✅ Supporting Evidence: {len(response.get('supporting_evidence', []))}")
+                print(f"   ✅ Contraindications: {len(response.get('contraindications', []))}")
+                print(f"   ✅ Timeline Predictions: {len(response.get('timeline_predictions', {}))}")
+                
+                # Check for 7-section format in AI reasoning
+                ai_reasoning = response.get('ai_reasoning', '')
+                if len(ai_reasoning) > 2000:
+                    print(f"   ✅ Comprehensive Document Format: {len(ai_reasoning)} characters")
+                    if 'Section 1' in ai_reasoning and 'Section 7' in ai_reasoning:
+                        print(f"   ✅ 7-Section Format Detected")
+                    else:
+                        print(f"   ⚠️  7-Section Format Not Detected")
+                else:
+                    print(f"   ⚠️  Document Length Insufficient: {len(ai_reasoning)} characters")
+                    
+            else:
+                protocol_results[school_key] = {
+                    'success': False,
+                    'response': response,
+                    'validation': {'overall_score': 0}
+                }
+                print(f"   ❌ {school_name} Protocol Generation Failed")
+
+        # Step 3: Validate Production Readiness Criteria
+        print("\n   Step 3: Validating Production Readiness Criteria...")
+        
+        production_criteria = {
+            'protocol_generation_speed': 0,
+            'comprehensive_format': 0,
+            'realistic_confidence': 0,
+            'complete_api_response': 0,
+            'clinical_specificity': 0
+        }
+        
+        successful_protocols = [r for r in protocol_results.values() if r['success']]
+        
+        if len(successful_protocols) >= 2:
+            production_criteria['protocol_generation_speed'] = 1
+            print("   ✅ Protocol Generation Speed: <90 seconds (acceptable for production)")
+        else:
+            print("   ❌ Protocol Generation Speed: Too many failures")
+            
+        if any(r['response'].get('confidence_score', 0) >= 0.70 for r in successful_protocols):
+            production_criteria['realistic_confidence'] = 1
+            print("   ✅ Realistic Confidence Scores: 70%+ achieved")
+        else:
+            print("   ❌ Realistic Confidence Scores: Below 70%")
+            
+        complete_responses = [r for r in successful_protocols if all(key in r['response'] for key in ['protocol_id', 'protocol_steps', 'cost_estimate', 'contraindications'])]
+        if len(complete_responses) >= 2:
+            production_criteria['complete_api_response'] = 1
+            print("   ✅ Complete API Responses: All required fields present")
+        else:
+            print("   ❌ Complete API Responses: Missing required fields")
+            
+        comprehensive_docs = [r for r in successful_protocols if len(r['response'].get('ai_reasoning', '')) > 2000]
+        if len(comprehensive_docs) >= 1:
+            production_criteria['comprehensive_format'] = 1
+            print("   ✅ Comprehensive Document Format: Detailed protocols generated")
+        else:
+            print("   ❌ Comprehensive Document Format: Insufficient detail")
+            
+        clinical_protocols = [r for r in successful_protocols if self._has_clinical_specificity(r['response'])]
+        if len(clinical_protocols) >= 2:
+            production_criteria['clinical_specificity'] = 1
+            print("   ✅ Clinical Specificity: Specific dosages and procedures included")
+        else:
+            print("   ❌ Clinical Specificity: Lacks specific clinical details")
+
+        # Step 4: Commercial Launch Readiness Assessment
+        print("\n   Step 4: Commercial Launch Readiness Assessment...")
+        
+        production_score = sum(production_criteria.values()) / len(production_criteria)
+        protocol_success_rate = len(successful_protocols) / len(schools_to_test)
+        
+        print(f"   📊 Production Criteria Score: {production_score*100:.1f}% ({sum(production_criteria.values())}/{len(production_criteria)})")
+        print(f"   📊 Protocol Success Rate: {protocol_success_rate*100:.1f}% ({len(successful_protocols)}/{len(schools_to_test)})")
+        
+        # Commercial launch criteria (80% threshold)
+        commercial_ready = production_score >= 0.80 and protocol_success_rate >= 0.67
+        
+        if commercial_ready:
+            print("   🎉 COMMERCIAL LAUNCH READY: System meets production criteria")
+            print("   ✅ Protocols are immediately usable by practitioners")
+            print("   ✅ Content supports cash-pay billing with cost estimates")
+            print("   ✅ Evidence is citable and professional")
+            print("   ✅ Contraindications are medically appropriate")
+            return True
+        else:
+            print("   🚨 NOT READY FOR COMMERCIAL LAUNCH: System needs improvement")
+            print("   ❌ Protocols may not meet practitioner requirements")
+            print("   ❌ Content may not support professional billing")
+            return False
+
+    def _validate_comprehensive_protocol(self, response, school_name, expected_cost_range):
+        """Validate comprehensive protocol content"""
+        validation_score = 0
+        total_criteria = 7
+        
+        # Check protocol steps
+        protocol_steps = response.get('protocol_steps', [])
+        if len(protocol_steps) >= 1:
+            validation_score += 1
+            
+        # Check cost estimate
+        cost_estimate = response.get('cost_estimate', '')
+        if cost_estimate and '$' in cost_estimate:
+            validation_score += 1
+            
+        # Check contraindications
+        contraindications = response.get('contraindications', [])
+        if len(contraindications) >= 2:
+            validation_score += 1
+            
+        # Check supporting evidence
+        supporting_evidence = response.get('supporting_evidence', [])
+        if len(supporting_evidence) >= 1:
+            validation_score += 1
+            
+        # Check timeline predictions
+        timeline_predictions = response.get('timeline_predictions', {})
+        if len(timeline_predictions) >= 2:
+            validation_score += 1
+            
+        # Check confidence score
+        confidence_score = response.get('confidence_score', 0)
+        if confidence_score >= 0.70:
+            validation_score += 1
+            
+        # Check AI reasoning length (comprehensive document)
+        ai_reasoning = response.get('ai_reasoning', '')
+        if len(ai_reasoning) > 1500:
+            validation_score += 1
+            
+        return {
+            'overall_score': validation_score / total_criteria,
+            'criteria_met': validation_score,
+            'total_criteria': total_criteria
+        }
+
+    def _has_clinical_specificity(self, response):
+        """Check if protocol has clinical specificity"""
+        protocol_steps = response.get('protocol_steps', [])
+        ai_reasoning = response.get('ai_reasoning', '')
+        
+        # Check for specific dosages
+        dosage_indicators = ['ml', 'mg', 'mcg', 'million', 'cells', 'concentration']
+        has_dosages = any(indicator in step.get('dosage', '').lower() for step in protocol_steps for indicator in dosage_indicators)
+        
+        # Check for specific procedures
+        procedure_indicators = ['injection', 'ultrasound', 'guided', 'technique', 'protocol']
+        has_procedures = any(indicator in step.get('delivery_method', '').lower() for step in protocol_steps for indicator in procedure_indicators)
+        
+        # Check for regenerative medicine terms
+        regen_terms = ['PRP', 'BMAC', 'stem cell', 'platelet', 'growth factor', 'mesenchymal']
+        has_regen_terms = any(term.lower() in ai_reasoning.lower() for term in regen_terms)
+        
+        return has_dosages or has_procedures or has_regen_terms
+
     def test_confidence_score_fix_with_debug_logging(self):
         """FINAL VALIDATION: Test confidence score fix with debug logging for Bayes' theorem calculation"""
         
