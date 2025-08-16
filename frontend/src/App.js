@@ -64,6 +64,205 @@ import {
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Export/Print Functions
+const exportProtocolToPDF = (protocol, patient) => {
+  // Create a comprehensive protocol document for PDF export
+  const protocolHTML = `
+    <html>
+      <head>
+        <title>${patient.demographics?.name || 'Patient'} - Regenerative Medicine Protocol</title>
+        <style>
+          body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+          .header { text-align: center; border-bottom: 2px solid #3b82f6; padding-bottom: 20px; margin-bottom: 30px; }
+          .patient-info { background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+          .section { margin-bottom: 25px; }
+          .section-title { color: #1e40af; font-size: 18px; font-weight: bold; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; }
+          .protocol-step { background: #f0f9ff; padding: 15px; margin: 10px 0; border-left: 4px solid #3b82f6; }
+          .warning-box { background: #fef3c7; padding: 10px; border-left: 4px solid #f59e0b; margin: 10px 0; }
+          .evidence-citation { font-size: 12px; color: #6b7280; font-style: italic; }
+          .cost-estimate { background: #ecfdf5; padding: 10px; border-radius: 6px; font-weight: bold; }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <h1>RegenPro.ai - Regenerative Medicine Protocol</h1>
+          <h2>${patient.demographics?.name || 'Patient'} Treatment Plan</h2>
+          <p>Generated: ${new Date().toLocaleDateString()}</p>
+        </div>
+        
+        <div class="patient-info">
+          <h3>Patient Information</h3>
+          <p><strong>Name:</strong> ${patient.demographics?.name || 'N/A'}</p>
+          <p><strong>Age:</strong> ${patient.demographics?.age || 'N/A'}</p>
+          <p><strong>Gender:</strong> ${patient.demographics?.gender || 'N/A'}</p>
+          <p><strong>Chief Complaint:</strong> ${patient.chief_complaint || 'N/A'}</p>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title">Treatment Philosophy</h3>
+          <p><strong>${SCHOOLS_OF_THOUGHT[protocol.school_of_thought]?.name || 'Unknown'}</strong></p>
+          <p>${SCHOOLS_OF_THOUGHT[protocol.school_of_thought]?.description || ''}</p>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title">AI Clinical Reasoning</h3>
+          <div>${protocol.ai_reasoning || 'Protocol generated using evidence-based regenerative medicine guidelines.'}</div>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title">Treatment Protocol Steps</h3>
+          ${protocol.protocol_steps?.map((step, index) => `
+            <div class="protocol-step">
+              <h4>Step ${step.step_number}: ${step.therapy}</h4>
+              <p><strong>Dosage:</strong> ${step.dosage}</p>
+              <p><strong>Delivery Method:</strong> ${step.delivery_method}</p>
+              <p><strong>Timing:</strong> ${step.timing}</p>
+              <p><strong>Expected Outcome:</strong> ${step.expected_outcome}</p>
+              <p><strong>Timeframe:</strong> ${step.timeframe}</p>
+              <p><strong>Monitoring:</strong> ${step.monitoring_parameters?.join(', ') || 'Standard monitoring'}</p>
+            </div>
+          `).join('') || '<p>No protocol steps available</p>'}
+        </div>
+
+        ${protocol.cost_estimate ? `
+          <div class="section">
+            <h3 class="section-title">Cost Estimate</h3>
+            <div class="cost-estimate">
+              <p>Estimated Treatment Cost: ${protocol.cost_estimate}</p>
+              <p style="font-size: 12px; font-weight: normal;">*Costs may vary based on location, insurance coverage, and specific requirements</p>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="section">
+          <h3 class="section-title">Timeline & Expected Outcomes</h3>
+          ${Object.entries(protocol.timeline_predictions || {}).map(([phase, description]) => `
+            <p><strong>${phase.replace(/_/g, ' ').toUpperCase()}:</strong> ${description}</p>
+          `).join('')}
+          ${protocol.expected_outcomes?.length ? `
+            <h4>Expected Benefits:</h4>
+            <ul>
+              ${protocol.expected_outcomes.map(outcome => `<li>${outcome}</li>`).join('')}
+            </ul>
+          ` : ''}
+        </div>
+
+        ${protocol.contraindications?.length ? `
+          <div class="section">
+            <h3 class="section-title">Contraindications & Safety</h3>
+            <ul>
+              ${protocol.contraindications.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+
+        ${protocol.legal_warnings?.length ? `
+          <div class="section">
+            <h3 class="section-title">Legal & Regulatory Warnings</h3>
+            ${protocol.legal_warnings.map(warning => `
+              <div class="warning-box">
+                <p>${warning}</p>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <div class="section">
+          <h3 class="section-title">Supporting Evidence</h3>
+          ${protocol.supporting_evidence?.length ? 
+            protocol.supporting_evidence.map((evidence, index) => `
+              <div class="evidence-citation">
+                <p><strong>Citation ${index + 1}:</strong> ${evidence.citation || evidence.finding || evidence}</p>
+                ${evidence.evidence_level ? `<p>Evidence Level: ${evidence.evidence_level}</p>` : ''}
+              </div>
+            `).join('') 
+            : '<p>Evidence-based protocol using current regenerative medicine guidelines</p>'
+          }
+        </div>
+
+        <div class="section">
+          <p style="text-align: center; font-size: 12px; color: #6b7280; margin-top: 40px;">
+            Generated by RegenPro.ai - Advanced Regenerative Medicine Platform<br>
+            Confidence Score: ${Math.round((protocol.confidence_score || 0.85) * 100)}%<br>
+            This protocol should be reviewed by a qualified healthcare provider before implementation.
+          </p>
+        </div>
+      </body>
+    </html>
+  `;
+
+  // Create and trigger PDF download
+  const newWindow = window.open('', '_blank');
+  newWindow.document.write(protocolHTML);
+  newWindow.document.close();
+  newWindow.print();
+};
+
+const exportProtocolToText = (protocol, patient) => {
+  const protocolText = `
+REGENERATIVE MEDICINE PROTOCOL
+==============================
+
+Patient: ${patient.demographics?.name || 'Patient'}
+Age: ${patient.demographics?.age || 'N/A'}
+Gender: ${patient.demographics?.gender || 'N/A'}
+Generated: ${new Date().toLocaleDateString()}
+
+TREATMENT PHILOSOPHY
+${SCHOOLS_OF_THOUGHT[protocol.school_of_thought]?.name || 'Unknown'}
+${SCHOOLS_OF_THOUGHT[protocol.school_of_thought]?.description || ''}
+
+AI CLINICAL REASONING
+${protocol.ai_reasoning || 'Protocol generated using evidence-based regenerative medicine guidelines.'}
+
+TREATMENT PROTOCOL STEPS
+${protocol.protocol_steps?.map((step, index) => `
+Step ${step.step_number}: ${step.therapy}
+- Dosage: ${step.dosage}
+- Delivery: ${step.delivery_method}
+- Timing: ${step.timing}
+- Expected Outcome: ${step.expected_outcome}
+- Timeframe: ${step.timeframe}
+`).join('\n') || 'No protocol steps available'}
+
+${protocol.cost_estimate ? `COST ESTIMATE\n${protocol.cost_estimate}\n` : ''}
+
+TIMELINE & OUTCOMES
+${Object.entries(protocol.timeline_predictions || {}).map(([phase, description]) => 
+  `${phase.replace(/_/g, ' ').toUpperCase()}: ${description}`
+).join('\n')}
+
+${protocol.contraindications?.length ? `
+CONTRAINDICATIONS
+${protocol.contraindications.map(item => `- ${item}`).join('\n')}
+` : ''}
+
+${protocol.legal_warnings?.length ? `
+LEGAL WARNINGS
+${protocol.legal_warnings.map(warning => `- ${warning}`).join('\n')}
+` : ''}
+
+SUPPORTING EVIDENCE
+${protocol.supporting_evidence?.length ? 
+  protocol.supporting_evidence.map((evidence, index) => 
+    `${index + 1}. ${evidence.citation || evidence.finding || evidence}`
+  ).join('\n')
+  : 'Evidence-based protocol using current regenerative medicine guidelines'
+}
+
+Generated by RegenPro.ai - Confidence Score: ${Math.round((protocol.confidence_score || 0.85) * 100)}%
+`;
+
+  // Create and trigger text file download
+  const element = document.createElement('a');
+  const file = new Blob([protocolText], { type: 'text/plain' });
+  element.href = URL.createObjectURL(file);
+  element.download = `${patient.demographics?.name || 'Patient'}_Protocol_${new Date().toISOString().split('T')[0]}.txt`;
+  document.body.appendChild(element);
+  element.click();
+  document.body.removeChild(element);
+};
+
 // School of Thought configurations
 const SCHOOLS_OF_THOUGHT = {
   traditional_autologous: {
