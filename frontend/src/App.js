@@ -1864,6 +1864,9 @@ function App() {
                     {/* School of Thought Selection */}
                     <div className="space-y-4">
                       <h3 className="text-lg font-semibold">Select Treatment Philosophy</h3>
+                      <p className="text-sm text-slate-600 mb-4">
+                        🚀 <strong>Auto-Generate:</strong> Protocol will generate immediately upon selection - no extra clicks needed!
+                      </p>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {Object.entries(SCHOOLS_OF_THOUGHT).map(([key, school]) => {
                           const IconComponent = school.icon;
@@ -1875,7 +1878,13 @@ function App() {
                                   ? 'ring-2 ring-indigo-500 bg-indigo-50' 
                                   : 'hover:bg-slate-50'
                               }`}
-                              onClick={() => setSelectedSchool(key)}
+                              onClick={() => {
+                                setSelectedSchool(key);
+                                // Auto-generate protocol immediately after selection
+                                setTimeout(() => {
+                                  handleGenerateProtocol(selectedPatient.patient_id, key);
+                                }, 100);
+                              }}
                             >
                               <CardContent className="p-4">
                                 <div className="flex items-start justify-between mb-3">
