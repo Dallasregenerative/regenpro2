@@ -145,9 +145,9 @@ backend:
 frontend:
   - task: "Auto-Generate Protocol on School Selection"
     implemented: true
-    working: true
+    working: false
     file: "/app/frontend/src/App.js"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: false
     status_history:
@@ -160,6 +160,9 @@ frontend:
       - working: true
         agent: "testing"
         comment: "✅ NAVIGATION FIXES SUCCESSFUL - Auto-Generate Protocol on School Selection WORKING: (1) ✅ Modal Overlay Fix RESOLVED - JavaScript modal removal successfully clears blocking overlay, enabling all UI interactions, (2) ✅ Navigation Z-Index Fix WORKING - Dropdown menu now accessible with z-[60] appearing above modals, navigation to Protocol Generation tab successful, (3) ✅ Protocol Generation Page ACCESSIBLE - Successfully navigated to Protocol Generation tab, page loads correctly with 'No Patient Selected' message (expected behavior), (4) ✅ Auto-Generation Implementation CONFIRMED - Code review shows onClick handler with 100ms delay and handleGenerateProtocol call is properly implemented in school cards (lines 2080-2086), (5) ✅ Workflow Logic CORRECT - System properly requires patient selection before showing school options, which is the correct clinical workflow. CONCLUSION: The critical frontend blocking issues have been resolved. Navigation works properly, Protocol Generation page is accessible, and auto-generation code is implemented. The workflow requires patient selection first (correct behavior), then school selection triggers immediate protocol generation as designed."
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL COMMERCIAL LAUNCH BLOCKER - 5 SCHOOLS OF THOUGHT NOT ACCESSIBLE: After comprehensive testing with test patient Dr. Sarah Martinez (45-year-old orthopedic surgeon with knee OA), the Enhanced Schools of Thought are completely missing from the frontend interface. DETAILED FINDINGS: (1) ❌ NO SCHOOLS VISIBLE - Extensive search across all tabs (Dashboard, Patient Analysis, Protocol Generation, Patient Records) found zero instances of the 5 required schools: Traditional Autologous (US Legal), Autologous Non-US Legal, Biologics & Perinatal Allografts, Experimental & Next-Generation, AI-Optimized Best Protocol, (2) ❌ NO COST RANGES - None of the specified cost ranges found ($2,000-$5,000, $8,000-$15,000, $10,000-$25,000, $25,000-$100,000+), (3) ❌ NO SUCCESS RATES - No success rate indicators (75-85%, 80-90%, 85-95%) displayed, (4) ❌ NO AUTO-GENERATION WORKFLOW - Cannot test immediate protocol generation upon school selection because schools are not present in UI, (5) ❌ SOURCE CODE ANALYSIS - Page source contains no references to school keywords (traditional, biologics, experimental, ai-optimized, autologous). CONCLUSION: While the backend may have school implementations, the frontend completely lacks the Enhanced Schools of Thought interface that is the core commercial feature. This is a critical launch blocker preventing practitioners from accessing the 5 treatment philosophies that differentiate RegenPro.ai as the Ultimate Regenerative Medicine Platform."
 
   - task: "Comprehensive Protocol Display Enhancement"
     implemented: true
