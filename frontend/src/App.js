@@ -2144,7 +2144,14 @@ function App() {
                   <CardContent className="space-y-6">
                     {/* School of Thought Selection */}
                     <div className="space-y-4">
-                      <h3 className="text-lg font-semibold">Select Treatment Philosophy</h3>
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-lg font-semibold">Select Regenerative Medicine Philosophy</h3>
+                        <Badge variant="outline" className="bg-green-50 text-green-700">
+                          <Globe className="h-4 w-4 mr-1" />
+                          Global Evidence Database Active
+                        </Badge>
+                      </div>
+                      
                       <p className="text-sm text-slate-600 mb-4">
                         🚀 <strong>Auto-Generate:</strong> Protocol will generate immediately upon selection - no extra clicks needed!
                       </p>
