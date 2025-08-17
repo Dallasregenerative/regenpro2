@@ -425,55 +425,7 @@ class ComprehensiveLiteratureService:
         }
 
 # Initialize AI engine and advanced services
-    def _initialize_therapy_database(self):
-        """Initialize comprehensive therapy database"""
-        return {
-            "prp": TherapyInfo(
-                name="Platelet-Rich Plasma (PRP)",
-                mechanism=["Growth factor release", "Tissue regeneration", "Anti-inflammatory"],
-                indications=["Osteoarthritis", "Tendinopathy", "Ligament injuries", "Hair loss"],
-                contraindications=["Active infection", "Cancer", "Pregnancy"],
-                success_rate=0.75,
-                evidence_level=EvidenceLevel.LEVEL_2,
-                legal_status={"US": "Approved", "EU": "Approved", "Canada": "Approved"}
-            ),
-            "bmac": TherapyInfo(
-                name="Bone Marrow Aspirate Concentrate (BMAC)",
-                mechanism=["Mesenchymal stem cells", "Growth factors", "Cytokines"],
-                indications=["Bone defects", "Cartilage damage", "Non-union fractures"],
-                contraindications=["Active malignancy", "Blood disorders"],
-                success_rate=0.82,
-                evidence_level=EvidenceLevel.LEVEL_2,
-                legal_status={"US": "Approved", "EU": "Approved", "Canada": "Approved"}
-            ),
-            "whartons_jelly": TherapyInfo(
-                name="Wharton's Jelly MSCs",
-                mechanism=["Mesenchymal stem cells", "Immunomodulation", "Paracrine effects"],
-                indications=["Cartilage regeneration", "Wound healing", "Neurodegeneration"],
-                contraindications=["Pregnancy", "Immunocompromised state"],
-                success_rate=0.78,
-                evidence_level=EvidenceLevel.LEVEL_3,
-                legal_status={"US": "Investigational", "Panama": "Approved", "Mexico": "Approved"}
-            ),
-            "msc_exosomes": TherapyInfo(
-                name="MSC Exosomes",
-                mechanism=["Cell-free therapy", "microRNA delivery", "Protein transfer"],
-                indications=["Tissue repair", "Immunomodulation", "Anti-aging"],
-                contraindications=["Active cancer", "Autoimmune disease"],
-                success_rate=0.70,
-                evidence_level=EvidenceLevel.LEVEL_3,
-                legal_status={"US": "Investigational", "EU": "Investigational", "Asia": "Variable"}
-            ),
-            "cord_blood": TherapyInfo(
-                name="Cord Blood Stem Cells",
-                mechanism=["Hematopoietic stem cells", "Immunomodulation"],
-                indications=["Blood disorders", "Immune system reconstruction"],
-                contraindications=["HLA incompatibility", "Viral infections"],
-                success_rate=0.85,
-                evidence_level=EvidenceLevel.LEVEL_1,
-                legal_status={"US": "FDA Approved", "EU": "Approved", "Global": "Widely approved"}
-            )
-        }
+
 
     async def analyze_patient_data(self, patient_data: PatientData) -> List[DiagnosticResult]:
         """Comprehensive multi-modal patient analysis with differential diagnosis using Emergent LLM"""
