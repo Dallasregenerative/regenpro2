@@ -143,13 +143,16 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/App.js"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Enhanced frontend to automatically generate protocols immediately upon school selection, eliminating the need for additional button clicks. Added visual feedback during protocol generation and comprehensive status display."
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL FAILURE - Auto-Generate Protocol on School Selection NOT WORKING: (1) ❌ Navigation Issues - Unable to consistently navigate to Protocol Generation tab from patient selection, dropdown navigation frequently fails with modal overlay interception errors, (2) ❌ School Selection Not Found - School of thought selection dropdown not accessible in Protocol Generation interface, cannot test immediate protocol generation upon school selection, (3) ❌ No Immediate Generation - The core requirement of immediate protocol generation upon school selection is not implemented or not accessible through the UI, (4) ❌ Workflow Broken - Patient selection → Protocol Generation → School Selection workflow is broken, users cannot complete the intended immediate protocol generation flow, (5) ❌ UI State Management Issues - Application frequently returns to dashboard instead of maintaining Protocol Generation tab state. CONCLUSION: The auto-generate protocol on school selection feature is not functional from a user interface perspective. While backend may support protocol generation, the frontend workflow is broken and does not meet the review requirement of immediate protocol generation upon school selection."
 
   - task: "Comprehensive Protocol Display Enhancement"
     implemented: true
