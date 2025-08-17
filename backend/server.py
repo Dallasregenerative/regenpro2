@@ -1882,7 +1882,7 @@ This protocol has been specifically designed for your unique presentation and he
         }
 
 # Initialize AI engine and advanced services
-regen_ai = RegenerativeMedicineAI(EMERGENT_LLM_KEY if EMERGENT_LLM_KEY else OPENAI_API_KEY)
+regen_ai = ComprehensiveLiteratureService()
 
 # Advanced services (will be initialized on startup)
 federated_service = None
