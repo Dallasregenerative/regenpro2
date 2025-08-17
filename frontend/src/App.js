@@ -65,133 +65,162 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 // Export/Print Functions
+// Enhanced Export Functions with Evidence Integration
 const exportProtocolToPDF = (protocol, patient) => {
-  // Create a comprehensive protocol document for PDF export
+  const school = SCHOOLS_OF_THOUGHT[protocol.school_of_thought];
   const protocolHTML = `
     <html>
       <head>
-        <title>${patient.demographics?.name || 'Patient'} - Regenerative Medicine Protocol</title>
+        <title>${patient.demographics?.name || 'Patient'} - RegenPro.ai Protocol</title>
         <style>
-          body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
-          .header { text-align: center; border-bottom: 2px solid #3b82f6; padding-bottom: 20px; margin-bottom: 30px; }
-          .patient-info { background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
-          .section { margin-bottom: 25px; }
-          .section-title { color: #1e40af; font-size: 18px; font-weight: bold; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; }
-          .protocol-step { background: #f0f9ff; padding: 15px; margin: 10px 0; border-left: 4px solid #3b82f6; }
-          .warning-box { background: #fef3c7; padding: 10px; border-left: 4px solid #f59e0b; margin: 10px 0; }
-          .evidence-citation { font-size: 12px; color: #6b7280; font-style: italic; }
-          .cost-estimate { background: #ecfdf5; padding: 10px; border-radius: 6px; font-weight: bold; }
+          body { font-family: 'Arial', sans-serif; line-height: 1.6; margin: 20px; color: #333; }
+          .header { text-align: center; border-bottom: 3px solid #3b82f6; padding-bottom: 20px; margin-bottom: 30px; }
+          .logo { font-size: 28px; font-weight: bold; color: #1e40af; margin-bottom: 10px; }
+          .subtitle { color: #6b7280; font-size: 16px; }
+          .patient-info { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 20px; border-radius: 12px; margin-bottom: 25px; }
+          .section { margin-bottom: 30px; page-break-inside: avoid; }
+          .section-title { color: #1e40af; font-size: 20px; font-weight: bold; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; margin-bottom: 15px; }
+          .protocol-step { background: #f0f9ff; padding: 18px; margin: 12px 0; border-left: 5px solid #3b82f6; border-radius: 8px; }
+          .warning-box { background: #fef3c7; padding: 15px; border-left: 5px solid #f59e0b; margin: 12px 0; border-radius: 8px; }
+          .evidence-citation { background: #ecfdf5; padding: 12px; margin: 8px 0; border-radius: 6px; font-size: 14px; }
+          .cost-estimate { background: #dcfce7; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; }
+          .legal-status { background: #fef2f2; padding: 12px; border-radius: 6px; margin: 10px 0; }
+          .success-metrics { background: #eff6ff; padding: 15px; border-radius: 8px; }
+          .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; }
         </style>
       </head>
       <body>
         <div class="header">
-          <h1>RegenPro.ai - Regenerative Medicine Protocol</h1>
-          <h2>${patient.demographics?.name || 'Patient'} Treatment Plan</h2>
-          <p>Generated: ${new Date().toLocaleDateString()}</p>
+          <div class="logo">🧬 RegenPro.ai</div>
+          <div class="subtitle">Advanced Regenerative Medicine Protocol Platform</div>
+          <h2>${patient.demographics?.name || 'Patient'} - Personalized Treatment Protocol</h2>
+          <p>Generated: ${new Date().toLocaleDateString()} | Confidence Score: ${Math.round((protocol.confidence_score || 0.85) * 100)}%</p>
         </div>
         
         <div class="patient-info">
-          <h3>Patient Information</h3>
-          <p><strong>Name:</strong> ${patient.demographics?.name || 'N/A'}</p>
-          <p><strong>Age:</strong> ${patient.demographics?.age || 'N/A'}</p>
-          <p><strong>Gender:</strong> ${patient.demographics?.gender || 'N/A'}</p>
-          <p><strong>Chief Complaint:</strong> ${patient.chief_complaint || 'N/A'}</p>
-        </div>
-
-        <div class="section">
-          <h3 class="section-title">Treatment Philosophy</h3>
-          <p><strong>${SCHOOLS_OF_THOUGHT[protocol.school_of_thought]?.name || 'Unknown'}</strong></p>
-          <p>${SCHOOLS_OF_THOUGHT[protocol.school_of_thought]?.description || ''}</p>
-        </div>
-
-        <div class="section">
-          <h3 class="section-title">AI Clinical Reasoning</h3>
-          <div>${protocol.ai_reasoning || 'Protocol generated using evidence-based regenerative medicine guidelines.'}</div>
-        </div>
-
-        <div class="section">
-          <h3 class="section-title">Treatment Protocol Steps</h3>
-          ${protocol.protocol_steps?.map((step, index) => `
-            <div class="protocol-step">
-              <h4>Step ${step.step_number}: ${step.therapy}</h4>
-              <p><strong>Dosage:</strong> ${step.dosage}</p>
-              <p><strong>Delivery Method:</strong> ${step.delivery_method}</p>
-              <p><strong>Timing:</strong> ${step.timing}</p>
-              <p><strong>Expected Outcome:</strong> ${step.expected_outcome}</p>
-              <p><strong>Timeframe:</strong> ${step.timeframe}</p>
-              <p><strong>Monitoring:</strong> ${step.monitoring_parameters?.join(', ') || 'Standard monitoring'}</p>
+          <h3>📋 Patient Information</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+              <p><strong>Name:</strong> ${patient.demographics?.name || 'N/A'}</p>
+              <p><strong>Age:</strong> ${patient.demographics?.age || 'N/A'}</p>
+              <p><strong>Gender:</strong> ${patient.demographics?.gender || 'N/A'}</p>
             </div>
-          `).join('') || '<p>No protocol steps available</p>'}
-        </div>
-
-        ${protocol.cost_estimate ? `
-          <div class="section">
-            <h3 class="section-title">Cost Estimate</h3>
-            <div class="cost-estimate">
-              <p>Estimated Treatment Cost: ${protocol.cost_estimate}</p>
-              <p style="font-size: 12px; font-weight: normal;">*Costs may vary based on location, insurance coverage, and specific requirements</p>
+            <div>
+              <p><strong>Chief Complaint:</strong> ${patient.chief_complaint || 'N/A'}</p>
+              <p><strong>Protocol Generated:</strong> ${new Date().toLocaleDateString()}</p>
             </div>
           </div>
-        ` : ''}
+        </div>
 
         <div class="section">
-          <h3 class="section-title">Timeline & Expected Outcomes</h3>
-          ${Object.entries(protocol.timeline_predictions || {}).map(([phase, description]) => `
-            <p><strong>${phase.replace(/_/g, ' ').toUpperCase()}:</strong> ${description}</p>
-          `).join('')}
-          ${protocol.expected_outcomes?.length ? `
-            <h4>Expected Benefits:</h4>
-            <ul>
-              ${protocol.expected_outcomes.map(outcome => `<li>${outcome}</li>`).join('')}
-            </ul>
-          ` : ''}
+          <h3 class="section-title">🎯 Treatment Philosophy: ${school?.name || 'Unknown'}</h3>
+          <p><strong>Description:</strong> ${school?.description || ''}</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+            <div class="success-metrics">
+              <p><strong>Success Rate:</strong> ${school?.successRate || 'Variable'}</p>
+              <p><strong>Evidence Level:</strong> ${school?.evidenceLevel || 'Clinical'}</p>
+            </div>
+            <div class="cost-estimate">
+              <p>Investment Range: ${school?.costRange || 'Variable'}</p>
+            </div>
+          </div>
+          ${school?.legalStatus ? `<div class="legal-status"><strong>Legal Status:</strong> ${school.legalStatus}</div>` : ''}
+        </div>
+
+        <div class="section">
+          <h3 class="section-title">🧠 AI Clinical Reasoning</h3>
+          <div style="white-space: pre-line; background: #f9fafb; padding: 15px; border-radius: 8px;">
+            ${protocol.ai_reasoning || 'Protocol generated using evidence-based regenerative medicine guidelines with comprehensive 7-section patient education approach.'}
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title">💊 Treatment Protocol Steps</h3>
+          ${protocol.protocol_steps?.map((step, index) => `
+            <div class="protocol-step">
+              <h4 style="color: #1e40af; margin-bottom: 10px;">Step ${step.step_number}: ${step.therapy}</h4>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                  <p><strong>Dosage:</strong> ${step.dosage}</p>
+                  <p><strong>Delivery Method:</strong> ${step.delivery_method}</p>
+                  <p><strong>Timing:</strong> ${step.timing}</p>
+                </div>
+                <div>
+                  <p><strong>Expected Outcome:</strong> ${step.expected_outcome}</p>
+                  <p><strong>Timeframe:</strong> ${step.timeframe}</p>
+                  ${step.monitoring_parameters?.length ? `<p><strong>Monitoring:</strong> ${step.monitoring_parameters.join(', ')}</p>` : ''}
+                </div>
+              </div>
+            </div>
+          `).join('') || '<p>Comprehensive protocol details available in AI Clinical Reasoning section above.</p>'}
+        </div>
+
+        <div class="section">
+          <h3 class="section-title">⏰ Timeline & Expected Outcomes</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+              ${Object.entries(protocol.timeline_predictions || {}).map(([phase, description]) => `
+                <div style="margin-bottom: 15px;">
+                  <h5 style="color: #374151; margin-bottom: 5px;">${phase.replace(/_/g, ' ').toUpperCase()}</h5>
+                  <p style="font-size: 14px; color: #6b7280;">${description}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div>
+              ${protocol.expected_outcomes?.length ? `
+                <h5 style="color: #374151; margin-bottom: 10px;">Expected Benefits:</h5>
+                <ul style="padding-left: 20px;">
+                  ${protocol.expected_outcomes.map(outcome => `<li style="margin-bottom: 5px; font-size: 14px;">${outcome}</li>`).join('')}
+                </ul>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title">📚 Supporting Evidence & Research</h3>
+          ${protocol.supporting_evidence?.length ? 
+            protocol.supporting_evidence.map((evidence, index) => `
+              <div class="evidence-citation">
+                <strong>Citation ${index + 1}:</strong> ${evidence.citation || evidence.finding || evidence}
+                ${evidence.evidence_level ? `<br><span style="color: #059669;">Evidence Level: ${evidence.evidence_level}</span>` : ''}
+                ${evidence.pmid ? `<br><span style="color: #3b82f6;">PMID: ${evidence.pmid}</span>` : ''}
+              </div>
+            `).join('') 
+            : '<p>Protocol based on comprehensive evidence-based regenerative medicine guidelines and international best practices.</p>'
+          }
         </div>
 
         ${protocol.contraindications?.length ? `
           <div class="section">
-            <h3 class="section-title">Contraindications & Safety</h3>
-            <ul>
-              ${protocol.contraindications.map(item => `<li>${item}</li>`).join('')}
+            <h3 class="section-title">⚠️ Contraindications & Safety</h3>
+            <ul style="padding-left: 20px;">
+              ${protocol.contraindications.map(item => `<li style="margin-bottom: 8px;">${item}</li>`).join('')}
             </ul>
           </div>
         ` : ''}
 
         ${protocol.legal_warnings?.length ? `
           <div class="section">
-            <h3 class="section-title">Legal & Regulatory Warnings</h3>
+            <h3 class="section-title">⚖️ Legal & Regulatory Information</h3>
             ${protocol.legal_warnings.map(warning => `
               <div class="warning-box">
-                <p>${warning}</p>
+                <p style="margin: 0;">${warning}</p>
               </div>
             `).join('')}
           </div>
         ` : ''}
 
-        <div class="section">
-          <h3 class="section-title">Supporting Evidence</h3>
-          ${protocol.supporting_evidence?.length ? 
-            protocol.supporting_evidence.map((evidence, index) => `
-              <div class="evidence-citation">
-                <p><strong>Citation ${index + 1}:</strong> ${evidence.citation || evidence.finding || evidence}</p>
-                ${evidence.evidence_level ? `<p>Evidence Level: ${evidence.evidence_level}</p>` : ''}
-              </div>
-            `).join('') 
-            : '<p>Evidence-based protocol using current regenerative medicine guidelines</p>'
-          }
-        </div>
-
-        <div class="section">
-          <p style="text-align: center; font-size: 12px; color: #6b7280; margin-top: 40px;">
-            Generated by RegenPro.ai - Advanced Regenerative Medicine Platform<br>
-            Confidence Score: ${Math.round((protocol.confidence_score || 0.85) * 100)}%<br>
-            This protocol should be reviewed by a qualified healthcare provider before implementation.
-          </p>
+        <div class="footer">
+          <p><strong>Generated by RegenPro.ai</strong> - The World's Most Advanced Regenerative Medicine Platform</p>
+          <p>Confidence Score: ${Math.round((protocol.confidence_score || 0.85) * 100)}% | Protocol ID: ${protocol.patient_id}</p>
+          <p style="margin-top: 10px; font-style: italic;">This protocol should be reviewed by a qualified healthcare provider before implementation.</p>
+          <p style="margin-top: 5px;">© ${new Date().getFullYear()} RegenPro.ai - Evidence-Based Regenerative Medicine</p>
         </div>
       </body>
     </html>
   `;
 
-  // Create and trigger PDF download
   const newWindow = window.open('', '_blank');
   newWindow.document.write(protocolHTML);
   newWindow.document.close();
