@@ -424,7 +424,7 @@ class ComprehensiveLiteratureService:
             "follow_up_care": "US-based follow-up care coordination available"
         }
 
-class RegenerativeMedicineAI:
+
     def __init__(self, api_key: str):
         # Use the Emergent LLM key if available, fallback to OpenAI key
         self.emergent_key = EMERGENT_LLM_KEY if EMERGENT_LLM_KEY else api_key
