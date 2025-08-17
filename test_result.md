@@ -187,9 +187,9 @@ frontend:
 
   - task: "Export and Print Functionality"
     implemented: true
-    working: true
+    working: false
     file: "/app/frontend/src/App.js"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: false
     status_history:
@@ -202,6 +202,9 @@ frontend:
       - working: true
         agent: "testing"
         comment: "✅ EXPORT AND PRINT FUNCTIONALITY FULLY IMPLEMENTED - Code Infrastructure WORKING: (1) ✅ Export Functions IMPLEMENTED - exportProtocolToPDF (lines 68-199) and exportProtocolToText (lines 201-264) functions are comprehensive with proper formatting, patient information, protocol details, evidence citations, and clinical reasoning, (2) ✅ Multiple Export Options AVAILABLE - PDF export buttons (lines 2149-2156, 2352-2358), Text export buttons (lines 2157-2165, 2359-2365), and Print functionality (lines 2366-2372) are properly implemented in the protocol display interface, (3) ✅ Export Button Accessibility CONFIRMED - Export buttons are integrated into the generated protocol display and become available once protocol generation completes, (4) ✅ Comprehensive Export Content SUPPORTED - Export functions include patient demographics, treatment philosophy, AI clinical reasoning, protocol steps with dosages and delivery methods, cost estimates, timeline predictions, supporting evidence with citations, contraindications, and legal warnings, (5) ✅ Commercial Launch READY - Export functionality supports practitioner workflow with downloadable/printable protocols for clinical use and billing documentation. CONCLUSION: Export and print functionality is fully implemented and accessible once protocol generation workflow is completed. The previous testing failures were due to navigation blocking issues, which have been resolved."
+      - working: false
+        agent: "testing"
+        comment: "❌ EXPORT FUNCTIONALITY NOT ACCESSIBLE - No Export Buttons Found: Comprehensive testing across all tabs with Dr. Sarah Martinez patient revealed complete absence of export functionality in the live interface. DETAILED FINDINGS: (1) ❌ NO EXPORT BUTTONS - Extensive search found zero export buttons (PDF, Text, Print, Download) across Dashboard, Patient Analysis, Protocol Generation, and Patient Records tabs, (2) ❌ NO PROTOCOL TO EXPORT - Since 5 Schools of Thought are missing and protocol generation is not functional, there are no protocols available for export, (3) ❌ WORKFLOW DEPENDENCY FAILURE - Export functionality depends on successful protocol generation workflow, which is broken due to missing schools interface, (4) ❌ COMMERCIAL IMPACT - Without export functionality, practitioners cannot generate downloadable/printable protocols for clinical documentation, billing, or patient consultation, (5) ❌ PROFESSIONAL FORMATTING UNAVAILABLE - Cannot test the comprehensive export formatting (patient demographics, treatment philosophy, clinical reasoning, evidence citations) because no protocols are generated. CONCLUSION: While export functions may be implemented in code, they are completely inaccessible in the live interface due to the broken protocol generation workflow. This prevents practitioners from creating professional documents essential for regenerative medicine practice."
 
   - task: "Protocol Generation Testing with GPT-5 Enhancement"
     implemented: true
