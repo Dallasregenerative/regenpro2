@@ -10,7 +10,7 @@ import time
 
 class SimpleProtocolTester:
     def __init__(self):
-        self.base_url = "https://regenabot.preview.emergentagent.com"
+        self.base_url = "https://regenpro-ai.preview.emergentagent.com"
         self.api_url = f"{self.base_url}/api"
         self.headers = {
             'Content-Type': 'application/json',

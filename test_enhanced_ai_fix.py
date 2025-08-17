@@ -7,7 +7,7 @@ import sys
 def test_enhanced_explainable_ai_objectid_fix():
     """Test Enhanced Explainable AI after ObjectId cleaning fix"""
     
-    base_url = "https://regenabot.preview.emergentagent.com"
+    base_url = "https://regenpro-ai.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     headers = {
         'Content-Type': 'application/json',

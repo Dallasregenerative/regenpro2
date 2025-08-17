@@ -12,7 +12,7 @@ from datetime import datetime
 
 class ComprehensiveE2ETester:
     def __init__(self):
-        self.base_url = "https://9c3b33cc-d3b9-44f5-bbe2-9984b7d32a22.preview.emergentagent.com"
+        self.base_url = "https://regenpro-ai.preview.emergentagent.com"
         self.api_url = f"{self.base_url}/api"
         self.headers = {
             'Content-Type': 'application/json',

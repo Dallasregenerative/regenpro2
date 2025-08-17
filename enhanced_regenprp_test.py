@@ -10,7 +10,7 @@ import sys
 from datetime import datetime
 
 class EnhancedRegenProTester:
-    def __init__(self, base_url="https://9c3b33cc-d3b9-44f5-bbe2-9984b7d32a22.preview.emergentagent.com"):
+    def __init__(self, base_url="https://regenpro-ai.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
