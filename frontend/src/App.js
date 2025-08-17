@@ -58,7 +58,15 @@ import {
   ChevronDown,
   MessageCircle,
   Send,
-  X
+  X,
+  Star,
+  ExternalLink,
+  TrendingDown,
+  Building2,
+  MapPin,
+  Calendar,
+  DollarSign,
+  Timer
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
