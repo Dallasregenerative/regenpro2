@@ -1033,7 +1033,7 @@ function App() {
                   Dashboard
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => setActiveTab("patient-input")} className="flex items-center gap-2">
+                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("patient-input"); }} className="flex items-center gap-2">
                   <User className="h-4 w-4" />
                   Patient Input
                 </DropdownMenuItem>
