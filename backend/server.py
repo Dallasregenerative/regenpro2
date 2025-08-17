@@ -5214,9 +5214,9 @@ async def generate_protocol(
     else:
         diagnostic_results = [DiagnosticResult(**result) for result in analysis["analysis_results"]]
     
-    # Generate protocol
-    protocol = await regen_ai.generate_regenerative_protocol(
-        patient_data, diagnostic_results, school
+    # Generate comprehensive protocol
+    protocol = await regen_ai.generate_comprehensive_protocol(
+        patient_data, school, include_evidence=True
     )
     
     # Store protocol
