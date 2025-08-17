@@ -457,7 +457,7 @@ Please extract and return as JSON:
   "clinical_significance": "significance for regenerative medicine"
 }}"""
                     
-                    response = await self.llm_chat.send_message(UserMessage(content=prompt))
+                    response = await self.llm_chat.send_message(prompt)
                     
                     # Try to parse JSON response
                     import json
