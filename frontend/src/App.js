@@ -1063,7 +1063,7 @@ function App() {
                   <Image className="h-4 w-4" />
                   Imaging AI
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setActiveTab("literature")} className="flex items-center gap-2">
+                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("literature"); }} className="flex items-center gap-2">
                   <BookOpen className="h-4 w-4" />
                   Literature
                 </DropdownMenuItem>
