@@ -383,6 +383,141 @@ class MedicalFileProcessor:
             logging.error(f"Lab results processing error: {str(e)}")
             return {"error": str(e), "confidence_score": 0.0}
 
+    async def _process_generic_medical_file(self, file_data: bytes, file_info: FileUpload) -> Dict[str, Any]:
+        """Process generic medical files (text documents, reports, etc.)"""
+        
+        try:
+            # Try to decode as text
+            if file_info.file_type in ['document', 'text']:
+                try:
+                    text_content = file_data.decode('utf-8')
+                except UnicodeDecodeError:
+                    try:
+                        text_content = file_data.decode('latin-1')
+                    except UnicodeDecodeError:
+                        return {"error": "Unable to decode file content", "confidence_score": 0.0}
+            else:
+                text_content = f"Binary file: {file_info.filename} ({file_info.file_type})"
+            
+            # Use LLM to extract medical information if available
+            if self.llm_chat and len(text_content) > 10:
+                try:
+                    prompt = f"""Extract medical information from this clinical document:
+
+Document Content:
+{text_content[:4000]}  # Limit to first 4000 chars
+
+Please extract and return as JSON:
+{{
+  "document_type": "type of medical document",
+  "key_findings": ["list", "of", "key", "findings"],
+  "diagnosis": "primary diagnosis if mentioned",
+  "recommendations": ["list", "of", "recommendations"],
+  "medications": ["list", "of", "medications"],
+  "procedures": ["list", "of", "procedures"],
+  "lab_values": {{"parameter": "value"}},
+  "imaging_findings": ["list", "of", "imaging", "findings"],
+  "clinical_significance": "significance for regenerative medicine"
+}}"""
+                    
+                    response = await self.llm_chat.send_message(UserMessage(content=prompt))
+                    
+                    # Try to parse JSON response
+                    import json
+                    try:
+                        extracted_data = json.loads(response.content)
+                        
+                        return {
+                            "document_type": extracted_data.get("document_type", "medical_document"),
+                            "extracted_content": extracted_data,
+                            "full_text": text_content[:1000],  # First 1000 chars
+                            "key_findings": extracted_data.get("key_findings", []),
+                            "clinical_significance": extracted_data.get("clinical_significance", ""),
+                            "regenerative_relevance": self._assess_regenerative_relevance(text_content),
+                            "confidence_score": 0.85,
+                            "processing_method": "llm_extraction"
+                        }
+                    except json.JSONDecodeError:
+                        # Fallback if LLM doesn't return valid JSON
+                        return {
+                            "document_type": "medical_document",
+                            "extracted_content": response.content[:500],
+                            "full_text": text_content[:1000],
+                            "key_findings": self._extract_key_findings_basic(text_content),
+                            "regenerative_relevance": self._assess_regenerative_relevance(text_content),
+                            "confidence_score": 0.70,
+                            "processing_method": "llm_text_analysis"
+                        }
+                        
+                except Exception as e:
+                    logging.error(f"LLM processing failed for generic file: {str(e)}")
+                    # Fall through to basic processing
+            
+            # Basic text analysis fallback
+            return {
+                "document_type": "medical_document",
+                "extracted_content": {
+                    "filename": file_info.filename,
+                    "file_type": file_info.file_type,
+                    "file_category": file_info.file_category,
+                    "content_preview": text_content[:500] if len(text_content) > 500 else text_content
+                },
+                "full_text": text_content[:1000],
+                "key_findings": self._extract_key_findings_basic(text_content),
+                "regenerative_relevance": self._assess_regenerative_relevance(text_content),
+                "confidence_score": 0.60,
+                "processing_method": "basic_text_analysis"
+            }
+            
+        except Exception as e:
+            logging.error(f"Generic file processing error: {str(e)}")
+            return {"error": str(e), "confidence_score": 0.0}
+    
+    def _extract_key_findings_basic(self, text: str) -> List[str]:
+        """Basic keyword-based extraction of key findings"""
+        findings = []
+        
+        # Common medical terms to look for
+        medical_keywords = [
+            "osteoarthritis", "cartilage", "joint space", "osteophytes", "synovial",
+            "inflammation", "edema", "effusion", "meniscus", "ligament", "tendon",
+            "fracture", "dislocation", "stenosis", "herniation", "tear", "rupture",
+            "grade", "moderate", "severe", "mild", "chronic", "acute"
+        ]
+        
+        text_lower = text.lower()
+        for keyword in medical_keywords:
+            if keyword in text_lower:
+                # Find sentences containing the keyword
+                sentences = text.split('.')
+                for sentence in sentences:
+                    if keyword in sentence.lower() and len(sentence.strip()) > 10:
+                        findings.append(sentence.strip())
+                        break
+        
+        return findings[:5]  # Return max 5 findings
+    
+    def _assess_regenerative_relevance(self, text: str) -> str:
+        """Assess relevance for regenerative medicine"""
+        text_lower = text.lower()
+        
+        regen_keywords = [
+            "prp", "platelet", "stem cell", "cartilage", "osteoarthritis", 
+            "joint", "regenerative", "bmac", "bone marrow", "growth factor",
+            "tissue engineering", "cell therapy", "injection", "arthritis"
+        ]
+        
+        relevance_score = sum(1 for keyword in regen_keywords if keyword in text_lower)
+        
+        if relevance_score >= 5:
+            return "high_relevance"
+        elif relevance_score >= 3:
+            return "moderate_relevance"
+        elif relevance_score >= 1:
+            return "low_relevance"
+        else:
+            return "minimal_relevance"
+
     async def _simulate_dicom_analysis(self, filename: str) -> Dict[str, Any]:
         """Simulate DICOM analysis when pydicom is not available"""
         
