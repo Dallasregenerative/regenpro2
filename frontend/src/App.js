@@ -1037,7 +1037,7 @@ function App() {
                   <User className="h-4 w-4" />
                   Patient Input
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setActiveTab("file-upload")} className="flex items-center gap-2">
+                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("file-upload"); }} className="flex items-center gap-2">
                   <Upload className="h-4 w-4" />
                   File Upload
                 </DropdownMenuItem>
