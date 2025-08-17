@@ -4900,36 +4900,36 @@ async def approve_protocol(
 async def list_therapies():
     """Get comprehensive therapy database"""
     return {
-        "therapies": [therapy.dict() for therapy in regen_ai.therapy_database.values()],
+        "therapies": list(regen_ai.therapy_database.values()),  # Remove .dict() call
         "schools_of_thought": {
             "traditional_autologous": {
                 "name": "Traditional Autologous (US Legal)",
                 "description": "FDA-approved autologous therapies: PRP, BMAC",
-                "therapies": ["prp", "bmac"],
+                "therapies": ["PRP", "BMAC"],
                 "legal_status": "Fully approved in US"
             },
             "autologous_non_us": {
                 "name": "Autologous (Non-US Legal)",
                 "description": "Advanced autologous therapies available internationally",
-                "therapies": ["prp", "bmac", "whartons_jelly"],
+                "therapies": ["PRP", "BMAC", "Adipose-Derived Stem Cells"],
                 "legal_status": "Approved in select countries"
             },
             "biologics": {
                 "name": "Biologics & Allogenic Therapies",
                 "description": "Donor-derived regenerative therapies",
-                "therapies": ["whartons_jelly", "msc_exosomes", "cord_blood"],
+                "therapies": ["Wharton's Jelly MSCs", "MSC Exosomes", "Cord Blood"],
                 "legal_status": "Variable by jurisdiction"
             },
             "experimental": {
                 "name": "Experimental & Cutting-Edge",
                 "description": "Latest research and experimental protocols",
-                "therapies": ["msc_exosomes", "cord_blood", "genetic_therapies"],
+                "therapies": ["NK Cell Therapy", "CRISPR Gene Editing", "CAR-T Stem Cells"],
                 "legal_status": "Research/investigational"
             },
             "ai_optimized": {
                 "name": "AI-Optimized Best Protocol",
                 "description": "AI selects optimal therapy regardless of regulatory status",
-                "therapies": "all_available",
+                "therapies": ["AI-Selected Combination Therapy"],
                 "legal_status": "AI provides regulatory warnings"
             }
         }
