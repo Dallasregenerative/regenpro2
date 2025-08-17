@@ -1,0 +1,70 @@
+COMPREHENSIVE LABORATORY PANEL
+
+Patient: Michael Chen
+DOB: 07/15/1978
+MRN: MC-789456
+Collection Date: December 10, 2024
+Ordering Provider: Dr. Sarah Johnson, MD
+
+COMPLETE BLOOD COUNT (CBC):
+WBC: 6.8 K/uL (Normal: 4.0-11.0)
+RBC: 4.6 M/uL (Normal: 4.2-5.8)
+Hemoglobin: 14.2 g/dL (Normal: 13.5-17.5)
+Hematocrit: 42.1% (Normal: 41-53)
+Platelets: 285 K/uL (Normal: 150-450) *** EXCELLENT FOR PRP THERAPY ***
+Mean Platelet Volume: 8.9 fL (Normal: 8.0-12.0)
+
+COMPREHENSIVE METABOLIC PANEL:
+Glucose: 92 mg/dL (Normal: 70-100)
+BUN: 18 mg/dL (Normal: 7-25)
+Creatinine: 1.1 mg/dL (Normal: 0.7-1.3)
+eGFR: >90 mL/min/1.73m² (Normal: >90)
+Sodium: 141 mEq/L (Normal: 136-145)
+Potassium: 4.2 mEq/L (Normal: 3.5-5.3)
+Chloride: 102 mEq/L (Normal: 98-110)
+CO2: 24 mEq/L (Normal: 21-31)
+
+INFLAMMATORY MARKERS:
+C-Reactive Protein (CRP): 2.8 mg/L (Normal: <3.0) - MILDLY ELEVATED
+Erythrocyte Sedimentation Rate (ESR): 28 mm/hr (Normal: 0-20) - ELEVATED
+Interleukin-6 (IL-6): 3.2 pg/mL (Normal: <1.8) - ELEVATED *** INDICATES CHRONIC INFLAMMATION ***
+
+LIPID PANEL:
+Total Cholesterol: 198 mg/dL (Normal: <200)
+HDL: 52 mg/dL (Normal: >40)
+LDL: 128 mg/dL (Normal: <130)
+Triglycerides: 89 mg/dL (Normal: <150)
+
+REGENERATIVE MEDICINE SPECIFIC MARKERS:
+Vitamin D, 25-OH: 31 ng/mL (Normal: 30-100) *** BORDERLINE LOW - SUPPLEMENT RECOMMENDED ***
+Vitamin B12: 485 pg/mL (Normal: 300-900)
+Folate: 12.8 ng/mL (Normal: 2.7-17.0)
+Insulin-like Growth Factor 1 (IGF-1): 165 ng/mL (Normal: 109-284 for age 45)
+Testosterone, Total: 485 ng/dL (Normal: 300-1000) - GOOD FOR TISSUE REPAIR
+
+CARTILAGE AND JOINT SPECIFIC BIOMARKERS:
+Type II Collagen C-Telopeptide (CTX-II): 485 ng/mmol creatinine (Normal: <300) *** ELEVATED - INDICATES CARTILAGE BREAKDOWN ***
+Cartilage Oligomeric Matrix Protein (COMP): 12.8 U/L (Normal: <10.0) *** ELEVATED - CARTILAGE DEGRADATION MARKER ***
+Hyaluronic Acid: 42 ng/mL (Normal: <75) - NORMAL
+
+GROWTH FACTOR ASSESSMENT:
+Platelet-Derived Growth Factor (PDGF): 18.2 ng/mL (Normal: 15-25) - GOOD
+Transforming Growth Factor-β1 (TGF-β1): 28.5 ng/mL (Normal: 20-35) - EXCELLENT FOR REGENERATION
+Vascular Endothelial Growth Factor (VEGF): 115 pg/mL (Normal: 80-200) - GOOD
+
+INTERPRETATION:
+1. Excellent platelet count and function for PRP therapy
+2. Evidence of chronic joint inflammation (elevated IL-6, ESR)
+3. Active cartilage breakdown (elevated CTX-II, COMP)
+4. Good baseline growth factor levels
+5. Borderline vitamin D - supplementation recommended before treatment
+6. Overall excellent candidate for regenerative therapies
+
+RECOMMENDATIONS:
+- Vitamin D supplementation to optimize levels >40 ng/mL before regenerative treatment
+- Consider omega-3 fatty acids for anti-inflammatory effects
+- Baseline markers established for treatment monitoring
+- Repeat inflammatory markers 3 months post-treatment
+
+Lab Director: Dr. Patricia Wong, MD, PhD - Clinical Pathology
+Report Date: December 10, 2024
