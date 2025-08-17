@@ -295,6 +295,32 @@ Focus exclusively on regenerative medicine differential diagnosis. Format all re
             except Exception as e:
                 logging.error(f"Failed to initialize Emergent LLM integration: {str(e)}")
                 self.llm_chat = None
+    
+    def _initialize_therapy_database(self):
+        """Initialize the therapy database with regenerative medicine treatments"""
+        return {
+            "PRP": {
+                "name": "Platelet-Rich Plasma",
+                "mechanism": ["Growth factor release", "Tissue regeneration", "Anti-inflammatory"],
+                "indications": ["Osteoarthritis", "Tendinopathies", "Ligament injuries"],
+                "success_rate": 0.75,
+                "evidence_level": "Level II"
+            },
+            "BMAC": {
+                "name": "Bone Marrow Aspirate Concentrate", 
+                "mechanism": ["Mesenchymal stem cells", "Growth factors", "Tissue engineering"],
+                "indications": ["Cartilage defects", "Bone healing", "Complex injuries"],
+                "success_rate": 0.80,
+                "evidence_level": "Level II"
+            },
+            "Stem_Cell_Therapy": {
+                "name": "Mesenchymal Stem Cell Therapy",
+                "mechanism": ["Cellular differentiation", "Paracrine signaling", "Immunomodulation"],
+                "indications": ["Degenerative conditions", "Tissue regeneration", "Chronic pain"],
+                "success_rate": 0.70,
+                "evidence_level": "Level III"
+            }
+        }
 
 class ComprehensiveLiteratureService:
     def __init__(self):
