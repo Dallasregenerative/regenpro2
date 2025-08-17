@@ -93,6 +93,22 @@ class MedicalFileProcessor:
             'medical': ['.dcm', '.dicom', '.hl7']
         }
         
+    def _is_text_content(self, file_data: bytes) -> bool:
+        """Check if file data appears to be text content"""
+        try:
+            # Try to decode as text
+            file_data[:1000].decode('utf-8')
+            return True
+        except UnicodeDecodeError:
+            try:
+                file_data[:1000].decode('latin-1')
+                # Check if it contains mostly printable characters
+                text_content = file_data[:1000].decode('latin-1')
+                printable_chars = sum(1 for char in text_content if char.isprintable() or char.isspace())
+                return printable_chars / len(text_content) > 0.8
+            except:
+                return False
+
     async def process_uploaded_file(self, file_data: bytes, file_info: FileUpload) -> ProcessedFileData:
         """Main file processing orchestrator"""
         start_time = datetime.utcnow()
