@@ -1046,7 +1046,7 @@ function App() {
                   Patient Records
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => setActiveTab("patient-analysis")} className="flex items-center gap-2">
+                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("patient-analysis"); }} className="flex items-center gap-2">
                   <Brain className="h-4 w-4" />
                   AI Analysis
                 </DropdownMenuItem>
