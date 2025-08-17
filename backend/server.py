@@ -424,9 +424,7 @@ class ComprehensiveLiteratureService:
             "follow_up_care": "US-based follow-up care coordination available"
         }
 
-
 # Initialize AI engine and advanced services
-        
     def _initialize_therapy_database(self):
         """Initialize comprehensive therapy database"""
         return {
