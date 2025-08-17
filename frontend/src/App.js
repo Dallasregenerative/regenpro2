@@ -1059,7 +1059,7 @@ function App() {
                   ML Prediction
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => setActiveTab("imaging-ai")} className="flex items-center gap-2">
+                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("imaging-ai"); }} className="flex items-center gap-2">
                   <Image className="h-4 w-4" />
                   Imaging AI
                 </DropdownMenuItem>
