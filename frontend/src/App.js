@@ -1067,7 +1067,7 @@ function App() {
                   <BookOpen className="h-4 w-4" />
                   Literature
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setActiveTab("federated-learning")} className="flex items-center gap-2">
+                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("federated-learning"); }} className="flex items-center gap-2">
                   <Network className="h-4 w-4" />
                   Federated Learning
                 </DropdownMenuItem>
