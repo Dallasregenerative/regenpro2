@@ -129,6 +129,55 @@ class DiagnosticResult(BaseModel):
     mechanisms_involved: List[str] = []
     regenerative_targets: List[str] = []
 
+class LiteratureEvidence(BaseModel):
+    pmid: Optional[str] = None
+    title: str
+    authors: List[str] = []
+    journal: str
+    year: int
+    doi: Optional[str] = None
+    abstract: Optional[str] = None
+    evidence_level: str
+    relevance_score: float
+    study_type: str
+    population_size: Optional[int] = None
+    intervention: Optional[str] = None
+    outcomes: Optional[str] = None
+    citations: Optional[int] = None
+
+class ComprehensiveEvidence(BaseModel):
+    supporting_studies: List[LiteratureEvidence] = []
+    meta_analyses: List[LiteratureEvidence] = []
+    clinical_guidelines: List[str] = []
+    regulatory_status: Dict[str, str] = {}
+    thought_leader_opinions: List[str] = []
+    international_availability: Dict[str, bool] = {}
+    cost_effectiveness_data: Optional[str] = None
+    long_term_safety_data: Optional[str] = None
+
+class EnhancedProtocolStep(BaseModel):
+    step_number: int
+    therapy: str
+    dosage: str
+    preparation_method: Optional[str] = None
+    delivery_method: str
+    injection_sites: Optional[List[str]] = []
+    timing: str
+    frequency: Optional[str] = None
+    duration: Optional[str] = None
+    equipment_required: Optional[List[str]] = []
+    pre_procedure_requirements: Optional[List[str]] = []
+    post_procedure_care: Optional[List[str]] = []
+    monitoring_parameters: List[str] = []
+    expected_outcome: str
+    timeframe: str
+    success_probability: Optional[float] = None
+    alternative_options: Optional[List[str]] = []
+    contraindications: Optional[List[str]] = []
+    complications_to_watch: Optional[List[str]] = []
+    evidence_support: Optional[ComprehensiveEvidence] = None
+
+# Keep ProtocolStep for backward compatibility
 class ProtocolStep(BaseModel):
     step_number: int
     therapy: str
