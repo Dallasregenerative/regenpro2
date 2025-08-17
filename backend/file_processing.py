@@ -1084,9 +1084,7 @@ Respond with a structured JSON object containing the comprehensive analysis.
         # Use Emergent LLM if available
         if self.llm_chat:
             try:
-                from emergentintegrations.llm.chat import UserMessage
-                user_message = UserMessage(content=analysis_prompt)
-                ai_response = await self.llm_chat.send_message(user_message)
+                ai_response = await self.llm_chat.send_message(analysis_prompt)
                 
                 try:
                     # Try to parse as JSON first
