@@ -25,6 +25,14 @@ from pydantic import BaseModel, Field
 import re
 import xml.etree.ElementTree as ET
 
+# Import emergentintegrations for LLM access
+try:
+    from emergentintegrations.llm.chat import LlmChat, UserMessage
+    EMERGENT_AVAILABLE = True
+except ImportError:
+    EMERGENT_AVAILABLE = False
+    logging.warning("Emergent integrations not available for file processing")
+
 # Medical file format imports
 try:
     import pydicom
