@@ -1050,7 +1050,7 @@ function App() {
                   <Brain className="h-4 w-4" />
                   AI Analysis
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setActiveTab("protocol-generation")} className="flex items-center gap-2">
+                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("protocol-generation"); }} className="flex items-center gap-2">
                   <Pill className="h-4 w-4" />
                   Protocol Generation
                 </DropdownMenuItem>
