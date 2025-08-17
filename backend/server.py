@@ -195,15 +195,22 @@ class RegenerativeProtocol(BaseModel):
     school_of_thought: SchoolOfThought
     primary_diagnoses: List[str]
     protocol_steps: List[ProtocolStep]
-    supporting_evidence: List[Dict[str, Any]]
-    expected_outcomes: List[str]
-    timeline_predictions: Dict[str, str]
-    contraindications: List[str]
-    legal_warnings: List[str]
+    enhanced_steps: List[EnhancedProtocolStep] = []  # New enhanced steps
+    supporting_evidence: List[Union[Dict[str, Any], str, LiteratureEvidence]] = []
+    comprehensive_evidence: Optional[ComprehensiveEvidence] = None  # New comprehensive evidence
+    expected_outcomes: List[str] = []
+    timeline_predictions: Dict[str, str] = {}
+    contraindications: List[str] = []
+    legal_warnings: List[str] = []
     cost_estimate: Optional[str] = None
     confidence_score: float
     ai_reasoning: str
+    regulatory_analysis: Optional[Dict[str, Any]] = None  # New regulatory analysis
+    international_options: Optional[Dict[str, Any]] = None  # New international options
+    thought_leader_endorsements: List[str] = []  # New thought leader endorsements
     created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    version: str = "2.0"  # Version for tracking enhancements
     approved_at: Optional[datetime] = None
     status: str = "draft"
 
