@@ -2062,7 +2062,7 @@ async def process_all_patient_files(
         
         # Trigger new comprehensive analysis with files
         patient_data = PatientData(**patient)
-        ai_engine = RegenerativeMedicineAI(EMERGENT_LLM_KEY if EMERGENT_LLM_KEY else OPENAI_API_KEY)
+        ai_engine = ComprehensiveLiteratureService()
         
         # Use the correct method signature for analyze_patient_data
         diagnostic_results = await ai_engine.analyze_patient_data(patient_data)
