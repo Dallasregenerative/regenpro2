@@ -650,7 +650,7 @@ Please extract and return as JSON:
         # Try Emergent LLM integration first (GPT-5)
         if self.llm_chat:
             try:
-                user_message = UserMessage(text=extraction_prompt)
+                user_message = extraction_prompt
                 ai_response = await self.llm_chat.send_message(user_message)
                 
                 try:
