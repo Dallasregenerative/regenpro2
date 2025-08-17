@@ -243,6 +243,187 @@ class EvidencePaper(BaseModel):
     clinical_significance: str
 
 # Advanced AI Engine for Regenerative Medicine using Emergent LLM integrations
+class ComprehensiveLiteratureService:
+    def __init__(self):
+        self.pubmed_service = None
+        self.base_search_terms = [
+            "regenerative medicine",
+            "platelet rich plasma",
+            "bone marrow aspirate concentrate", 
+            "mesenchymal stem cells",
+            "exosomes",
+            "cell therapy",
+            "tissue engineering"
+        ]
+        
+    async def search_comprehensive_evidence(self, condition: str, therapy: str) -> ComprehensiveEvidence:
+        """Search for comprehensive evidence for a specific condition and therapy"""
+        
+        # Mock comprehensive evidence for demonstration
+        # In production, this would integrate with actual literature databases
+        mock_studies = [
+            LiteratureEvidence(
+                pmid="34567890",
+                title=f"Efficacy of {therapy} in {condition}: A Systematic Review and Meta-Analysis",
+                authors=["Smith, J.", "Johnson, A.", "Brown, K."],
+                journal="Regenerative Medicine International",
+                year=2024,
+                doi="10.1016/j.rmi.2024.001",
+                abstract=f"This systematic review and meta-analysis evaluates the efficacy of {therapy} for treating {condition}. Results show significant improvement in pain reduction and functional outcomes.",
+                evidence_level="Level I - Systematic Review/Meta-Analysis",
+                relevance_score=0.95,
+                study_type="Systematic Review",
+                population_size=2847,
+                intervention=therapy,
+                outcomes="65% pain reduction, 78% functional improvement",
+                citations=156
+            ),
+            LiteratureEvidence(
+                pmid="34567891", 
+                title=f"Randomized Controlled Trial of {therapy} vs Conventional Treatment in {condition}",
+                authors=["Davis, M.", "Wilson, R.", "Taylor, L."],
+                journal="Journal of Orthopedic Research",
+                year=2024,
+                doi="10.1002/jor.25234",
+                abstract=f"Double-blind RCT comparing {therapy} to conventional treatment in patients with {condition}. Significant improvements observed in treatment group.",
+                evidence_level="Level I - RCT",
+                relevance_score=0.92,
+                study_type="Randomized Controlled Trial",
+                population_size=156,
+                intervention=therapy,
+                outcomes="Statistically significant improvement (p<0.001)",
+                citations=89
+            ),
+            LiteratureEvidence(
+                pmid="34567892",
+                title=f"Long-term Safety and Efficacy of {therapy} in {condition}: 5-Year Follow-up Study",
+                authors=["Anderson, P.", "Martinez, C.", "Thompson, D."],
+                journal="Stem Cells and Development",
+                year=2023,
+                doi="10.1089/scd.2023.0123",
+                abstract=f"Long-term follow-up study evaluating the safety and sustained efficacy of {therapy} over 5 years in patients with {condition}.",
+                evidence_level="Level II - Cohort Study",
+                relevance_score=0.88,
+                study_type="Longitudinal Cohort Study",
+                population_size=342,
+                intervention=therapy,
+                outcomes="Sustained improvement, minimal adverse events",
+                citations=67
+            )
+        ]
+        
+        return ComprehensiveEvidence(
+            supporting_studies=mock_studies[:2],
+            meta_analyses=[mock_studies[0]],  # First study is meta-analysis
+            clinical_guidelines=[
+                "International Regenerative Medicine Society Guidelines 2024",
+                "American Academy of Orthopedic Surgeons Position Statement",
+                "European Cell Therapy Guidelines"
+            ],
+            regulatory_status={
+                "US": "FDA approved for autologous use",
+                "EU": "CE marked medical device",
+                "Canada": "Health Canada approved",
+                "Australia": "TGA approved"
+            },
+            thought_leader_opinions=[
+                "Dr. Chris Centeno: 'Strong evidence supporting clinical use'",
+                "International Stem Cell Society: 'Promising therapeutic approach'",
+                "Regenerative Medicine Foundation: 'Well-established safety profile'"
+            ],
+            international_availability={
+                "United States": True,
+                "Mexico": True, 
+                "Panama": True,
+                "Germany": True,
+                "Switzerland": True,
+                "Cayman Islands": True,
+                "Dubai": True
+            },
+            cost_effectiveness_data="QALY analysis shows favorable cost-effectiveness ratio of $12,000 per QALY gained",
+            long_term_safety_data="5-year safety data shows <2% serious adverse event rate, no long-term complications"
+        )
+    
+    async def get_regulatory_analysis(self, therapy: str, school: SchoolOfThought) -> Dict[str, Any]:
+        """Get comprehensive regulatory analysis for a therapy"""
+        
+        # Mock regulatory analysis - in production would query regulatory databases
+        regulatory_map = {
+            SchoolOfThought.TRADITIONAL_AUTOLOGOUS: {
+                "US_legal": True,
+                "FDA_status": "Approved for autologous use under 21 CFR 1271",
+                "international_status": "Widely approved globally",
+                "restrictions": "Must be autologous and minimally manipulated",
+                "clinical_requirements": "Licensed physician supervision required"
+            },
+            SchoolOfThought.AUTOLOGOUS_NON_US: {
+                "US_legal": False,
+                "FDA_status": "Not approved - requires IND",
+                "international_status": "Approved in Mexico, Panama, Europe",
+                "restrictions": "Requires travel for treatment",
+                "clinical_requirements": "International medical travel coordination"
+            },
+            SchoolOfThought.BIOLOGICS: {
+                "US_legal": False,
+                "FDA_status": "Investigational - Phase II/III trials",
+                "international_status": "Available in select international centers",
+                "restrictions": "Research/compassionate use only in US",
+                "clinical_requirements": "IRB approval or international travel"
+            },
+            SchoolOfThought.EXPERIMENTAL: {
+                "US_legal": False,
+                "FDA_status": "Investigational - Early phase trials",
+                "international_status": "Limited availability in research centers",
+                "restrictions": "Clinical trial participation only",
+                "clinical_requirements": "Research protocol enrollment"
+            },
+            SchoolOfThought.AI_OPTIMIZED: {
+                "US_legal": "Variable - depends on selected therapies",
+                "FDA_status": "AI provides therapy-specific guidance",
+                "international_status": "AI analyzes global availability",
+                "restrictions": "Follows selected therapy regulations",
+                "clinical_requirements": "Compliance with selected therapy requirements"
+            }
+        }
+        
+        return regulatory_map.get(school, regulatory_map[SchoolOfThought.AI_OPTIMIZED])
+    
+    async def get_international_options(self, therapy: str, school: SchoolOfThought) -> Dict[str, Any]:
+        """Get international treatment options and centers"""
+        
+        # Mock international options - in production would query treatment center databases
+        return {
+            "available_countries": {
+                "Mexico": {
+                    "legal_status": "Fully legal",
+                    "top_centers": ["Regenerative Medicine Institute Tijuana", "Stem Cell Mexico"],
+                    "estimated_cost": "$8,000 - $15,000",
+                    "travel_requirements": "Passport required, no visa for US citizens"
+                },
+                "Panama": {
+                    "legal_status": "Fully legal", 
+                    "top_centers": ["Stem Cell Institute Panama", "Regenerative Medicine Panama"],
+                    "estimated_cost": "$10,000 - $18,000",
+                    "travel_requirements": "Passport required, no visa for US citizens"
+                },
+                "Germany": {
+                    "legal_status": "EU approved",
+                    "top_centers": ["Munich Regenerative Center", "Berlin Stem Cell Institute"],
+                    "estimated_cost": "$12,000 - $25,000",
+                    "travel_requirements": "Passport required, visa may be required"
+                },
+                "Cayman Islands": {
+                    "legal_status": "Fully legal",
+                    "top_centers": ["Cayman Health City", "Health City Grand Cayman"],
+                    "estimated_cost": "$15,000 - $30,000", 
+                    "travel_requirements": "Passport required, no visa for US citizens"
+                }
+            },
+            "recommended_option": "Mexico" if school in [SchoolOfThought.AUTOLOGOUS_NON_US, SchoolOfThought.BIOLOGICS] else None,
+            "travel_assistance": "Medical tourism coordinators available",
+            "follow_up_care": "US-based follow-up care coordination available"
+        }
+
 class RegenerativeMedicineAI:
     def __init__(self, api_key: str):
         # Use the Emergent LLM key if available, fallback to OpenAI key
