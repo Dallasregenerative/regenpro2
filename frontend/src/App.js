@@ -1054,7 +1054,7 @@ function App() {
                   <Pill className="h-4 w-4" />
                   Protocol Generation
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setActiveTab("outcome-prediction")} className="flex items-center gap-2">
+                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("outcome-prediction"); }} className="flex items-center gap-2">
                   <BarChart3 className="h-4 w-4" />
                   ML Prediction
                 </DropdownMenuItem>
