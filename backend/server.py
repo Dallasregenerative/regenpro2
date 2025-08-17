@@ -427,72 +427,7 @@ class ComprehensiveLiteratureService:
 # Initialize AI engine and advanced services
 
 
-    async def analyze_patient_data(self, patient_data: PatientData) -> List[DiagnosticResult]:
-        """Comprehensive multi-modal patient analysis with differential diagnosis using Emergent LLM"""
-        
-        try:
-            # Get uploaded files for multi-modal integration
-            uploaded_files = {}
-            if file_processor:
-                try:
-                    file_summary = await file_processor.get_patient_file_summary(patient_data.patient_id)
-                    uploaded_files = file_summary.get("files_by_category", {})
-                except Exception as e:
-                    logging.warning(f"File summary retrieval failed: {str(e)}")
-            
-            # Build enhanced analysis prompt with multi-modal data
-            analysis_prompt = self._build_enhanced_analysis_prompt(patient_data, uploaded_files)
-            
-            # Try Emergent LLM integration first (GPT-5)
-            if self.llm_chat:
-                try:
-                    user_message = UserMessage(text=analysis_prompt)
-                    ai_response = await self.llm_chat.send_message(user_message)
-                    content = ai_response
-                    
-                    # Parse and structure the comprehensive analysis
-                    try:
-                        diagnostic_data = json.loads(content)
-                        
-                        # Convert to DiagnosticResult objects with enhanced information
-                        diagnostic_results = []
-                        
-                        differential_diagnoses = diagnostic_data.get('differential_diagnosis', [])
-                        
-                        for i, diagnosis in enumerate(differential_diagnoses):
-                            # Enhanced diagnostic result with multi-modal insights
-                            result = DiagnosticResult(
-                                diagnosis=diagnosis.get('diagnosis', f'Diagnosis {i+1}'),
-                                confidence_score=diagnosis.get('probability', 0.7),
-                                reasoning=diagnosis.get('mechanism', 'Mechanism under evaluation'),
-                                supporting_evidence=diagnosis.get('supporting_evidence', []),
-                                mechanisms_involved=[diagnosis.get('mechanism', 'Mechanism under evaluation')],
-                                regenerative_targets=diagnosis.get('regenerative_targets', [])
-                            )
-                            diagnostic_results.append(result)
-                        
-                        # Store comprehensive analysis for later retrieval
-                        await self._store_comprehensive_analysis(patient_data.patient_id, diagnostic_data, uploaded_files)
-                        
-                        if diagnostic_results:
-                            logging.info(f"Successfully generated {len(diagnostic_results)} diagnoses using Emergent LLM (GPT-5)")
-                            return diagnostic_results
-                        else:
-                            logging.warning("Emergent LLM returned empty results, falling back")
-                            
-                    except (json.JSONDecodeError, KeyError) as e:
-                        logging.error(f"Failed to parse Emergent LLM response: {str(e)}")
-                        
-                except Exception as e:
-                    logging.error(f"Emergent LLM integration error: {str(e)}")
-                    
-            # Fallback to direct OpenAI API if Emergent LLM fails
-            logging.info("Falling back to direct OpenAI API")
-            return await self._fallback_to_openai_api(patient_data, uploaded_files, analysis_prompt)
-                
-        except Exception as e:
-            logging.error(f"Patient analysis error: {str(e)}")
-            return await self._generate_fallback_diagnostics(patient_data, uploaded_files)
+
 
     async def _fallback_to_openai_api(self, patient_data: PatientData, uploaded_files: Dict, analysis_prompt: str) -> List[DiagnosticResult]:
         """Fallback to direct OpenAI API if Emergent LLM fails"""
