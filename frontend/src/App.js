@@ -2167,32 +2167,58 @@ function App() {
                                 }, 100);
                               }}
                             >
-                              <CardContent className="p-4">
-                                <div className="flex items-start justify-between mb-3">
-                                  <div className={`p-2 rounded-lg ${school.color}`}>
-                                    <IconComponent className="h-5 w-5 text-white" />
+                              <CardContent className="p-6">
+                                <div className="flex items-start justify-between mb-4">
+                                  <div className={`p-3 rounded-lg ${school.color} bg-opacity-20`}>
+                                    <IconComponent className="h-6 w-6" />
                                   </div>
-                                  {selectedSchool === key && (
-                                    <CheckCircle className="h-5 w-5 text-indigo-600" />
-                                  )}
+                                  <Badge variant="outline" className={`${getConfidenceColor(0.85)} text-xs`}>
+                                    Success: {school.successRate}
+                                  </Badge>
                                 </div>
-                                <h4 className="font-semibold text-sm mb-2">{school.name}</h4>
-                                <p className="text-xs text-slate-600 mb-3">{school.description}</p>
-                                <div className="space-y-2">
-                                  <div className="text-xs">
-                                    <span className="font-medium">Therapies:</span>
+                                
+                                <h4 className="font-semibold text-lg mb-2">{school.name}</h4>
+                                <p className="text-sm text-slate-600 mb-4">{school.description}</p>
+                                
+                                <div className="space-y-3">
+                                  <div>
+                                    <p className="text-xs font-medium text-slate-700">Key Therapies:</p>
                                     <div className="flex flex-wrap gap-1 mt-1">
-                                      {school.therapies.slice(0, 2).map((therapy, i) => (
-                                        <Badge key={i} variant="outline" className="text-xs">
+                                      {school.therapies.slice(0, 2).map((therapy, idx) => (
+                                        <Badge key={idx} variant="secondary" className="text-xs">
                                           {therapy}
                                         </Badge>
                                       ))}
+                                      {school.therapies.length > 2 && (
+                                        <Badge variant="secondary" className="text-xs">
+                                          +{school.therapies.length - 2} more
+                                        </Badge>
+                                      )}
                                     </div>
                                   </div>
-                                  <div className="text-xs">
-                                    <span className="font-medium">Legal Status:</span>
-                                    <span className="text-slate-600 ml-1">{school.legalStatus}</span>
+                                  
+                                  <div className="grid grid-cols-2 gap-3 text-xs">
+                                    <div>
+                                      <p className="font-medium text-slate-700">Investment:</p>
+                                      <p className="text-slate-600">{school.costRange}</p>
+                                    </div>
+                                    <div>
+                                      <p className="font-medium text-slate-700">Evidence Level:</p>
+                                      <p className="text-slate-600">{school.evidenceLevel}</p>
+                                    </div>
                                   </div>
+                                  
+                                  <div>
+                                    <p className="text-xs font-medium text-slate-700">Legal Status:</p>
+                                    <p className="text-xs text-slate-600">{school.legalStatus}</p>
+                                  </div>
+                                  
+                                  {school.countries && school.countries !== "Available worldwide" && (
+                                    <div>
+                                      <p className="text-xs font-medium text-slate-700">Available In:</p>
+                                      <p className="text-xs text-slate-600">{school.countries}</p>
+                                    </div>
+                                  )}
                                 </div>
                               </CardContent>
                             </Card>
