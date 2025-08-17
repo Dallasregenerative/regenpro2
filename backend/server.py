@@ -2404,9 +2404,18 @@ file_processor = None
 
 # Simple auth function for demo
 async def get_current_practitioner(credentials: HTTPAuthorizationCredentials = Depends(security)):
-    # For demo purposes, we'll create a simple practitioner
+    # Accept demo-token for testing and demonstration
+    if credentials.credentials == "demo-token":
+        return Practitioner(
+            id="demo-practitioner-001",
+            email="practitioner@regenmed.ai",
+            name="Dr. Regenerative Medicine",
+            specialty="Regenerative Medicine"
+        )
+    
+    # For demo purposes, accept any token
     return Practitioner(
-        id="demo-practitioner-001",
+        id="demo-practitioner-001", 
         email="practitioner@regenmed.ai",
         name="Dr. Regenerative Medicine",
         specialty="Regenerative Medicine"
