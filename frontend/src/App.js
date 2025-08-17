@@ -928,7 +928,7 @@ function App() {
                   <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-[200px]">
+              <DropdownMenuContent align="end" className="w-[200px] z-[60]">
                 <DropdownMenuItem onClick={() => setActiveTab("dashboard")} className="flex items-center gap-2">
                   <ChartBar className="h-4 w-4" />
                   Dashboard
