@@ -1,0 +1,40 @@
+RADIOLOGY REPORT - BILATERAL KNEE X-RAY
+
+Patient: Michael Chen, DOB: 07/15/1978 (45 years old)
+MRN: MC-789456
+Study Date: December 15, 2024
+Ordering Physician: Dr. Sarah Johnson, MD - Sports Medicine
+
+CLINICAL HISTORY:
+45-year-old former collegiate soccer player with bilateral knee pain, worse on the right. Pain has been progressive over 18 months. Patient reports morning stiffness lasting 45 minutes, difficulty with stairs, and pain after prolonged activity. Failed conservative treatment including 6 months of physical therapy and two cortisone injections with only temporary relief.
+
+TECHNIQUE:
+AP and lateral views of both knees were obtained in weight-bearing position.
+
+FINDINGS:
+
+RIGHT KNEE:
+- Moderate joint space narrowing in the medial compartment (Grade 2-3 osteoarthritis)
+- Mild joint space narrowing in the lateral compartment
+- Small osteophytes at the medial femoral condyle and tibial plateau
+- Subchondral sclerosis present in the medial compartment
+- Small joint effusion noted
+- Patellofemoral compartment shows mild degenerative changes
+
+LEFT KNEE:
+- Mild joint space narrowing in the medial compartment (Grade 1-2 osteoarthritis)
+- Minimal osteophyte formation at medial joint line
+- Preserved joint space in lateral and patellofemoral compartments
+- No significant effusion
+
+IMPRESSION:
+1. Bilateral knee osteoarthritis, moderate on the right (Kellgren-Lawrence Grade 2-3), mild on the left (Grade 1-2)
+2. Predominant medial compartment involvement bilaterally
+3. Small right knee effusion
+4. No acute fractures or ligamentous injury
+
+RECOMMENDATIONS:
+Consider advanced imaging (MRI) if conservative management continues to fail. Patient may benefit from regenerative medicine consultation given relatively young age and desire to maintain active lifestyle.
+
+Electronically signed by: Dr. Robert Martinez, MD - Musculoskeletal Radiologist
+Date: December 15, 2024, 2:15 PM
