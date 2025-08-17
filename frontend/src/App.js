@@ -2179,8 +2179,8 @@ function App() {
                                   <div className={`p-3 rounded-lg ${school.color} bg-opacity-20`}>
                                     <IconComponent className="h-6 w-6" />
                                   </div>
-                                  <Badge variant="outline" className={`${getConfidenceColor(0.85)} text-xs`}>
-                                    Success: {school.successRate}
+                                  <Badge className="bg-green-100 text-green-800 text-xs">
+                                    {school.successRate || '85%'}
                                   </Badge>
                                 </div>
                                 
@@ -2189,35 +2189,29 @@ function App() {
                                 
                                 <div className="space-y-3">
                                   <div>
-                                    <p className="text-xs font-medium text-slate-700">Key Therapies:</p>
-                                    <div className="flex flex-wrap gap-1 mt-1">
-                                      {school.therapies.slice(0, 2).map((therapy, idx) => (
-                                        <Badge key={idx} variant="secondary" className="text-xs">
-                                          {therapy}
-                                        </Badge>
-                                      ))}
-                                      {school.therapies.length > 2 && (
-                                        <Badge variant="secondary" className="text-xs">
-                                          +{school.therapies.length - 2} more
-                                        </Badge>
-                                      )}
-                                    </div>
+                                    <p className="text-xs font-medium text-slate-700">Investment Range:</p>
+                                    <p className="text-sm font-bold text-emerald-600">{school.costRange || 'Variable'}</p>
                                   </div>
                                   
-                                  <div className="grid grid-cols-2 gap-3 text-xs">
-                                    <div>
-                                      <p className="font-medium text-slate-700">Investment:</p>
-                                      <p className="text-slate-600">{school.costRange}</p>
-                                    </div>
-                                    <div>
-                                      <p className="font-medium text-slate-700">Evidence Level:</p>
-                                      <p className="text-slate-600">{school.evidenceLevel}</p>
-                                    </div>
+                                  <div>
+                                    <p className="text-xs font-medium text-slate-700">Evidence Level:</p>
+                                    <p className="text-xs text-blue-600">{school.evidenceLevel || 'Clinical Evidence'}</p>
                                   </div>
                                   
                                   <div>
                                     <p className="text-xs font-medium text-slate-700">Legal Status:</p>
                                     <p className="text-xs text-slate-600">{school.legalStatus}</p>
+                                  </div>
+                                  
+                                  <div>
+                                    <p className="text-xs font-medium text-slate-700">Key Therapies:</p>
+                                    <div className="flex flex-wrap gap-1 mt-1">
+                                      {(school.therapies || ['PRP', 'BMAC']).slice(0, 2).map((therapy, idx) => (
+                                        <Badge key={idx} variant="secondary" className="text-xs">
+                                          {therapy}
+                                        </Badge>
+                                      ))}
+                                    </div>
                                   </div>
                                   
                                   {school.countries && school.countries !== "Available worldwide" && (
