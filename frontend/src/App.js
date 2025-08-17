@@ -712,10 +712,27 @@ function App() {
   };
 
   // NEW INTEGRATED AI WORKFLOW FUNCTIONS
+  // Function to clear any modal overlays that might block interactions
+  const clearModalOverlays = () => {
+    // Clear any existing modal overlays
+    const overlays = document.querySelectorAll('[data-radix-popper-content-wrapper], [data-state="open"]');
+    overlays.forEach(overlay => {
+      if (overlay.style) {
+        overlay.style.display = 'none';
+      }
+    });
+    
+    // Force close chat if open
+    setChatOpen(false);
+  };
+
   const handlePatientSelection = async (patient) => {
     try {
-      console.log("🔍 Patient selected:", patient.demographics?.name || patient.name, patient.patient_id);
+      console.log("🔍 Patient selected:", patient.demographics?.name || patient.name, patient.id || patient.patient_id);
       console.log("🔍 Full patient object:", patient);
+      
+      // Clear any modal overlays first
+      clearModalOverlays();
       
       setSelectedPatient(patient);
       console.log("✅ Patient state updated");
