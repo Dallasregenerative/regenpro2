@@ -98,8 +98,21 @@ class MedicalFileProcessor:
         start_time = datetime.utcnow()
         
         try:
-            # Determine processing strategy based on file type
-            if file_info.file_category == 'imaging':
+            # Determine actual file type based on extension and content
+            filename_lower = file_info.filename.lower()
+            
+            # Check if it's actually a text file regardless of category
+            is_text_file = (
+                filename_lower.endswith(('.txt', '.doc', '.docx', '.pdf', '.rtf')) or
+                self._is_text_content(file_data)
+            )
+            
+            # Process based on actual file type, not just category
+            if is_text_file:
+                # Text files should always use generic processing
+                results = await self._process_generic_medical_file(file_data, file_info)
+            elif file_info.file_category == 'imaging' and not is_text_file:
+                # Only process as imaging if it's actually an image
                 results = await self._process_medical_imaging(file_data, file_info)
             elif file_info.file_category == 'genetics':
                 results = await self._process_genetic_data(file_data, file_info)
