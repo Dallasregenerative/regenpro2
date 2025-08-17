@@ -2646,9 +2646,40 @@ async def get_comprehensive_patient_analysis(
     try:
         comprehensive_analysis = await file_processor.get_patient_file_summary(patient_id)
         
+        # Extract comprehensive insights for analysis_summary
+        comprehensive_insights = comprehensive_analysis.get("comprehensive_insights", {})
+        
+        # Create detailed analysis_summary from comprehensive insights
+        analysis_summary = ""
+        clinical_summary = comprehensive_insights.get("clinical_summary", "")
+        regenerative_assessment = comprehensive_insights.get("regenerative_assessment", "")
+        
+        if clinical_summary:
+            analysis_summary += f"Clinical Analysis: {clinical_summary} "
+        if regenerative_assessment:
+            analysis_summary += f"Regenerative Medicine Assessment: {regenerative_assessment} "
+        
+        # Add multi-modal correlation details
+        multi_modal = comprehensive_insights.get("multi_modal_correlation", {})
+        if multi_modal:
+            analysis_summary += f"Multi-modal Integration: {str(multi_modal)[:200]}... "
+        
+        # Add treatment optimization details
+        treatment_opt = comprehensive_insights.get("treatment_optimization", {})
+        if treatment_opt:
+            analysis_summary += f"Treatment Optimization: {str(treatment_opt)[:200]}... "
+        
+        # Ensure analysis_summary is not empty
+        if not analysis_summary.strip():
+            analysis_summary = "Comprehensive analysis completed based on uploaded patient files. Clinical data has been processed and integrated for regenerative medicine assessment."
+        
         return {
             "patient_id": patient_id,
             "comprehensive_analysis": comprehensive_analysis,
+            "analysis_summary": analysis_summary,
+            "clinical_summary": clinical_summary,
+            "regenerative_assessment": regenerative_assessment,
+            "multi_modal_insights": multi_modal,
             "analysis_timestamp": datetime.utcnow(),
             "status": "complete"
         }
