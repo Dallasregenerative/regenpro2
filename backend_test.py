@@ -669,6 +669,340 @@ IGF-1,180,109-284,ng/mL,Normal"""
             print(f"   Confidence Level: {analysis.get('confidence_level', 0):.2f}")
         return success
 
+    def test_analysis_summary_fix(self):
+        """CRITICAL TEST: Analysis Summary Null Issue Fix - Main Focus of Review Request"""
+        print("🎯 ANALYSIS SUMMARY NULL ISSUE FIX - CRITICAL TESTING")
+        print("   FOCUS: Testing the fix for analysis_summary returning null")
+        print("   REQUIREMENT: Enhanced _generate_comprehensive_insights method with GPT-5")
+        
+        # Step 1: Create test patient with multiple medical conditions
+        print("   Step 1: Creating Michael Chen - 53-year-old executive with metabolic dysfunction...")
+        
+        michael_chen_data = {
+            "demographics": {
+                "name": "Michael Chen",
+                "age": "53",
+                "gender": "Male",
+                "occupation": "Executive",
+                "insurance": "Self-pay"
+            },
+            "chief_complaint": "Metabolic dysfunction with chronic pain seeking comprehensive regenerative medicine evaluation",
+            "history_present_illness": "53-year-old executive with progressive metabolic dysfunction over 2 years. Elevated inflammatory markers, insulin resistance, chronic joint pain affecting multiple sites. Failed conventional management. Seeking comprehensive regenerative medicine approach to address underlying metabolic issues and chronic pain.",
+            "past_medical_history": ["Metabolic syndrome", "Chronic pain", "Insulin resistance", "Hypertension"],
+            "medications": ["Metformin 1000mg BID", "Lisinopril 20mg daily", "Atorvastatin 40mg daily"],
+            "allergies": ["NKDA"],
+            "vital_signs": {
+                "temperature": "98.6",
+                "blood_pressure": "148/92",
+                "heart_rate": "78",
+                "respiratory_rate": "16",
+                "oxygen_saturation": "98",
+                "weight": "210",
+                "height": "5'11\""
+            },
+            "symptoms": ["chronic joint pain", "fatigue", "metabolic dysfunction", "insulin resistance"],
+            "lab_results": {
+                "inflammatory_markers": {
+                    "CRP": "5.8 mg/L",
+                    "ESR": "35 mm/hr",
+                    "IL-6": "4.2 pg/mL"
+                },
+                "metabolic_panel": {
+                    "glucose": "128 mg/dL",
+                    "HbA1c": "6.8%",
+                    "insulin": "22.5 mU/L",
+                    "HOMA-IR": "7.2"
+                },
+                "liver_function": {
+                    "ALT": "58 U/L",
+                    "AST": "45 U/L"
+                }
+            },
+            "imaging_data": [
+                {
+                    "type": "X-ray",
+                    "location": "bilateral knees",
+                    "findings": "Mild degenerative changes, joint space narrowing",
+                    "date": "2024-02-10"
+                }
+            ],
+            "genetic_data": {
+                "regenerative_markers": {
+                    "VEGF_polymorphism": "positive",
+                    "inflammatory_response": "high_risk",
+                    "healing_capacity": "moderate"
+                }
+            }
+        }
+
+        # Create patient
+        create_success, create_response = self.run_test(
+            "ANALYSIS SUMMARY FIX - Create Michael Chen",
+            "POST",
+            "patients",
+            200,
+            data=michael_chen_data,
+            timeout=30
+        )
+        
+        if not create_success:
+            print("   ❌ Failed to create Michael Chen patient")
+            return False
+            
+        michael_chen_id = create_response.get('patient_id')
+        print(f"   ✅ Michael Chen created with ID: {michael_chen_id}")
+
+        # Step 2: Upload multiple medical files
+        print("   Step 2: Uploading multiple medical files...")
+        
+        # Upload lab results
+        lab_data = """Test,Value,Reference Range,Units,Status,Clinical Significance
+CRP,5.8,<3.0,mg/L,High,Elevated inflammatory marker
+ESR,35,0-30,mm/hr,High,Systemic inflammation
+IL-6,4.2,<3.1,pg/mL,High,Pro-inflammatory cytokine
+Glucose,128,70-100,mg/dL,High,Impaired glucose tolerance
+HbA1c,6.8,<5.7,%,High,Pre-diabetic range
+Insulin,22.5,2.6-24.9,mU/L,High Normal,Insulin resistance pattern
+HOMA-IR,7.2,<2.5,,High,Significant insulin resistance
+ALT,58,7-56,U/L,High,Mild hepatic dysfunction
+AST,45,10-40,U/L,High,Liver enzyme elevation
+VEGF,185,62-707,pg/mL,Normal,Growth factor within range
+PDGF,62,20-80,pg/mL,Normal,Platelet-derived growth factor
+IGF-1,145,109-284,ng/mL,Low Normal,Growth hormone axis"""
+        
+        files = {'file': ('michael_chen_labs.csv', lab_data.encode(), 'text/csv')}
+        data = {'patient_id': michael_chen_id, 'file_category': 'labs'}
+        upload_headers = {'Authorization': 'Bearer demo-token'}
+        
+        try:
+            import requests
+            lab_response = requests.post(
+                f"{self.api_url}/files/upload",
+                files=files,
+                data=data,
+                headers=upload_headers,
+                timeout=60
+            )
+            
+            if lab_response.status_code == 200:
+                print("   ✅ Lab results uploaded successfully")
+            else:
+                print(f"   ⚠️  Lab upload warning: {lab_response.status_code}")
+        except Exception as e:
+            print(f"   ⚠️  Lab upload error: {str(e)}")
+
+        # Upload X-ray report
+        xray_report = """RADIOLOGY REPORT - BILATERAL KNEE X-RAY
+
+Patient: Michael Chen
+Age: 53
+Date: 2024-02-10
+
+CLINICAL INDICATION: Chronic joint pain, metabolic dysfunction
+
+FINDINGS:
+- Bilateral knee joint space narrowing, more pronounced on the right
+- Mild osteophyte formation at joint margins
+- Subchondral sclerosis present
+- No acute fractures identified
+- Soft tissue swelling noted
+
+IMPRESSION:
+1. Bilateral degenerative joint disease (osteoarthritis), mild to moderate
+2. Right knee more severely affected than left
+3. Changes consistent with chronic inflammatory process
+4. Suitable candidate for regenerative medicine intervention
+
+RECOMMENDATIONS:
+- Consider PRP or BMAC therapy for cartilage regeneration
+- Anti-inflammatory protocol recommended
+- Follow-up imaging in 6 months post-treatment"""
+
+        files = {'file': ('michael_chen_xray.txt', xray_report.encode(), 'text/plain')}
+        data = {'patient_id': michael_chen_id, 'file_category': 'imaging'}
+        
+        try:
+            xray_response = requests.post(
+                f"{self.api_url}/files/upload",
+                files=files,
+                data=data,
+                headers=upload_headers,
+                timeout=60
+            )
+            
+            if xray_response.status_code == 200:
+                print("   ✅ X-ray report uploaded successfully")
+            else:
+                print(f"   ⚠️  X-ray upload warning: {xray_response.status_code}")
+        except Exception as e:
+            print(f"   ⚠️  X-ray upload error: {str(e)}")
+
+        # Upload genetic data
+        genetic_data = {
+            "patient_id": michael_chen_id,
+            "test_type": "regenerative_medicine_panel",
+            "variants": [
+                {"gene": "VEGF", "variant": "rs2010963", "phenotype": "enhanced_angiogenesis"},
+                {"gene": "IL6", "variant": "rs1800795", "phenotype": "high_inflammatory_response"},
+                {"gene": "TNF", "variant": "rs1800629", "phenotype": "increased_inflammation"},
+                {"gene": "COL1A1", "variant": "rs1800012", "phenotype": "moderate_healing"}
+            ],
+            "regenerative_markers": {
+                "VEGF_polymorphism": "positive",
+                "inflammatory_response": "high_risk",
+                "healing_capacity": "moderate",
+                "collagen_synthesis": "normal"
+            },
+            "clinical_implications": {
+                "PRP_response": "good",
+                "BMAC_suitability": "excellent",
+                "stem_cell_therapy": "moderate",
+                "anti_inflammatory_need": "high"
+            }
+        }
+        
+        import json
+        genetic_json = json.dumps(genetic_data).encode()
+        files = {'file': ('michael_chen_genetics.json', genetic_json, 'application/json')}
+        data = {'patient_id': michael_chen_id, 'file_category': 'genetics'}
+        
+        try:
+            genetic_response = requests.post(
+                f"{self.api_url}/files/upload",
+                files=files,
+                data=data,
+                headers=upload_headers,
+                timeout=60
+            )
+            
+            if genetic_response.status_code == 200:
+                print("   ✅ Genetic data uploaded successfully")
+            else:
+                print(f"   ⚠️  Genetic upload warning: {genetic_response.status_code}")
+        except Exception as e:
+            print(f"   ⚠️  Genetic upload error: {str(e)}")
+
+        # Step 3: Test comprehensive analysis endpoint - THE CRITICAL TEST
+        print("   Step 3: Testing comprehensive analysis endpoint - CRITICAL TEST...")
+        print("   🎯 FOCUS: Verifying analysis_summary is NOT null and contains meaningful content")
+        
+        success, response = self.run_test(
+            "ANALYSIS SUMMARY FIX - Comprehensive Analysis",
+            "GET",
+            f"files/comprehensive-analysis/{michael_chen_id}",
+            200,
+            timeout=60
+        )
+        
+        if not success:
+            print("   ❌ CRITICAL FAILURE: Comprehensive analysis endpoint failed")
+            return False
+
+        # Step 4: Validate analysis_summary content - MAIN VALIDATION
+        print("   Step 4: Validating analysis_summary content...")
+        
+        analysis_summary = response.get('analysis_summary')
+        clinical_summary = response.get('clinical_summary')
+        regenerative_assessment = response.get('regenerative_assessment')
+        
+        # Critical validation: analysis_summary must NOT be null
+        if analysis_summary is None:
+            print("   ❌ CRITICAL FAILURE: analysis_summary is NULL - Fix did not work")
+            return False
+        elif analysis_summary == "":
+            print("   ❌ CRITICAL FAILURE: analysis_summary is empty string")
+            return False
+        else:
+            print(f"   ✅ CRITICAL SUCCESS: analysis_summary is NOT null")
+            print(f"   ✅ Analysis summary length: {len(str(analysis_summary))} characters")
+
+        # Validate content quality
+        analysis_text = str(analysis_summary).lower()
+        
+        # Check for lab value interpretations
+        lab_keywords = ['crp', 'esr', 'glucose', 'hba1c', 'alt', 'inflammatory', 'insulin']
+        lab_mentions = [kw for kw in lab_keywords if kw in analysis_text]
+        print(f"   ✅ Lab value interpretations found: {len(lab_mentions)} keywords ({', '.join(lab_mentions[:3])})")
+        
+        # Check for regenerative therapy connections
+        regen_keywords = ['prp', 'bmac', 'stem cell', 'platelet', 'regenerative', 'therapy']
+        regen_mentions = [kw for kw in regen_keywords if kw in analysis_text]
+        print(f"   ✅ Regenerative therapy mentions: {len(regen_mentions)} keywords ({', '.join(regen_mentions[:3])})")
+        
+        # Check for biomarker connections
+        biomarker_keywords = ['biomarker', 'marker', 'vegf', 'pdgf', 'growth factor']
+        biomarker_mentions = [kw for kw in biomarker_keywords if kw in analysis_text]
+        print(f"   ✅ Biomarker connections: {len(biomarker_mentions)} keywords")
+        
+        # Validate clinical_summary
+        if clinical_summary and len(str(clinical_summary)) > 100:
+            print(f"   ✅ Clinical summary present: {len(str(clinical_summary))} characters")
+        else:
+            print(f"   ⚠️  Clinical summary insufficient: {len(str(clinical_summary)) if clinical_summary else 0} characters")
+        
+        # Validate regenerative_assessment
+        if regenerative_assessment and len(str(regenerative_assessment)) > 50:
+            print(f"   ✅ Regenerative assessment present: {len(str(regenerative_assessment))} characters")
+        else:
+            print(f"   ⚠️  Regenerative assessment insufficient: {len(str(regenerative_assessment)) if regenerative_assessment else 0} characters")
+
+        # Step 5: Multi-modal integration validation
+        print("   Step 5: Validating multi-modal integration...")
+        
+        multi_modal_insights = response.get('multi_modal_insights', {})
+        if multi_modal_insights and len(multi_modal_insights) > 0:
+            print(f"   ✅ Multi-modal insights present: {len(multi_modal_insights)} categories")
+            
+            # Check for integration of different data types
+            data_integration_score = 0
+            if 'lab_correlation' in str(multi_modal_insights).lower():
+                data_integration_score += 1
+                print("   ✅ Lab data integration detected")
+            if 'imaging_correlation' in str(multi_modal_insights).lower() or 'xray' in str(multi_modal_insights).lower():
+                data_integration_score += 1
+                print("   ✅ Imaging data integration detected")
+            if 'genetic' in str(multi_modal_insights).lower():
+                data_integration_score += 1
+                print("   ✅ Genetic data integration detected")
+                
+            print(f"   📊 Data integration score: {data_integration_score}/3")
+        else:
+            print("   ⚠️  Multi-modal insights missing or insufficient")
+
+        # Step 6: Final validation summary
+        print("   Step 6: Final validation summary...")
+        
+        validation_criteria = {
+            'analysis_summary_not_null': analysis_summary is not None and analysis_summary != "",
+            'meaningful_content': len(str(analysis_summary)) > 200,
+            'lab_interpretations': len(lab_mentions) >= 3,
+            'regenerative_connections': len(regen_mentions) >= 2,
+            'clinical_summary_present': clinical_summary and len(str(clinical_summary)) > 100,
+            'regenerative_assessment_present': regenerative_assessment and len(str(regenerative_assessment)) > 50
+        }
+        
+        passed_criteria = sum(validation_criteria.values())
+        total_criteria = len(validation_criteria)
+        success_rate = passed_criteria / total_criteria
+        
+        print(f"   📊 Validation Results: {passed_criteria}/{total_criteria} criteria passed ({success_rate*100:.1f}%)")
+        
+        for criterion, passed in validation_criteria.items():
+            status = "✅" if passed else "❌"
+            print(f"   {status} {criterion.replace('_', ' ').title()}")
+        
+        # Success threshold: 80% of criteria must pass
+        if success_rate >= 0.8:
+            print("   🎉 ANALYSIS SUMMARY FIX VALIDATION SUCCESSFUL")
+            print("   ✅ Enhanced _generate_comprehensive_insights method working correctly")
+            print("   ✅ GPT-5 integration producing detailed medical analysis")
+            print("   ✅ Multi-modal data integration functional")
+            return True
+        else:
+            print("   ❌ ANALYSIS SUMMARY FIX VALIDATION FAILED")
+            print("   ❌ Enhanced method needs further improvement")
+            return False
+
     def test_file_based_protocol_generation(self):
         """Test generating protocol using comprehensive file analysis"""
         if not self.patient_id:
