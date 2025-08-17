@@ -1796,6 +1796,32 @@ function App() {
                       </div>
                     )}
 
+                    {/* Navigation to Protocol Generation */}
+                    {patientAnalysis && (
+                      <Card className="bg-gradient-to-r from-purple-50 to-indigo-50 border-purple-200">
+                        <CardContent className="pt-6">
+                          <div className="text-center">
+                            <Sparkles className="h-12 w-12 mx-auto text-purple-600 mb-4" />
+                            <h3 className="text-lg font-semibold mb-2">Ready for Protocol Generation</h3>
+                            <p className="text-slate-600 mb-6">
+                              Analysis complete! Generate personalized regenerative medicine protocols using our 5 Schools of Thought.
+                            </p>
+                            <Button 
+                              onClick={() => {
+                                clearModalOverlays();
+                                setActiveTab("protocol-generation");
+                              }}
+                              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-3"
+                            >
+                              <Sparkles className="h-4 w-4 mr-2" />
+                              Generate Treatment Protocols
+                              <ChevronRight className="h-4 w-4 ml-2" />
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    )}
+
                     {!patientAnalysis && !aiAnalysisLoading && (
                       <div className="text-center py-12">
                         <Brain className="h-16 w-16 mx-auto text-slate-400 mb-4" />
