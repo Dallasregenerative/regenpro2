@@ -1124,10 +1124,27 @@ function App() {
         </div>
       </header>
 
-      {/* Onboarding Welcome Modal */}
+      {/* Onboarding Welcome Modal - Fixed with proper overlay dismissal */}
       {showOnboarding && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[80] p-4">
-          <div className="bg-white rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100] p-4"
+          onClick={(e) => {
+            // Allow clicking outside modal to dismiss
+            if (e.target === e.currentTarget) {
+              setShowOnboarding(false);
+            }
+          }}
+        >
+          <div className="bg-white rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
+            {/* Close button */}
+            <button
+              onClick={() => setShowOnboarding(false)}
+              className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full transition-colors"
+              aria-label="Close modal"
+            >
+              <X className="h-5 w-5 text-gray-500" />
+            </button>
+            
             <div className="text-center mb-6">
               <div className="text-4xl mb-4">🧬</div>
               <h2 className="text-3xl font-bold text-gray-900 mb-2">Welcome to RegenPro.ai</h2>
@@ -1185,6 +1202,7 @@ function App() {
             <div className="flex gap-3 justify-center">
               <Button
                 onClick={() => {
+                  console.log("🚀 Starting with patients - closing onboarding");
                   setShowOnboarding(false);
                   setActiveTab("patients");
                 }}
@@ -1194,7 +1212,10 @@ function App() {
                 Get Started with Patients
               </Button>
               <Button
-                onClick={() => setShowOnboarding(false)}
+                onClick={() => {
+                  console.log("⏭️ Skipping onboarding");
+                  setShowOnboarding(false);
+                }}
                 variant="outline"
                 className="px-6 py-3"
               >
