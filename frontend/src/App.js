@@ -2268,6 +2268,36 @@ function App() {
                       <Button 
                         onClick={async () => {
                           const testPatient = {
+                            patient_id: "test-long-name-001",
+                            demographics: { name: "Alexander Benjamin Christopher Davidson", age: 45, gender: "Male" },
+                            chief_complaint: "Testing long name truncation"
+                          };
+                          console.log("🧪 Testing long name patient:", testPatient);
+                          await handlePatientSelection(testPatient);
+                        }}
+                        className="bg-purple-600 hover:bg-purple-700 mb-4"
+                      >
+                        🧪 TEST: Long Name Patient
+                      </Button>
+                      
+                      <Button 
+                        onClick={async () => {
+                          const testPatient = {
+                            patient_id: "e3a27907-2959-4c37-a822-36f8de2d0d5d",
+                            demographics: { name: "Austin C Crowder", age: 50, gender: "Male" },
+                            chief_complaint: "Testing Austin C Crowder specifically"
+                          };
+                          console.log("🧪 Testing Austin C Crowder:", testPatient);
+                          await handlePatientSelection(testPatient);
+                        }}
+                        className="bg-red-600 hover:bg-red-700 mb-4"
+                      >
+                        🧪 TEST: Austin C Crowder
+                      </Button>
+                      
+                      <Button 
+                        onClick={async () => {
+                          const testPatient = {
                             patient_id: "e40b1209-bdcb-49bd-b533-a9d6a56d9df2",
                             demographics: { name: "Maria Rodriguez", age: 45, gender: "Female" },
                             chief_complaint: "Bilateral knee pain"
