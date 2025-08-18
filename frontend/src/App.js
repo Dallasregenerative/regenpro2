@@ -800,6 +800,19 @@ function App() {
     }
   };
 
+  // Global name display monitoring function
+  const monitorNameDisplay = (name, context) => {
+    if (name && name.includes("Austin")) {
+      console.log(`🔍 NAME DISPLAY MONITOR - Context: ${context}, Name: "${name}", Length: ${name.length}`);
+      if (name === "Austin C C") {
+        console.error(`❌ TRUNCATION DETECTED in ${context}: "${name}" should be "Austin C Crowder"`);
+        // Add stack trace to see where this is being called from
+        console.trace("Truncation location:");
+      }
+    }
+    return name;
+  };
+
   // Enhanced function to clear any modal overlays that might block interactions
   const clearModalOverlays = () => {
     console.log("🧹 Clearing modal overlays...");
