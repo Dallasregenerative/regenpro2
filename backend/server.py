@@ -5406,21 +5406,35 @@ async def generate_protocol(
     request_data: Dict[str, Any],
     practitioner: Practitioner = Depends(get_current_practitioner)
 ):
-    """Generate comprehensive regenerative medicine protocol"""
+    """Generate comprehensive regenerative medicine protocol with caching"""
     
     patient_id = request_data.get("patient_id")
     school = SchoolOfThought(request_data.get("school_of_thought", "ai_optimized"))
     
-    # Get patient data
-    patient_record = await db.patients.find_one({
-        "patient_id": patient_id,
-        "practitioner_id": practitioner.id
-    })
+    # Create cache key
+    cache_key = f"protocol_{patient_id}_{school.value}_{practitioner.id}"
     
-    if not patient_record:
-        raise HTTPException(status_code=404, detail="Patient not found")
+    # Check cache first
+    cached_protocol = protocol_cache.get(cache_key)
+    if cached_protocol:
+        logging.info(f"Returning cached protocol for patient {patient_id}, school {school.value}")
+        return cached_protocol
     
-    patient_data = PatientData(**patient_record)
+    # Get patient data with caching
+    patient_cache_key = f"patient_{patient_id}_{practitioner.id}"
+    patient_data = patient_cache.get(patient_cache_key)
+    
+    if not patient_data:
+        patient_record = await db.patients.find_one({
+            "patient_id": patient_id,
+            "practitioner_id": practitioner.id
+        })
+        
+        if not patient_record:
+            raise HTTPException(status_code=404, detail="Patient not found")
+        
+        patient_data = PatientData(**patient_record)
+        patient_cache.set(patient_cache_key, patient_data)
     
     # Get or generate diagnoses
     analysis = await db.patient_analyses.find_one(
