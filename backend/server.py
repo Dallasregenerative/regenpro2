@@ -169,6 +169,79 @@ class PerformanceMonitor:
 
 performance_monitor = PerformanceMonitor()
 
+# Retry logic for resilient operations
+def retry_on_failure(max_retries: int = 3, delay: float = 1.0, backoff: float = 2.0, exceptions: tuple = (Exception,)):
+    """Decorator for retrying failed async operations with exponential backoff"""
+    def decorator(func):
+        @functools.wraps(func)
+        async def wrapper(*args, **kwargs):
+            last_exception = None
+            current_delay = delay
+            
+            for attempt in range(max_retries + 1):
+                try:
+                    return await func(*args, **kwargs)
+                except exceptions as e:
+                    last_exception = e
+                    if attempt == max_retries:
+                        logging.error(f"Function {func.__name__} failed after {max_retries + 1} attempts: {str(e)}")
+                        performance_monitor.record_request(f"{func.__name__}_retry_exhausted", 0, False)
+                        raise
+                    
+                    logging.warning(f"Function {func.__name__} failed (attempt {attempt + 1}/{max_retries + 1}): {str(e)}. Retrying in {current_delay}s...")
+                    await asyncio.sleep(current_delay)
+                    current_delay *= backoff
+                    
+            raise last_exception
+        return wrapper
+    return decorator
+
+# Circuit breaker for external service calls
+class CircuitBreaker:
+    def __init__(self, failure_threshold: int = 5, recovery_timeout: float = 60.0):
+        self.failure_threshold = failure_threshold
+        self.recovery_timeout = recovery_timeout
+        self.failure_count = 0
+        self.last_failure_time = None
+        self.state = "closed"  # closed, open, half-open
+        self.lock = threading.Lock()
+    
+    async def call(self, func, *args, **kwargs):
+        with self.lock:
+            if self.state == "open":
+                if time.time() - self.last_failure_time > self.recovery_timeout:
+                    self.state = "half-open"
+                    logging.info(f"Circuit breaker for {func.__name__} entering half-open state")
+                else:
+                    raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+        
+        try:
+            result = await func(*args, **kwargs)
+            
+            # Success - reset circuit breaker
+            with self.lock:
+                if self.state == "half-open":
+                    self.state = "closed"
+                    self.failure_count = 0
+                    logging.info(f"Circuit breaker for {func.__name__} closed - service recovered")
+            
+            return result
+            
+        except Exception as e:
+            with self.lock:
+                self.failure_count += 1
+                self.last_failure_time = time.time()
+                
+                if self.failure_count >= self.failure_threshold:
+                    self.state = "open"
+                    logging.error(f"Circuit breaker for {func.__name__} opened - service unavailable")
+            
+            raise
+
+# Global circuit breakers for external services
+llm_circuit_breaker = CircuitBreaker(failure_threshold=3, recovery_timeout=30.0)
+db_circuit_breaker = CircuitBreaker(failure_threshold=5, recovery_timeout=10.0)
+
 app = FastAPI(title="RegenPro.ai - The Ultimate Regenerative Medicine Platform")
 api_router = APIRouter()
 
