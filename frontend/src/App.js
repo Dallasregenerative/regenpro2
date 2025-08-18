@@ -1088,6 +1088,29 @@ function App() {
                 <Activity className="h-4 w-4 mr-2" />
                 AI Systems Active
               </Badge>
+              
+              {/* Help Button */}
+              <Button 
+                onClick={() => loadHelpContent('getting-started')}
+                variant="outline" 
+                className="px-3 py-1 hover:bg-purple-50 hover:border-purple-300 transition-colors"
+                size="sm"
+              >
+                <HelpCircle className="h-4 w-4 mr-2" />
+                Help
+              </Button>
+              
+              {/* Feedback Button */}
+              <Button 
+                onClick={() => setShowFeedback(true)}
+                variant="outline" 
+                className="px-3 py-1 hover:bg-orange-50 hover:border-orange-300 transition-colors"
+                size="sm"
+              >
+                <MessageSquare className="h-4 w-4 mr-2" />
+                Feedback
+              </Button>
+              
               <Button 
                 onClick={() => setChatOpen(true)}
                 variant="outline" 
