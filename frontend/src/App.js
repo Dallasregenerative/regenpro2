@@ -2305,6 +2305,22 @@ function App() {
                     <div className="space-y-4">
                       <Button 
                         onClick={async () => {
+                          // Test the truncated name to see if auto-fix works
+                          const truncatedTestPatient = {
+                            patient_id: "test-truncated-001",
+                            demographics: { name: "Austin C C", age: 50, gender: "Male" },
+                            chief_complaint: "Testing truncated name auto-fix"
+                          };
+                          console.log("🧪 TESTING TRUNCATED NAME:", truncatedTestPatient);
+                          await handlePatientSelection(truncatedTestPatient);
+                        }}
+                        className="bg-orange-600 hover:bg-orange-700 mb-4"
+                      >
+                        🧪 TEST: Truncated Name Fix
+                      </Button>
+                      
+                      <Button 
+                        onClick={async () => {
                           const testPatient = {
                             patient_id: "test-long-name-001",
                             demographics: { name: "Alexander Benjamin Christopher Davidson", age: 45, gender: "Male" },
