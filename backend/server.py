@@ -5549,11 +5549,8 @@ async def generate_protocol(
         patient_data = PatientData(**patient_record)
         patient_cache.set(patient_cache_key, patient_data)
     
-    # Get or generate diagnoses
-    analysis = await db.patient_analyses.find_one(
-        {"patient_id": patient_id},
-        sort=[("timestamp", -1)]
-    )
+    # Get or generate diagnoses with retry logic
+    analysis = await resilient_db.find_analysis(patient_id)
     
     if not analysis:
         # Generate fresh analysis
