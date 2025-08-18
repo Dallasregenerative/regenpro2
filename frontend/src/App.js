@@ -1270,7 +1270,98 @@ function App() {
                   className="absolute top-full right-0 mt-1 w-[200px] bg-white border border-gray-200 rounded-md shadow-lg z-[70] hidden"
                   style={{ display: 'none' }}
                 >
-                  <div className="py-1"
+                  <div className="py-1">
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("dashboard"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <ChartBar className="h-4 w-4" />
+                      Dashboard
+                    </button>
+                    
+                    <div className="border-t border-gray-100 my-1"></div>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("patient-input"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <User className="h-4 w-4" />
+                      Patient Input
+                    </button>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("file-upload"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <Upload className="h-4 w-4" />
+                      File Upload
+                    </button>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("patients"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <FileText className="h-4 w-4" />
+                      Patient Records
+                    </button>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("patient-analysis"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <Brain className="h-4 w-4" />
+                      AI Analysis
+                    </button>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("protocol-generation"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <Pill className="h-4 w-4" />
+                      Protocol Generation
+                    </button>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("outcome-prediction"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <BarChart3 className="h-4 w-4" />
+                      ML Prediction
+                    </button>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("imaging-ai"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <Image className="h-4 w-4" />
+                      Imaging AI
+                    </button>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("literature"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <BookOpen className="h-4 w-4" />
+                      Literature
+                    </button>
+                    
+                    <button 
+                      onClick={() => { clearModalOverlays(); setActiveTab("federated-learning"); document.getElementById('nav-menu').style.display = 'none'; }} 
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <Network className="h-4 w-4" />
+                      Federated Learning
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full">
+          {/* Dashboard Tab */}
+          <TabsContent value="dashboard" className="h-full border-0 shadow-lg"
                   >
                 <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("dashboard"); }} className="flex items-center gap-2">
                   <ChartBar className="h-4 w-4" />
