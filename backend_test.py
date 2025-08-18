@@ -11,6 +11,7 @@ class RegenMedAIProTester:
         self.tests_passed = 0
         self.patient_id = None
         self.protocol_id = None
+        self.austin_c_crowder_id = None  # Specific for Austin C Crowder testing
         self.headers = {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer demo-token'
