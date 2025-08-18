@@ -242,6 +242,47 @@ class CircuitBreaker:
 llm_circuit_breaker = CircuitBreaker(failure_threshold=3, recovery_timeout=30.0)
 db_circuit_breaker = CircuitBreaker(failure_threshold=5, recovery_timeout=10.0)
 
+# Resilient database operations
+class ResilientDB:
+    @staticmethod
+    @retry_on_failure(max_retries=3, delay=0.5, exceptions=(Exception,))
+    async def find_patient(patient_id: str, practitioner_id: str = None):
+        """Find patient with retry logic"""
+        query = {"patient_id": patient_id}
+        if practitioner_id:
+            query["practitioner_id"] = practitioner_id
+        return await db_circuit_breaker.call(db.patients.find_one, query)
+    
+    @staticmethod
+    @retry_on_failure(max_retries=3, delay=0.5, exceptions=(Exception,))
+    async def insert_protocol(protocol_data: dict):
+        """Insert protocol with retry logic"""
+        return await db_circuit_breaker.call(db.protocols.insert_one, protocol_data)
+    
+    @staticmethod
+    @retry_on_failure(max_retries=3, delay=0.5, exceptions=(Exception,))
+    async def insert_patient(patient_data: dict):
+        """Insert patient with retry logic"""
+        return await db_circuit_breaker.call(db.patients.insert_one, patient_data)
+    
+    @staticmethod
+    @retry_on_failure(max_retries=2, delay=1.0, exceptions=(Exception,))
+    async def find_analysis(patient_id: str):
+        """Find patient analysis with retry logic"""
+        return await db_circuit_breaker.call(
+            db.patient_analyses.find_one,
+            {"patient_id": patient_id},
+            sort=[("timestamp", -1)]
+        )
+    
+    @staticmethod
+    @retry_on_failure(max_retries=3, delay=0.3, exceptions=(Exception,))
+    async def audit_log(log_data: dict):
+        """Insert audit log with retry logic"""
+        return await db_circuit_breaker.call(db.audit_log.insert_one, log_data)
+
+resilient_db = ResilientDB()
+
 app = FastAPI(title="RegenPro.ai - The Ultimate Regenerative Medicine Platform")
 api_router = APIRouter()
 
