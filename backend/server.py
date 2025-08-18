@@ -5541,10 +5541,7 @@ async def generate_protocol(
     patient_data = patient_cache.get(patient_cache_key)
     
     if not patient_data:
-        patient_record = await db.patients.find_one({
-            "patient_id": patient_id,
-            "practitioner_id": practitioner.id
-        })
+        patient_record = await resilient_db.find_patient(patient_id, practitioner.id)
         
         if not patient_record:
             raise HTTPException(status_code=404, detail="Patient not found")
