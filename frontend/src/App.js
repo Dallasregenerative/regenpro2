@@ -3860,7 +3860,7 @@ function App() {
                       <option value="">Select a patient...</option>
                       {patients.slice(0, 10).map((patient) => (
                         <option key={patient.patient_id} value={patient.patient_id}>
-                          {patient.demographics.name} ({patient.demographics.age}y, {patient.demographics.gender})
+                          {monitorNameDisplay(patient.demographics.name, "Dropdown Option")} ({patient.demographics.age}y, {patient.demographics.gender})
                         </option>
                       ))}
                     </select>
