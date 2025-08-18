@@ -44,10 +44,60 @@ from file_processing import (
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
+# MongoDB connection with performance optimizations
 mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
+client = AsyncIOMotorClient(
+    mongo_url,
+    maxPoolSize=20,  # Increase connection pool size
+    minPoolSize=5,   # Maintain minimum connections
+    maxIdleTimeMS=30000,  # Close idle connections after 30s
+    serverSelectionTimeoutMS=5000,  # 5s server selection timeout
+    socketTimeoutMS=20000,  # 20s socket timeout
+    connectTimeoutMS=20000,  # 20s connection timeout
+    retryWrites=True,  # Enable retry writes
+    retryReads=True    # Enable retry reads
+)
 db = client[os.environ['DB_NAME']]
+
+# In-memory cache for frequently accessed data
+from collections import OrderedDict
+from datetime import datetime, timedelta
+import threading
+
+class PerformanceCache:
+    def __init__(self, max_size=1000, ttl_seconds=300):
+        self.cache = OrderedDict()
+        self.max_size = max_size
+        self.ttl_seconds = ttl_seconds
+        self.lock = threading.RLock()
+    
+    def get(self, key):
+        with self.lock:
+            if key in self.cache:
+                value, timestamp = self.cache[key]
+                if datetime.now() - timestamp < timedelta(seconds=self.ttl_seconds):
+                    # Move to end (LRU)
+                    self.cache.move_to_end(key)
+                    return value
+                else:
+                    del self.cache[key]
+            return None
+    
+    def set(self, key, value):
+        with self.lock:
+            if len(self.cache) >= self.max_size:
+                # Remove oldest item
+                self.cache.popitem(last=False)
+            self.cache[key] = (value, datetime.now())
+    
+    def clear(self):
+        with self.lock:
+            self.cache.clear()
+
+# Global cache instances
+protocol_cache = PerformanceCache(max_size=500, ttl_seconds=600)  # 10min TTL for protocols
+patient_cache = PerformanceCache(max_size=1000, ttl_seconds=300)  # 5min TTL for patients
+analysis_cache = PerformanceCache(max_size=200, ttl_seconds=900)  # 15min TTL for analysis
 
 # LLM configuration using Emergent integrations
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
