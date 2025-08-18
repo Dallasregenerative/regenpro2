@@ -864,23 +864,55 @@ function App() {
   const generateProtocolWithEvidence = async (patientId, schoolOfThought) => {
     setProtocolGenerationLoading(true);
     setGeneratedProtocol(null);
+    setProtocolError(null);
+    setGenerationProgress(0);
     
     try {
-      const response = await axios.post(`${API}/protocols/generate`, {
+      // Enhanced progress tracking for comprehensive protocols
+      const progressInterval = setInterval(() => {
+        setGenerationProgress(prev => {
+          if (prev < 85) return prev + Math.random() * 10;
+          return prev;
+        });
+      }, 1500);
+
+      const response = await axios.post(`${API}/protocols/generate-comprehensive`, {
         patient_id: patientId,
-        school_of_thought: schoolOfThought,
-        include_evidence: true,
-        include_cost_analysis: true
+        school_of_thought: schoolOfThought
       }, {
-        headers: { Authorization: `Bearer demo-token` }
+        headers: { Authorization: `Bearer demo-token` },
+        timeout: 90000 // 90 second timeout for comprehensive protocols
       });
-      setGeneratedProtocol(response.data);
       
-      // Automatically switch to Protocol Gen tab to show results
-      setActiveTab("protocol-generation");
+      clearInterval(progressInterval);
+      setGenerationProgress(100);
+      
+      setTimeout(() => {
+        setGeneratedProtocol(response.data);
+        setGenerationProgress(0);
+      }, 800);
+      
     } catch (error) {
-      console.error("Protocol generation failed:", error);
-      alert("Protocol generation failed. Please check the AI analysis results.");
+      console.error("Comprehensive protocol generation failed:", error);
+      
+      let errorMessage = "We encountered an issue generating your comprehensive protocol. ";
+      if (error.code === 'ECONNABORTED') {
+        errorMessage += "The AI analysis is taking longer than expected. Please try again.";
+      } else if (error.response?.status === 500) {
+        errorMessage += "Our advanced AI system is temporarily busy. Please try again in a few moments.";
+      } else if (error.response?.data?.detail) {
+        errorMessage += error.response.data.detail;
+      } else {
+        errorMessage += "Please try again or use the standard protocol generation option.";
+      }
+      
+      setProtocolError({
+        message: errorMessage,
+        canRetry: true,
+        isComprehensive: true,
+        timestamp: new Date().toISOString()
+      });
+      setGenerationProgress(0);
     } finally {
       setProtocolGenerationLoading(false);
     }
