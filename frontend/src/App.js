@@ -2330,7 +2330,7 @@ function App() {
                       
                       <div className="text-xs text-slate-500 mt-2 bg-red-50 p-2 rounded">
                         <strong>Debug Info:</strong><br/>
-                        Selected Patient: {selectedPatient ? selectedPatient.demographics?.name : 'No patient selected'}<br/>
+                        Selected Patient: {selectedPatient ? monitorNameDisplay(selectedPatient.demographics?.name, "Debug Display 1") : 'No patient selected'}<br/>
                         Patient ID: {selectedPatient ? selectedPatient.patient_id : 'None'}<br/>
                         Name Length: {selectedPatient?.demographics?.name?.length || 0}<br/>
                         Name Chars: [{selectedPatient?.demographics?.name?.split('').join(', ') || 'None'}]<br/>
