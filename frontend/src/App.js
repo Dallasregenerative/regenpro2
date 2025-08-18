@@ -1221,6 +1221,17 @@ function App() {
           
           {/* Dropdown Menu */}
           <div className="relative">
+            {/* Debug: Always show navigation on all tabs */}
+            {activeTab !== "dashboard" && (
+              <Button 
+                onClick={() => setActiveTab("dashboard")} 
+                variant="outline" 
+                className="mr-2 bg-red-100 border-red-300 text-red-700 hover:bg-red-200"
+              >
+                ← Back to Dashboard
+              </Button>
+            )}
+            
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="flex items-center gap-2 min-w-[140px] justify-between">
