@@ -398,6 +398,9 @@ function App() {
   const [generatedProtocol, setGeneratedProtocol] = useState(null);
   const [aiAnalysisLoading, setAiAnalysisLoading] = useState(false);
   const [protocolGenerationLoading, setProtocolGenerationLoading] = useState(false);
+  const [protocolError, setProtocolError] = useState(null);
+  const [showOnboarding, setShowOnboarding] = useState(true);
+  const [generationProgress, setGenerationProgress] = useState(0);
   const [aiDifferentialDiagnosis, setAiDifferentialDiagnosis] = useState(null);
   const [explainableAiResults, setExplainableAiResults] = useState(null);
   const [dashboardData, setDashboardData] = useState(null);
