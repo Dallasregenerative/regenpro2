@@ -1047,13 +1047,14 @@ metadata:
 
 test_plan:
   current_focus:
+    - "Austin C Crowder AI Analysis Timeout Protection"
     - "Final Comprehensive Protocol Generation System"
     - "Auto-Generate Protocol on School Selection"
     - "Comprehensive Protocol Display Enhancement"
-    - "Export and Print Functionality"
-  stuck_tasks: []
+  stuck_tasks:
+    - "Austin C Crowder AI Analysis Timeout Protection"
   test_all: false
-  test_priority: "high_first"
+  test_priority: "stuck_first"
 
   - task: "Living Evidence Engine System"
     implemented: true
