@@ -69,7 +69,11 @@ import {
   DollarSign,
   Timer,
   AlertCircle,
-  RefreshCw
+  RefreshCw,
+  HelpCircle,
+  MessageSquare,
+  BookOpen,
+  LifeBuoy
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
