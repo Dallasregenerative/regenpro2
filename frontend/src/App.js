@@ -3884,7 +3884,7 @@ function App() {
                       <div className="flex items-start justify-between">
                         <div className="space-y-2 flex-1">
                           <div className="flex items-center gap-3">
-                            <h4 className="font-semibold text-indigo-900">{patient.demographics.name}</h4>
+                            <h4 className="font-semibold text-indigo-900">{monitorNameDisplay(patient.demographics.name, "Patient List Item")}</h4>
                             <div className="text-xs border border-slate-300 rounded px-2 py-1">
                               {patient.demographics.age}y • {patient.demographics.gender}
                             </div>
