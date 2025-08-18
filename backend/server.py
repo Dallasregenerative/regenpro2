@@ -595,7 +595,17 @@ Respond with detailed clinical analysis focusing on regenerative medicine applic
             if self.llm_chat:
                 try:
                     response = await self.llm_chat.send_message(UserMessage(text=analysis_prompt))
-                    analysis_text = response.content
+                    logging.info(f"LLM Response type: {type(response)}")
+                    logging.info(f"LLM Response attributes: {dir(response)}")
+                    if hasattr(response, 'content'):
+                        analysis_text = response.content
+                    elif hasattr(response, 'text'):
+                        analysis_text = response.text
+                    elif isinstance(response, str):
+                        analysis_text = response
+                    else:
+                        logging.error(f"Unknown response format: {response}")
+                        analysis_text = str(response)
                 except Exception as e:
                     logging.error(f"Emergent LLM analysis failed: {str(e)}")
                     analysis_text = await self._fallback_analysis(patient_data)
