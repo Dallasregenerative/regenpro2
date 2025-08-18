@@ -72,7 +72,6 @@ import {
   RefreshCw,
   HelpCircle,
   MessageSquare,
-  BookOpen,
   LifeBuoy
 } from "lucide-react";
 
