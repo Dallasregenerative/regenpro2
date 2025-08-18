@@ -15520,3 +15520,58 @@ if __name__ == "__main__":
     print("\n" + "="*80)
     print("END OF AUSTIN C CROWDER BACKEND VALIDATION")
     print("="*80)
+
+    def run_urgent_ai_analysis_tests(self):
+        """Run urgent AI analysis tests focusing on the fixes mentioned in review request"""
+        print("🚨 URGENT: AI ANALYSIS ENDPOINT TESTING")
+        print("🎯 FOCUS: Testing fixes for Line 5695 and Line 597")
+        print("=" * 80)
+        
+        # Core system health check
+        print("\n📋 SYSTEM HEALTH CHECK")
+        print("-" * 40)
+        self.test_health_check()
+        
+        # Test the specific Austin C Crowder patient mentioned in review
+        print("\n🎯 URGENT: AUSTIN C CROWDER AI ANALYSIS TEST")
+        print("-" * 40)
+        self.test_analyze_specific_austin_c_crowder_patient()
+        
+        # Test general AI analysis pipeline
+        print("\n🤖 AI ANALYSIS PIPELINE VALIDATION")
+        print("-" * 40)
+        # Create a test patient if needed
+        if not self.patient_id:
+            self.test_create_comprehensive_patient()
+        self.test_analyze_patient()
+        
+        # Final results
+        print("\n" + "=" * 80)
+        print("🏁 URGENT AI ANALYSIS TESTING COMPLETED")
+        print(f"📊 Results: {self.tests_passed}/{self.tests_run} tests passed ({(self.tests_passed/self.tests_run)*100:.1f}%)")
+        
+        if self.tests_passed == self.tests_run:
+            print("🎉 ALL URGENT TESTS PASSED - AI Analysis fixes are working!")
+        else:
+            print("⚠️  URGENT ATTENTION NEEDED - AI Analysis fixes may not be working properly")
+        
+        return self.tests_passed / self.tests_run
+
+if __name__ == "__main__":
+    import sys
+    
+    tester = RegenMedAIProTester()
+    
+    # Check if urgent testing is requested
+    if len(sys.argv) > 1 and sys.argv[1] == "--urgent":
+        print("🚨 URGENT AI ANALYSIS TESTING MODE")
+        success_rate = tester.run_urgent_ai_analysis_tests()
+    else:
+        print("🚀 COMPREHENSIVE TESTING MODE")
+        success_rate = tester.run_comprehensive_tests()
+    
+    # Exit with appropriate code
+    if success_rate >= 0.8:
+        sys.exit(0)  # Success
+    else:
+        sys.exit(1)  # Failure
