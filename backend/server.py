@@ -5696,13 +5696,45 @@ async def analyze_patient(
     patient_data = PatientData(**patient_record)
     
     # Perform AI analysis
-    diagnostic_results = await regen_ai.analyze_patient_data(patient_data)
+    analysis_result = await regen_ai.analyze_patient_data(patient_data)
+    
+    # Convert analysis result to diagnostic results format
+    diagnostic_results = []
+    
+    # Extract primary conditions and convert to diagnostic results
+    primary_conditions = analysis_result.get("primary_conditions", [])
+    recommended_therapies = analysis_result.get("recommended_therapies", [])
+    confidence_score = analysis_result.get("confidence_score", 0.0)
+    analysis_summary = analysis_result.get("analysis_summary", "")
+    
+    # Create diagnostic results from the analysis
+    for i, condition in enumerate(primary_conditions):
+        diagnostic_result = {
+            "diagnosis": condition,
+            "confidence_score": confidence_score,
+            "reasoning": analysis_summary[:500] + "..." if len(analysis_summary) > 500 else analysis_summary,
+            "regenerative_targets": analysis_result.get("regenerative_targets", []),
+            "mechanisms_involved": ["Tissue regeneration", "Growth factor signaling"],
+            "recommended_therapies": recommended_therapies[:3] if recommended_therapies else []
+        }
+        diagnostic_results.append(diagnostic_result)
+    
+    # If no primary conditions, create a general diagnostic result
+    if not diagnostic_results:
+        diagnostic_results = [{
+            "diagnosis": "Regenerative medicine evaluation",
+            "confidence_score": confidence_score,
+            "reasoning": analysis_summary,
+            "regenerative_targets": analysis_result.get("regenerative_targets", []),
+            "mechanisms_involved": ["Tissue regeneration"],
+            "recommended_therapies": recommended_therapies[:3] if recommended_therapies else []
+        }]
     
     # Store analysis results
     analysis_record = {
         "patient_id": patient_id,
         "practitioner_id": practitioner.id,
-        "analysis_results": diagnostic_results if isinstance(diagnostic_results, list) else [diagnostic_results],
+        "analysis_results": diagnostic_results,
         "timestamp": datetime.utcnow()
     }
     
@@ -5711,6 +5743,10 @@ async def analyze_patient(
     return {
         "patient_id": patient_id,
         "diagnostic_results": diagnostic_results,
+        "analysis_summary": analysis_summary,
+        "primary_conditions": primary_conditions,
+        "recommended_therapies": recommended_therapies,
+        "confidence_score": confidence_score,
         "analysis_timestamp": datetime.utcnow()
     }
 
