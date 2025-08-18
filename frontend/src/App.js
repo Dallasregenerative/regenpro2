@@ -1360,41 +1360,6 @@ function App() {
         </header>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full">
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("patient-input"); }} className="flex items-center gap-2">
-                  <User className="h-4 w-4" />
-                  Patient Input
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("file-upload"); }} className="flex items-center gap-2">
-                  <Upload className="h-4 w-4" />
-                  File Upload
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("patients"); }} className="flex items-center gap-2">
-                  <FileText className="h-4 w-4" />
-                  Patient Records
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("patient-analysis"); }} className="flex items-center gap-2">
-                  <Brain className="h-4 w-4" />
-                  AI Analysis
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("protocol-generation"); }} className="flex items-center gap-2">
-                  <Pill className="h-4 w-4" />
-                  Protocol Generation
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("outcome-prediction"); }} className="flex items-center gap-2">
-                  <BarChart3 className="h-4 w-4" />
-                  ML Prediction
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("imaging-ai"); }} className="flex items-center gap-2">
-                  <Image className="h-4 w-4" />
-                  Imaging AI
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("literature"); }} className="flex items-center gap-2">
-                  <BookOpen className="h-4 w-4" />
-                  Literature
-                </DropdownMenuItem>
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full">
 
           {/* Dashboard Tab */}
           <TabsContent value="dashboard" className="space-y-6">
