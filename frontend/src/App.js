@@ -2240,7 +2240,11 @@ function App() {
                           </Button>
                           
                           <div className="text-xs text-slate-500 mt-2">
-                            Debug: {selectedPatient ? `Selected: ${selectedPatient.demographics?.name}` : 'No patient selected'}
+                            Debug: {selectedPatient ? (() => {
+                              const name = selectedPatient.demographics?.name;
+                              console.log("🐛 Debug display - patient name:", name, "length:", name?.length, "chars:", name?.split(''));
+                              return `Selected: ${name}`;
+                            })() : 'No patient selected'}
                           </div>
                         </div>
                       </div>
