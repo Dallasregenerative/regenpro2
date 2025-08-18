@@ -248,6 +248,93 @@ class RegenMedAIProTester:
             return True
         return False
 
+    def test_analyze_specific_austin_c_crowder_patient(self):
+        """URGENT TEST: Test AI analysis of specific Austin C Crowder patient ID from review request"""
+        # Use the specific patient ID mentioned in the review request
+        specific_austin_id = "e3a27907-2959-4c37-a822-36f8de2d0d5d"
+        
+        print(f"🎯 URGENT TEST: Testing AI analysis for Austin C Crowder (ID: {specific_austin_id})")
+        print("   FOCUS: Verifying fixes for Line 5695 and Line 597 in backend")
+        print("   EXPECTED: 200 status instead of 500 errors")
+        print("   This may take 30-60 seconds for AI processing...")
+        
+        success, response = self.run_test(
+            "URGENT: AI Analysis - Austin C Crowder (Specific ID)",
+            "POST",
+            f"patients/{specific_austin_id}/analyze",
+            200,
+            data={},
+            timeout=90
+        )
+        
+        if success:
+            diagnostic_results = response.get('diagnostic_results', [])
+            analysis_summary = response.get('analysis_summary', '')
+            confidence_score = response.get('confidence_score', 0)
+            primary_conditions = response.get('primary_conditions', [])
+            recommended_therapies = response.get('recommended_therapies', [])
+            
+            print(f"   ✅ SUCCESS: Endpoint returned 200 (not 500 error)")
+            print(f"   Generated {len(diagnostic_results)} diagnostic results")
+            print(f"   Analysis Summary Length: {len(str(analysis_summary))} characters")
+            print(f"   Confidence Score: {confidence_score:.2f}")
+            print(f"   Primary Conditions: {len(primary_conditions)}")
+            print(f"   Recommended Therapies: {len(recommended_therapies)}")
+            
+            # Validate analysis_summary contains clinical reasoning (not generic error)
+            if analysis_summary and len(str(analysis_summary)) > 100:
+                print("   ✅ CRITICAL SUCCESS: analysis_summary contains detailed clinical reasoning")
+                
+                # Check for regenerative medicine keywords
+                analysis_text = str(analysis_summary).lower()
+                regen_keywords = ['prp', 'platelet', 'regenerative', 'stem cell', 'bmac', 'therapy']
+                found_keywords = [kw for kw in regen_keywords if kw in analysis_text]
+                print(f"   ✅ Regenerative medicine keywords found: {len(found_keywords)} ({', '.join(found_keywords[:3])})")
+            else:
+                print("   ❌ CRITICAL FAILURE: analysis_summary is empty or too short")
+                return False
+            
+            # Validate diagnostic_results structure
+            if diagnostic_results and len(diagnostic_results) > 0:
+                print("   ✅ CRITICAL SUCCESS: diagnostic_results structure is valid")
+                
+                for i, result in enumerate(diagnostic_results[:3]):  # Check first 3 results
+                    diagnosis = result.get('diagnosis', 'Unknown')
+                    confidence = result.get('confidence_score', 0)
+                    reasoning = result.get('reasoning', '')
+                    
+                    print(f"   Result {i+1}: {diagnosis} (confidence: {confidence:.2f})")
+                    
+                    # Check if result has required fields
+                    required_fields = ['diagnosis', 'confidence_score', 'reasoning']
+                    missing_fields = [field for field in required_fields if field not in result]
+                    if missing_fields:
+                        print(f"   ⚠️  Missing fields in result {i+1}: {missing_fields}")
+            else:
+                print("   ❌ CRITICAL FAILURE: diagnostic_results is empty or invalid")
+                return False
+            
+            # Check for specific analysis results fields
+            analysis_fields = ['analysis_summary', 'primary_conditions', 'recommended_therapies', 'confidence_score']
+            present_fields = [field for field in analysis_fields if field in response and response[field]]
+            print(f"   ✅ Analysis fields present: {len(present_fields)}/{len(analysis_fields)} ({', '.join(present_fields)})")
+            
+            # Validate that this is not a generic error response
+            error_indicators = ['error', 'failed', 'unavailable', 'technical error']
+            analysis_lower = str(analysis_summary).lower()
+            has_errors = any(indicator in analysis_lower for indicator in error_indicators)
+            
+            if has_errors:
+                print("   ❌ CRITICAL FAILURE: Analysis contains error indicators")
+                return False
+            else:
+                print("   ✅ CRITICAL SUCCESS: Analysis does not contain error indicators")
+            
+            return True
+        else:
+            print("   ❌ CRITICAL FAILURE: AI analysis endpoint still returning errors")
+            return False
+
     def test_generate_protocol_austin_c_crowder(self):
         """Test protocol generation for Austin C Crowder patient"""
         if not self.austin_c_crowder_id:
