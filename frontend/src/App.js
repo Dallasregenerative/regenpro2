@@ -3832,7 +3832,100 @@ function App() {
               </Button>
             </div>
             
-            <FeedbackForm onSubmit={submitFeedback} onClose={() => setShowFeedback(false)} />
+            {/* Feedback Form */}
+            <div>
+              <form onSubmit={async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const feedbackData = {
+                  type: formData.get('type'),
+                  rating: parseInt(formData.get('rating')),
+                  message: formData.get('message'),
+                  feature: formData.get('feature')
+                };
+                
+                const success = await submitFeedback(feedbackData);
+                if (success) {
+                  alert('Thank you for your feedback!');
+                  setShowFeedback(false);
+                } else {
+                  alert('Failed to send feedback. Please try again.');
+                }
+              }}>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      What type of feedback is this?
+                    </label>
+                    <select name="type" className="w-full border border-gray-300 rounded-lg px-3 py-2">
+                      <option value="general">General feedback</option>
+                      <option value="bug">Bug report</option>
+                      <option value="feature">Feature request</option>
+                      <option value="usability">Usability issue</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      How would you rate your experience? (1-5)
+                    </label>
+                    <select name="rating" className="w-full border border-gray-300 rounded-lg px-3 py-2">
+                      <option value="">Select rating</option>
+                      <option value="5">5 - Excellent</option>
+                      <option value="4">4 - Good</option>
+                      <option value="3">3 - Average</option>
+                      <option value="2">2 - Poor</option>
+                      <option value="1">1 - Very Poor</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Which feature were you using?
+                    </label>
+                    <select name="feature" className="w-full border border-gray-300 rounded-lg px-3 py-2">
+                      <option value="">Select feature</option>
+                      <option value="patient-management">Patient Management</option>
+                      <option value="ai-analysis">AI Analysis</option>
+                      <option value="protocol-generation">Protocol Generation</option>
+                      <option value="schools-of-thought">Schools of Thought</option>
+                      <option value="export">Export/Print</option>
+                      <option value="dr-regenabot">Dr. Regenabot</option>
+                      <option value="overall">Overall Platform</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Your feedback
+                    </label>
+                    <textarea 
+                      name="message"
+                      className="w-full border border-gray-300 rounded-lg px-3 py-2 h-24"
+                      placeholder="Please share your thoughts, suggestions, or report any issues..."
+                      required
+                    />
+                  </div>
+                </div>
+                
+                <div className="flex gap-3 justify-end mt-6">
+                  <Button
+                    type="button"
+                    onClick={() => setShowFeedback(false)}
+                    variant="outline"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    className="bg-orange-600 hover:bg-orange-700 text-white"
+                  >
+                    <Send className="h-4 w-4 mr-2" />
+                    Send Feedback
+                  </Button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       )}
