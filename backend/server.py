@@ -5566,11 +5566,11 @@ async def generate_protocol(
     # Cache the generated protocol
     protocol_cache.set(cache_key, protocol)
     
-    # Store protocol in database
-    await db.protocols.insert_one(protocol.dict())
+    # Store protocol in database with retry logic
+    await resilient_db.insert_protocol(protocol.dict())
     
-    # Audit log
-    await db.audit_log.insert_one({
+    # Audit log with retry logic
+    await resilient_db.audit_log({
         "timestamp": datetime.utcnow(),
         "practitioner_id": practitioner.id,
         "action": "protocol_generated",
