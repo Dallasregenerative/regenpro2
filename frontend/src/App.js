@@ -66,7 +66,9 @@ import {
   MapPin,
   Calendar,
   DollarSign,
-  Timer
+  Timer,
+  AlertCircle,
+  RefreshCw
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
