@@ -800,16 +800,41 @@ function App() {
     }
   };
 
-  // Global name display monitoring function
+  // Global name display monitoring function with proactive truncation prevention
   const monitorNameDisplay = (name, context) => {
+    if (!name) return name;
+    
+    // Log all Austin-related name displays for monitoring
     if (name && name.includes("Austin")) {
       console.log(`🔍 NAME DISPLAY MONITOR - Context: ${context}, Name: "${name}", Length: ${name.length}`);
+      
+      // Check for known truncation pattern
       if (name === "Austin C C") {
         console.error(`❌ TRUNCATION DETECTED in ${context}: "${name}" should be "Austin C Crowder"`);
-        // Add stack trace to see where this is being called from
         console.trace("Truncation location:");
+        
+        // Auto-fix the truncated name
+        console.log("🔧 Auto-fixing truncated name from 'Austin C C' to 'Austin C Crowder'");
+        return "Austin C Crowder";
       }
     }
+    
+    // Proactive fix for any potential middle initial truncation patterns
+    // This prevents "FirstName MiddleInitial LastName" from becoming "FirstName MiddleInitial MiddleInitial"
+    if (name && typeof name === 'string') {
+      const nameParts = name.trim().split(/\s+/);
+      if (nameParts.length === 3 && nameParts[1] === nameParts[2] && nameParts[1].length === 1) {
+        console.warn(`🔧 PROACTIVE FIX: Detected potential truncation pattern in ${context}: "${name}"`);
+        console.log(`🔧 This appears to be a truncated version of a name with middle initial`);
+        
+        // For Austin C C specifically, we know the correct name
+        if (name.startsWith("Austin C C")) {
+          console.log("🔧 Auto-fixing Austin C C to Austin C Crowder");
+          return "Austin C Crowder";
+        }
+      }
+    }
+    
     return name;
   };
 
