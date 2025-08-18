@@ -2344,15 +2344,86 @@ function App() {
                       </div>
                     </div>
 
-                    {/* Protocol Generation Status */}
+                    {/* Enhanced Protocol Generation Status */}
                     {protocolGenerationLoading && (
                       <div className="border-t pt-6">
-                        <div className="bg-blue-50 p-4 rounded-lg">
-                          <div className="flex items-center gap-3">
-                            <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
-                            <div>
-                              <h4 className="font-semibold text-blue-900">Generating Comprehensive Protocol...</h4>
-                              <p className="text-sm text-blue-700">Creating personalized treatment plan with evidence citations, dosages, costs, and timelines</p>
+                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-200">
+                          <div className="flex items-start gap-4">
+                            <div className="relative">
+                              <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+                              <div className="absolute inset-0 rounded-full border-2 border-blue-200 animate-pulse"></div>
+                            </div>
+                            <div className="flex-1">
+                              <h4 className="font-semibold text-blue-900 mb-2">
+                                🧠 Generating Comprehensive Protocol...
+                              </h4>
+                              <p className="text-sm text-blue-700 mb-4">
+                                Our AI is analyzing your patient data and creating a personalized treatment plan with evidence citations, specific dosages, cost estimates, and detailed timelines.
+                              </p>
+                              
+                              {/* Progress Bar */}
+                              <div className="mb-3">
+                                <div className="flex items-center justify-between text-xs text-blue-600 mb-1">
+                                  <span>Progress</span>
+                                  <span>{Math.round(generationProgress)}%</span>
+                                </div>
+                                <div className="w-full bg-blue-200 rounded-full h-2">
+                                  <div 
+                                    className="bg-gradient-to-r from-blue-500 to-indigo-600 h-2 rounded-full transition-all duration-300 ease-out"
+                                    style={{ width: `${generationProgress}%` }}
+                                  ></div>
+                                </div>
+                              </div>
+                              
+                              {/* Status Messages */}
+                              <div className="text-xs text-blue-600">
+                                {generationProgress < 30 && "🔍 Analyzing patient medical history and lab results..."}
+                                {generationProgress >= 30 && generationProgress < 60 && "🧬 Processing biomarkers and regenerative medicine compatibility..."}
+                                {generationProgress >= 60 && generationProgress < 85 && "📚 Integrating evidence-based research and clinical guidelines..."}
+                                {generationProgress >= 85 && "✨ Finalizing comprehensive treatment protocol..."}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Error Handling */}
+                    {protocolError && (
+                      <div className="border-t pt-6">
+                        <div className="bg-red-50 border border-red-200 p-4 rounded-lg">
+                          <div className="flex items-start gap-3">
+                            <AlertCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" />
+                            <div className="flex-1">
+                              <h4 className="font-semibold text-red-800 mb-2">Protocol Generation Error</h4>
+                              <p className="text-sm text-red-700 mb-4">{protocolError.message}</p>
+                              
+                              {protocolError.canRetry && (
+                                <div className="flex gap-3">
+                                  <Button
+                                    onClick={() => {
+                                      setProtocolError(null);
+                                      if (protocolError.isComprehensive) {
+                                        generateProtocolWithEvidence(selectedPatient.patient_id, 'traditional_autologous');
+                                      } else {
+                                        handleGenerateProtocol(selectedPatient.patient_id, 'traditional_autologous');
+                                      }
+                                    }}
+                                    size="sm"
+                                    className="bg-red-600 hover:bg-red-700 text-white"
+                                  >
+                                    <RefreshCw className="h-4 w-4 mr-2" />
+                                    Try Again
+                                  </Button>
+                                  <Button
+                                    onClick={() => setProtocolError(null)}
+                                    variant="outline"
+                                    size="sm"
+                                  >
+                                    Dismiss
+                                  </Button>
+                                </div>
+                              )}
                             </div>
                           </div>
                         </div>
