@@ -5421,6 +5421,193 @@ async def get_performance_metrics():
         }
     }
 
+# Documentation and Support Endpoints
+@api_router.get("/help/getting-started")
+async def get_getting_started_guide():
+    """Get getting started guide for practitioners"""
+    return {
+        "title": "Getting Started with RegenPro.ai",
+        "sections": [
+            {
+                "title": "1. Patient Management",
+                "description": "Create and manage patient profiles",
+                "steps": [
+                    "Navigate to Patient Records tab",
+                    "Click 'Create New Patient' or select existing patient",
+                    "Upload medical files (X-rays, lab results, genetic reports)",
+                    "Files are automatically processed and analyzed"
+                ],
+                "tips": [
+                    "Upload multiple file types for comprehensive analysis",
+                    "Supported formats: PDF, DICOM, DOC, TXT, JPG, PNG",
+                    "Files are encrypted and HIPAA-compliant"
+                ]
+            },
+            {
+                "title": "2. AI-Powered Analysis",
+                "description": "Get comprehensive medical insights",
+                "steps": [
+                    "Select a patient with uploaded files",
+                    "Navigate to AI Analysis tab",
+                    "Review differential diagnosis results",
+                    "Examine regenerative medicine assessments",
+                    "Check explainable AI insights"
+                ],
+                "tips": [
+                    "Analysis combines multiple data sources",
+                    "Confidence scores indicate reliability",
+                    "Evidence-based recommendations provided"
+                ]
+            },
+            {
+                "title": "3. Protocol Generation",
+                "description": "Generate evidence-based treatment protocols",
+                "steps": [
+                    "Click 'Generate Treatment Protocols' after analysis",
+                    "Choose from 5 Schools of Thought",
+                    "Review comprehensive protocol document",
+                    "Export as PDF or text for patient records"
+                ],
+                "tips": [
+                    "Each school has different cost ranges and approaches",
+                    "Protocols include dosages, timelines, and evidence",
+                    "Immediate generation - no waiting time"
+                ]
+            }
+        ]
+    }
+
+@api_router.get("/help/schools-of-thought")
+async def get_schools_guide():
+    """Get detailed guide about Schools of Thought"""
+    return {
+        "title": "Understanding Schools of Thought",
+        "description": "RegenPro.ai offers 5 evidence-based treatment philosophies",
+        "schools": [
+            {
+                "name": "Traditional Autologous (US Legal)",
+                "cost_range": "$2,000 - $5,000",
+                "success_rate": "75-85%",
+                "description": "FDA-approved autologous therapies including PRP and BMAC",
+                "best_for": "Conservative practitioners, insurance billing, established protocols",
+                "legal_status": "Fully approved in US",
+                "key_therapies": ["PRP", "BMAC", "Autologous fat transfer"]
+            },
+            {
+                "name": "Autologous Therapies (Non-US Legal)",
+                "cost_range": "$8,000 - $15,000",
+                "success_rate": "80-90%",
+                "description": "Advanced autologous cell therapies available internationally",
+                "best_for": "International practice, advanced cell protocols",
+                "legal_status": "Varies by country",
+                "key_therapies": ["Cultured MSCs", "SVF", "Advanced PRP protocols"]
+            },
+            {
+                "name": "Biologics & Perinatal Allografts",
+                "cost_range": "$10,000 - $25,000",
+                "success_rate": "85-95%",
+                "description": "Commercial biologics including birth tissue products",
+                "best_for": "High-end practices, complex cases, optimal outcomes",
+                "legal_status": "FDA regulated as HCT/P",
+                "key_therapies": ["Wharton's Jelly", "Amniotic products", "Commercial MSCs"]
+            },
+            {
+                "name": "Experimental & Next-Generation",
+                "cost_range": "$25,000 - $100,000+",
+                "success_rate": "Variable (research-based)",
+                "description": "Cutting-edge therapies including genetic modification",
+                "best_for": "Research institutions, complex cases, clinical trials",
+                "legal_status": "Investigational/IRB required",
+                "key_therapies": ["CRISPR", "CAR-T", "NK Cell therapy", "Gene therapy"]
+            },
+            {
+                "name": "AI-Optimized Best Protocol",
+                "cost_range": "Variable",
+                "success_rate": "Predictive modeling",
+                "description": "AI-selected optimal combination based on patient data",
+                "best_for": "Data-driven practitioners, personalized medicine",
+                "legal_status": "Depends on selected therapies",
+                "key_therapies": "Determined by AI analysis"
+            }
+        ]
+    }
+
+@api_router.get("/help/troubleshooting")
+async def get_troubleshooting_guide():
+    """Get troubleshooting guide for common issues"""
+    return {
+        "title": "Troubleshooting Guide",
+        "common_issues": [
+            {
+                "issue": "Protocol generation is slow",
+                "solutions": [
+                    "Check internet connection stability",
+                    "Try refreshing the page",
+                    "Use Express protocols for faster generation",
+                    "Contact support if issue persists"
+                ]
+            },
+            {
+                "issue": "File upload failing",
+                "solutions": [
+                    "Ensure file size is under 50MB",
+                    "Use supported formats: PDF, DICOM, DOC, TXT, JPG, PNG",
+                    "Check internet connection",
+                    "Try uploading one file at a time"
+                ]
+            },
+            {
+                "issue": "Schools of Thought not visible",
+                "solutions": [
+                    "Ensure a patient is selected first",
+                    "Complete AI Analysis before protocol generation",
+                    "Check that patient has uploaded medical files",
+                    "Try refreshing the Protocol Generation tab"
+                ]
+            },
+            {
+                "issue": "Export functionality not working",
+                "solutions": [
+                    "Ensure protocol generation is complete",
+                    "Try different export format (PDF vs Text)",
+                    "Check browser popup blocker settings",
+                    "Refresh page and try again"
+                ]
+            }
+        ],
+        "contact_support": {
+            "email": "support@regenpro.ai",
+            "documentation": "https://docs.regenpro.ai",
+            "status_page": "https://status.regenpro.ai"
+        }
+    }
+
+@api_router.post("/feedback")
+async def submit_feedback(feedback_data: Dict[str, Any]):
+    """Submit user feedback"""
+    feedback = {
+        "timestamp": datetime.utcnow(),
+        "type": feedback_data.get("type", "general"),
+        "rating": feedback_data.get("rating"),
+        "message": feedback_data.get("message"),
+        "user_agent": feedback_data.get("user_agent"),
+        "page": feedback_data.get("page"),
+        "feature": feedback_data.get("feature")
+    }
+    
+    # Store feedback
+    await resilient_db.audit_log({
+        **feedback,
+        "action": "user_feedback_submitted"
+    })
+    
+    logging.info(f"User feedback submitted: {feedback['type']} - {feedback.get('rating', 'No rating')}")
+    
+    return {
+        "status": "success",
+        "message": "Thank you for your feedback! We review all submissions to improve RegenPro.ai."
+    }
+
 
 
 @api_router.post("/patients", response_model=PatientData)
