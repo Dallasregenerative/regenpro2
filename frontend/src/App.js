@@ -1360,14 +1360,6 @@ function App() {
         </header>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full">
-          {/* Dashboard Tab */}
-          <TabsContent value="dashboard" className="h-full border-0 shadow-lg"
-                  >
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("dashboard"); }} className="flex items-center gap-2">
-                  <ChartBar className="h-4 w-4" />
-                  Dashboard
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("patient-input"); }} className="flex items-center gap-2">
                   <User className="h-4 w-4" />
                   Patient Input
