@@ -16,6 +16,7 @@ import { Progress } from "./components/ui/progress";
 import { 
   Brain, 
   User, 
+  Users,
   FileText, 
   Activity, 
   Loader2, 
