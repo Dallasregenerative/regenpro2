@@ -3064,7 +3064,7 @@ function App() {
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <User className="h-5 w-5 text-indigo-600" />
-                      Selected Patient: {selectedPatient.demographics?.name || 'Patient'}
+                      Selected Patient: {monitorNameDisplay(selectedPatient.demographics?.name || 'Patient', "Selected Patient Display")}
                     </CardTitle>
                     <CardDescription>
                       <div className="flex gap-4 text-sm">
