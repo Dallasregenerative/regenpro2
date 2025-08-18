@@ -1219,22 +1219,24 @@ function App() {
             </div>
           </div>
           
-          {/* Dropdown Menu */}
+          {/* Reliable Navigation System */}
           <div className="relative">
-            {/* Debug: Always show navigation on all tabs */}
-            {activeTab !== "dashboard" && (
-              <Button 
-                onClick={() => setActiveTab("dashboard")} 
-                variant="outline" 
-                className="mr-2 bg-red-100 border-red-300 text-red-700 hover:bg-red-200"
-              >
-                ← Back to Dashboard
-              </Button>
-            )}
-            
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="flex items-center gap-2 min-w-[140px] justify-between">
+            {/* Always-visible navigation dropdown for all tabs */}
+            <div className="flex items-center gap-2">
+              
+              {/* Current Tab Indicator with Navigation */}
+              <div className="relative">
+                <Button 
+                  variant="outline" 
+                  className="flex items-center gap-2 min-w-[140px] justify-between"
+                  onClick={() => {
+                    // Toggle navigation menu
+                    const menu = document.getElementById('nav-menu');
+                    if (menu) {
+                      menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+                    }
+                  }}
+                >
                   <div className="flex items-center gap-2">
                     {activeTab === "dashboard" && <ChartBar className="h-4 w-4" />}
                     {activeTab === "patient-input" && <User className="h-4 w-4" />}
@@ -1261,8 +1263,15 @@ function App() {
                   </div>
                   <ChevronDown className="h-4 w-4" />
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-[200px] z-[65]">
+
+                {/* Simple Navigation Menu */}
+                <div 
+                  id="nav-menu"
+                  className="absolute top-full right-0 mt-1 w-[200px] bg-white border border-gray-200 rounded-md shadow-lg z-[70] hidden"
+                  style={{ display: 'none' }}
+                >
+                  <div className="py-1"
+                  >
                 <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("dashboard"); }} className="flex items-center gap-2">
                   <ChartBar className="h-4 w-4" />
                   Dashboard
