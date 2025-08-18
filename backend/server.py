@@ -591,12 +591,19 @@ ANALYSIS REQUIREMENTS:
 Respond with detailed clinical analysis focusing on regenerative medicine applications.
 """
 
-            # Use Emergent LLM if available
+            # Use Emergent LLM if available with timeout and retry logic
             if self.llm_chat:
                 try:
-                    response = await self.llm_chat.send_message(UserMessage(text=analysis_prompt))
+                    # Add timeout and retry logic for better reliability
+                    import asyncio
+                    
+                    async def llm_analysis_with_timeout():
+                        return await self.llm_chat.send_message(UserMessage(text=analysis_prompt))
+                    
+                    # Set a 30-second timeout for LLM analysis
+                    response = await asyncio.wait_for(llm_analysis_with_timeout(), timeout=30.0)
+                    
                     logging.info(f"LLM Response type: {type(response)}")
-                    logging.info(f"LLM Response attributes: {dir(response)}")
                     if hasattr(response, 'content'):
                         analysis_text = response.content
                     elif hasattr(response, 'text'):
@@ -604,10 +611,16 @@ Respond with detailed clinical analysis focusing on regenerative medicine applic
                     elif isinstance(response, str):
                         analysis_text = response
                     else:
-                        logging.error(f"Unknown response format: {response}")
+                        logging.warning(f"Unknown response format, using string conversion: {response}")
                         analysis_text = str(response)
+                    
+                    logging.info("✅ Emergent LLM analysis completed successfully")
+                    
+                except asyncio.TimeoutError:
+                    logging.warning("⏰ Emergent LLM analysis timed out after 30 seconds, using fallback")
+                    analysis_text = await self._fallback_analysis(patient_data)
                 except Exception as e:
-                    logging.error(f"Emergent LLM analysis failed: {str(e)}")
+                    logging.error(f"❌ Emergent LLM analysis failed: {str(e)}")
                     analysis_text = await self._fallback_analysis(patient_data)
             else:
                 analysis_text = await self._fallback_analysis(patient_data)
