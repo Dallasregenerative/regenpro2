@@ -800,18 +800,41 @@ function App() {
     }
   };
 
-  // Function to clear any modal overlays that might block interactions
+  // Enhanced function to clear any modal overlays that might block interactions
   const clearModalOverlays = () => {
+    console.log("🧹 Clearing modal overlays...");
+    
     // Clear any existing modal overlays
     const overlays = document.querySelectorAll('[data-radix-popper-content-wrapper], [data-state="open"]');
     overlays.forEach(overlay => {
       if (overlay.style) {
         overlay.style.display = 'none';
+        console.log("🗑️ Removed overlay:", overlay.className);
+      }
+    });
+    
+    // Clear any z-index conflicts
+    const highZIndexElements = document.querySelectorAll('[style*="z-index"]');
+    highZIndexElements.forEach(element => {
+      if (element.style.zIndex && parseInt(element.style.zIndex) > 50) {
+        // Don't touch the navigation menu or welcome modal
+        if (!element.id || (element.id !== 'nav-menu' && !element.classList.contains('fixed'))) {
+          element.style.zIndex = '10';
+          console.log("⬇️ Lowered z-index for:", element.className);
+        }
       }
     });
     
     // Force close chat if open
     setChatOpen(false);
+    
+    // Hide navigation menu if it's showing
+    const navMenu = document.getElementById('nav-menu');
+    if (navMenu) {
+      navMenu.style.display = 'none';
+    }
+    
+    console.log("✅ Modal overlays cleared");
   };
 
   const handlePatientSelection = async (patient) => {
