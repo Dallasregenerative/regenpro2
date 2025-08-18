@@ -594,7 +594,7 @@ Respond with detailed clinical analysis focusing on regenerative medicine applic
             # Use Emergent LLM if available
             if self.llm_chat:
                 try:
-                    response = await self.llm_chat.send_message(UserMessage(analysis_prompt))
+                    response = await self.llm_chat.send_message(UserMessage(text=analysis_prompt))
                     analysis_text = response.content
                 except Exception as e:
                     logging.error(f"Emergent LLM analysis failed: {str(e)}")
