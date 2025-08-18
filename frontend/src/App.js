@@ -841,12 +841,26 @@ function App() {
     try {
       console.log("🔍 Patient selected:", patient.demographics?.name || patient.name, patient.id || patient.patient_id);
       console.log("🔍 Full patient object:", patient);
+      console.log("🔍 Patient name details:", {
+        fullName: patient.demographics?.name,
+        nameLength: patient.demographics?.name?.length,
+        nameChars: patient.demographics?.name?.split(''),
+        hasName: !!patient.demographics?.name
+      });
       
       // Clear any modal overlays first
       clearModalOverlays();
       
       setSelectedPatient(patient);
       console.log("✅ Patient state updated");
+      
+      // Log the state after setting
+      setTimeout(() => {
+        console.log("🔍 Patient state after setting:", {
+          name: patient.demographics?.name,
+          statePatient: selectedPatient?.demographics?.name
+        });
+      }, 100);
       
       // Automatically navigate to AI Analysis and trigger analysis
       setActiveTab("patient-analysis");
