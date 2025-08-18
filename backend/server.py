@@ -5239,7 +5239,71 @@ async def get_advanced_system_status():
 # API Endpoints
 @api_router.get("/")
 async def root():
-    return {"message": "RegenPro.ai - Advanced Regenerative Medicine Platform v2.0"}
+    return {"message": "RegenPro.ai API is running", "status": "healthy"}
+
+# Health check and monitoring endpoints
+@api_router.get("/health")
+async def health_check():
+    """Comprehensive health check endpoint"""
+    try:
+        # Test database connection
+        await db.list_collection_names()
+        db_status = "healthy"
+    except Exception as e:
+        db_status = f"unhealthy: {str(e)}"
+    
+    # Test LLM connection
+    llm_status = "healthy" if regen_ai.llm_chat else "unavailable"
+    
+    # Get performance stats
+    perf_stats = performance_monitor.get_stats()
+    
+    health_data = {
+        "status": "healthy" if db_status == "healthy" else "degraded",
+        "timestamp": datetime.now().isoformat(),
+        "version": "RegenPro.ai-v1.0",
+        "services": {
+            "database": db_status,
+            "llm": llm_status,
+            "file_processor": "healthy" if file_processor else "unavailable"
+        },
+        "performance": perf_stats,
+        "system": {
+            "memory_usage_mb": round(psutil.Process().memory_info().rss / 1024 / 1024, 2),
+            "cpu_percent": psutil.cpu_percent(),
+            "disk_usage_percent": psutil.disk_usage('/').percent
+        }
+    }
+    
+    status_code = 200 if health_data["status"] == "healthy" else 503
+    return health_data
+
+@api_router.get("/performance")
+async def get_performance_metrics():
+    """Get detailed performance metrics"""
+    return {
+        "performance": performance_monitor.get_stats(),
+        "cache_stats": {
+            "protocol_cache_size": len(protocol_cache.cache),
+            "patient_cache_size": len(patient_cache.cache),
+            "analysis_cache_size": len(analysis_cache.cache)
+        },
+        "system_metrics": {
+            "memory_usage": {
+                "rss_mb": round(psutil.Process().memory_info().rss / 1024 / 1024, 2),
+                "vms_mb": round(psutil.Process().memory_info().vms / 1024 / 1024, 2),
+                "percent": psutil.virtual_memory().percent
+            },
+            "cpu": {
+                "percent": psutil.cpu_percent(),
+                "count": psutil.cpu_count()
+            },
+            "disk": {
+                "usage_percent": psutil.disk_usage('/').percent,
+                "free_gb": round(psutil.disk_usage('/').free / 1024 / 1024 / 1024, 2)
+            }
+        }
+    }
 
 @api_router.get("/health")
 async def health_check():
