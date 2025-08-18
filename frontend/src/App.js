@@ -764,6 +764,42 @@ function App() {
   };
 
   // NEW INTEGRATED AI WORKFLOW FUNCTIONS
+  // Help system functions
+  const loadHelpContent = async (type = 'getting-started') => {
+    try {
+      const response = await axios.get(`${API}/help/${type}`);
+      setHelpContent(response.data);
+      setShowHelp(true);
+    } catch (error) {
+      console.error('Failed to load help content:', error);
+      setHelpContent({
+        title: 'Help System',
+        sections: [{
+          title: 'Getting Started',
+          description: 'Welcome to RegenPro.ai! Use the navigation menu to access different features.',
+          steps: ['Create or select patients', 'Upload medical files', 'Generate AI analysis', 'Create treatment protocols'],
+          tips: ['Start with Patient Records tab', 'Upload multiple file types for better analysis']
+        }]
+      });
+      setShowHelp(true);
+    }
+  };
+
+  const submitFeedback = async (feedbackData) => {
+    try {
+      await axios.post(`${API}/feedback`, {
+        ...feedbackData,
+        user_agent: navigator.userAgent,
+        page: activeTab,
+        timestamp: new Date().toISOString()
+      });
+      return true;
+    } catch (error) {
+      console.error('Failed to submit feedback:', error);
+      return false;
+    }
+  };
+
   // Function to clear any modal overlays that might block interactions
   const clearModalOverlays = () => {
     // Clear any existing modal overlays
