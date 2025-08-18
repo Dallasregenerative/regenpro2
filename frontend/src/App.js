@@ -697,18 +697,56 @@ function App() {
   const handleGenerateProtocol = async (patientId, schoolOfThought) => {
     setProtocolGenerationLoading(true);
     setGeneratedProtocol(null);
+    setProtocolError(null);
+    setGenerationProgress(0);
     
     try {
+      // Simulate progress for better UX
+      const progressInterval = setInterval(() => {
+        setGenerationProgress(prev => {
+          if (prev < 90) return prev + Math.random() * 15;
+          return prev;
+        });
+      }, 1000);
+
       const response = await axios.post(`${API}/protocols/generate`, {
         patient_id: patientId,
         school_of_thought: schoolOfThought
       }, {
-        headers: { Authorization: `Bearer demo-token` }
+        headers: { Authorization: `Bearer demo-token` },
+        timeout: 60000 // 60 second timeout
       });
-      setGeneratedProtocol(response.data);
+      
+      clearInterval(progressInterval);
+      setGenerationProgress(100);
+      
+      setTimeout(() => {
+        setGeneratedProtocol(response.data);
+        setGenerationProgress(0);
+      }, 500);
+      
     } catch (error) {
       console.error("Protocol generation failed:", error);
-      alert("Protocol generation failed");
+      
+      let errorMessage = "We encountered an issue generating your protocol. ";
+      if (error.code === 'ECONNABORTED') {
+        errorMessage += "The request timed out. Please try again.";
+      } else if (error.response?.status === 500) {
+        errorMessage += "Our AI system is temporarily unavailable. Please try again in a few moments.";
+      } else if (error.response?.status === 401) {
+        errorMessage += "Authentication failed. Please refresh the page.";
+      } else if (!navigator.onLine) {
+        errorMessage += "Please check your internet connection.";
+      } else {
+        errorMessage += "Please try again or contact support if the issue persists.";
+      }
+      
+      setProtocolError({
+        message: errorMessage,
+        canRetry: true,
+        timestamp: new Date().toISOString()
+      });
+      setGenerationProgress(0);
     } finally {
       setProtocolGenerationLoading(false);
     }
