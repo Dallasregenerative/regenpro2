@@ -5453,7 +5453,10 @@ async def generate_protocol(
         patient_data, school, include_evidence=True
     )
     
-    # Store protocol
+    # Cache the generated protocol
+    protocol_cache.set(cache_key, protocol)
+    
+    # Store protocol in database
     await db.protocols.insert_one(protocol.dict())
     
     # Audit log
@@ -5466,6 +5469,7 @@ async def generate_protocol(
         "school_of_thought": school.value
     })
     
+    logging.info(f"Generated and cached new protocol for patient {patient_id}, school {school.value}")
     return protocol
 
 @api_router.get("/protocols/international-search")
