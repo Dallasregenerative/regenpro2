@@ -409,6 +409,9 @@ function App() {
   const [protocolError, setProtocolError] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(true);
   const [generationProgress, setGenerationProgress] = useState(0);
+  const [showHelp, setShowHelp] = useState(false);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [helpContent, setHelpContent] = useState(null);
   const [aiDifferentialDiagnosis, setAiDifferentialDiagnosis] = useState(null);
   const [explainableAiResults, setExplainableAiResults] = useState(null);
   const [dashboardData, setDashboardData] = useState(null);
