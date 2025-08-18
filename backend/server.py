@@ -7598,8 +7598,8 @@ Could you be more specific about what aspect of regenerative medicine you'd like
         
         return {"response": fallback_response}
 
-# Include router in main app
-app.include_router(api_router)
+# Include router in main app with /api prefix
+app.include_router(api_router, prefix="/api")
 
 # CORS middleware
 app.add_middleware(
