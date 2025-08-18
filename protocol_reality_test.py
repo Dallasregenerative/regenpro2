@@ -9,7 +9,7 @@ import json
 import hashlib
 
 def test_protocol_generation_reality():
-    base_url = "https://regenpro-ai.preview.emergentagent.com"
+    base_url = "https://regen-medicine.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer demo-token'}
     

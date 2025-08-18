@@ -13,7 +13,7 @@ from datetime import datetime
 import time
 
 class ComprehensiveDiagnosticTester:
-    def __init__(self, base_url="https://regenpro-ai.preview.emergentagent.com"):
+    def __init__(self, base_url="https://regen-medicine.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0

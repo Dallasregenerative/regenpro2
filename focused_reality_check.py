@@ -10,7 +10,7 @@ import hashlib
 
 def test_literature_reality():
     """Test if literature integration returns real papers or sample data"""
-    api_url = "https://regenpro-ai.preview.emergentagent.com/api"
+    api_url = "https://regen-medicine.preview.emergentagent.com/api"
     headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer demo-token'}
     
     print("🔍 LITERATURE INTEGRATION REALITY CHECK")
@@ -58,7 +58,7 @@ def test_literature_reality():
 
 def test_database_reality():
     """Test if database contains real data or mock entries"""
-    api_url = "https://regenpro-ai.preview.emergentagent.com/api"
+    api_url = "https://regen-medicine.preview.emergentagent.com/api"
     headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer demo-token'}
     
     print("\n🔍 DATABASE REALITY CHECK")

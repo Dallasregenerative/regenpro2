@@ -9,7 +9,7 @@ import json
 def test_emergent_llm_integration():
     """Test Emergent LLM GPT-5 integration with a focused test"""
     
-    base_url = "https://regenpro-ai.preview.emergentagent.com/api"
+    base_url = "https://regen-medicine.preview.emergentagent.com/api"
     headers = {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer demo-token'
