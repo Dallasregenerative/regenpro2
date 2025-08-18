@@ -1402,16 +1402,7 @@ function App() {
                   <BookOpen className="h-4 w-4" />
                   Literature
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => { clearModalOverlays(); setActiveTab("federated-learning"); }} className="flex items-center gap-2">
-                  <Network className="h-4 w-4" />
-                  Federated Learning
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </header>
-
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full">
 
           {/* Dashboard Tab */}
           <TabsContent value="dashboard" className="space-y-6">
