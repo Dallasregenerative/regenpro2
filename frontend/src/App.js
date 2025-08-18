@@ -102,9 +102,11 @@ const exportProtocolToPDF = (protocol, patient) => {
       <body>
         <div class="header">
           <div class="logo">🧬 RegenPro.ai</div>
-          <div class="subtitle">Advanced Regenerative Medicine Protocol Platform</div>
-          <h2>${patient.demographics?.name || 'Patient'} - Personalized Treatment Protocol</h2>
-          <p>Generated: ${new Date().toLocaleDateString()} | Confidence Score: ${Math.round((protocol.confidence_score || 0.85) * 100)}%</p>
+          <div class="subtitle">The Ultimate Regenerative Medicine Platform</div>
+          <div style="margin: 20px 0; padding: 15px; background: linear-gradient(135deg, #3b82f6, #1e40af); color: white; border-radius: 12px;">
+            <h2 style="margin: 0; color: white;">${patient.demographics?.name || 'Patient'} - Personalized Treatment Protocol</h2>
+            <p style="margin: 5px 0 0 0; opacity: 0.9;">Generated: ${new Date().toLocaleDateString()} | Confidence Score: ${Math.round((protocol.confidence_score || 0.85) * 100)}% | Evidence-Based AI Analysis</p>
+          </div>
         </div>
         
         <div class="patient-info">
