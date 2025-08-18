@@ -108,8 +108,84 @@ OPENAI_BASE_URL = "https://api.openai.com/v1"
 security = HTTPBearer()
 
 # Create the main app
-app = FastAPI(title="RegenPro.ai - Advanced Regenerative Medicine Platform", version="2.0.0")
-api_router = APIRouter(prefix="/api")
+# Performance monitoring
+import time
+import psutil
+from typing import Dict, List
+import asyncio
+
+class PerformanceMonitor:
+    def __init__(self):
+        self.request_times = []
+        self.error_counts = {}
+        self.start_time = time.time()
+        self.request_count = 0
+        self.lock = threading.RLock()
+    
+    def record_request(self, endpoint: str, duration: float, success: bool = True):
+        with self.lock:
+            self.request_count += 1
+            self.request_times.append({
+                'endpoint': endpoint,
+                'duration': duration,
+                'timestamp': time.time(),
+                'success': success
+            })
+            
+            # Keep only last 1000 requests
+            if len(self.request_times) > 1000:
+                self.request_times = self.request_times[-1000:]
+            
+            if not success:
+                self.error_counts[endpoint] = self.error_counts.get(endpoint, 0) + 1
+    
+    def get_stats(self):
+        with self.lock:
+            if not self.request_times:
+                return {
+                    'avg_response_time': 0,
+                    'total_requests': 0,
+                    'error_rate': 0,
+                    'uptime_seconds': time.time() - self.start_time
+                }
+            
+            recent_requests = [r for r in self.request_times if time.time() - r['timestamp'] < 300]  # Last 5 minutes
+            avg_time = sum(r['duration'] for r in recent_requests) / len(recent_requests) if recent_requests else 0
+            error_rate = sum(1 for r in recent_requests if not r['success']) / len(recent_requests) if recent_requests else 0
+            
+            return {
+                'avg_response_time': round(avg_time, 3),
+                'total_requests': self.request_count,
+                'recent_requests': len(recent_requests),
+                'error_rate': round(error_rate * 100, 2),
+                'uptime_seconds': round(time.time() - self.start_time, 2),
+                'memory_usage_mb': round(psutil.Process().memory_info().rss / 1024 / 1024, 2),
+                'cpu_percent': psutil.cpu_percent(),
+                'error_counts': dict(self.error_counts)
+            }
+
+performance_monitor = PerformanceMonitor()
+
+app = FastAPI(title="RegenPro.ai - The Ultimate Regenerative Medicine Platform")
+api_router = APIRouter()
+
+# Performance middleware
+@app.middleware("http")
+async def performance_middleware(request, call_next):
+    start_time = time.time()
+    try:
+        response = await call_next(request)
+        duration = time.time() - start_time
+        performance_monitor.record_request(request.url.path, duration, True)
+        
+        # Add performance headers
+        response.headers["X-Response-Time"] = str(round(duration * 1000, 2))
+        response.headers["X-Server-Version"] = "RegenPro.ai-v1.0"
+        return response
+    except Exception as e:
+        duration = time.time() - start_time
+        performance_monitor.record_request(request.url.path, duration, False)
+        raise
 
 # Enums and Models
 class SchoolOfThought(str, Enum):
