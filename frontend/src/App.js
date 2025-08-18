@@ -3718,6 +3718,125 @@ function App() {
         </Tabs>
       </main>
 
+      {/* Help Modal */}
+      {showHelp && helpContent && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[80] p-4">
+          <div className="bg-white rounded-2xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <BookOpen className="h-8 w-8 text-purple-600" />
+                <h2 className="text-2xl font-bold text-gray-900">{helpContent.title}</h2>
+              </div>
+              <Button
+                onClick={() => setShowHelp(false)}
+                variant="ghost"
+                size="sm"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            
+            <div className="space-y-8">
+              {helpContent.sections?.map((section, index) => (
+                <div key={index} className="border rounded-lg p-6">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">{section.title}</h3>
+                  <p className="text-gray-600 mb-4">{section.description}</p>
+                  
+                  {section.steps && (
+                    <div className="mb-4">
+                      <h4 className="font-semibold text-gray-800 mb-2">Steps:</h4>
+                      <ol className="list-decimal list-inside space-y-1 text-gray-700">
+                        {section.steps.map((step, stepIndex) => (
+                          <li key={stepIndex}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                  
+                  {section.tips && (
+                    <div>
+                      <h4 className="font-semibold text-gray-800 mb-2">💡 Tips:</h4>
+                      <ul className="list-disc list-inside space-y-1 text-gray-700">
+                        {section.tips.map((tip, tipIndex) => (
+                          <li key={tipIndex}>{tip}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              ))}
+              
+              {helpContent.schools && (
+                <div className="border rounded-lg p-6">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-4">Schools of Thought</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {helpContent.schools.map((school, index) => (
+                      <div key={index} className="border rounded-lg p-4 bg-gray-50">
+                        <h4 className="font-semibold text-gray-900 mb-2">{school.name}</h4>
+                        <div className="space-y-2 text-sm">
+                          <p><strong>Cost:</strong> {school.cost_range}</p>
+                          <p><strong>Success Rate:</strong> {school.success_rate}</p>
+                          <p><strong>Best For:</strong> {school.best_for}</p>
+                          <p className="text-gray-600">{school.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            
+            <div className="flex gap-3 justify-center mt-8">
+              <Button
+                onClick={() => loadHelpContent('schools-of-thought')}
+                variant="outline"
+                className="px-6 py-2"
+              >
+                <Sparkles className="h-4 w-4 mr-2" />
+                Schools Guide
+              </Button>
+              <Button
+                onClick={() => loadHelpContent('troubleshooting')}
+                variant="outline"
+                className="px-6 py-2"
+              >
+                <LifeBuoy className="h-4 w-4 mr-2" />
+                Troubleshooting
+              </Button>
+              <Button
+                onClick={() => setShowHelp(false)}
+                className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2"
+              >
+                Got it!
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Feedback Modal */}
+      {showFeedback && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[80] p-4">
+          <div className="bg-white rounded-2xl p-8 max-w-md w-full">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <MessageSquare className="h-6 w-6 text-orange-600" />
+                <h2 className="text-xl font-bold text-gray-900">Send Feedback</h2>
+              </div>
+              <Button
+                onClick={() => setShowFeedback(false)}
+                variant="ghost"
+                size="sm"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            
+            <FeedbackForm onSubmit={submitFeedback} onClose={() => setShowFeedback(false)} />
+          </div>
+        </div>
+      )}
+
       {/* Dr. Regenabot Chat Modal */}
       {chatOpen && (
         <div 
