@@ -5692,7 +5692,7 @@ async def analyze_patient(
     analysis_record = {
         "patient_id": patient_id,
         "practitioner_id": practitioner.id,
-        "analysis_results": [result.dict() for result in diagnostic_results],
+        "analysis_results": diagnostic_results if isinstance(diagnostic_results, list) else [diagnostic_results],
         "timestamp": datetime.utcnow()
     }
     
