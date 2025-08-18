@@ -2621,7 +2621,7 @@ function App() {
                     </CardTitle>
                     <CardDescription>
                       <div className="flex items-center gap-4">
-                        <span>Patient: <strong>{selectedPatient.demographics?.name || selectedPatient.name}</strong></span>
+                        <span>Patient: <strong>{monitorNameDisplay(selectedPatient.demographics?.name || selectedPatient.name, "Protocol Generation Header")}</strong></span>
                         <span>Age: <strong>{selectedPatient.demographics?.age || selectedPatient.age}</strong></span>
                         <span>Gender: <strong>{selectedPatient.demographics?.gender || selectedPatient.gender}</strong></span>
                       </div>
