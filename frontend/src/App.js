@@ -1934,7 +1934,7 @@ function App() {
                     </CardTitle>
                     <CardDescription>
                       <div className="flex items-center gap-4">
-                        <span>Patient: <strong>{selectedPatient.demographics.name}</strong></span>
+                        <span>Patient: <strong>{monitorNameDisplay(selectedPatient.demographics.name, "Patient Header")}</strong></span>
                         <span>Age: <strong>{selectedPatient.demographics.age}</strong></span>
                         <span>Gender: <strong>{selectedPatient.demographics.gender}</strong></span>
                         {aiAnalysisLoading && (
