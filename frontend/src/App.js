@@ -1121,7 +1121,7 @@ function App() {
               <Button
                 onClick={() => {
                   setShowOnboarding(false);
-                  setActiveTab("patient-records");
+                  setActiveTab("patients");
                 }}
                 className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3"
               >
