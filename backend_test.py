@@ -89,7 +89,255 @@ class RegenMedAIProTester:
             print(f"   Message: {response.get('message', 'No message')}")
         return success
 
-    def test_create_patient(self):
+    def test_create_austin_c_crowder_patient(self):
+        """Test creating Austin C Crowder patient specifically for name truncation bug validation"""
+        austin_patient_data = {
+            "demographics": {
+                "name": "Austin C Crowder",
+                "age": "50",
+                "gender": "Male",
+                "occupation": "Construction Manager",
+                "insurance": "Self-pay"
+            },
+            "chief_complaint": "Right shoulder pain with decreased range of motion, 8 months duration, seeking alternatives to shoulder surgery",
+            "history_present_illness": "50-year-old construction manager with progressive right shoulder pain over 8 months. Pain worse with overhead activities, night pain disrupting sleep. Failed conservative management including physical therapy, NSAIDs, and one cortisone injection. Seeking regenerative medicine alternatives to avoid shoulder surgery.",
+            "past_medical_history": ["Right shoulder impingement", "Mild hypertension"],
+            "medications": ["Lisinopril 10mg daily", "Ibuprofen PRN"],
+            "allergies": ["NKDA"],
+            "vital_signs": {
+                "temperature": "98.6",
+                "blood_pressure": "132/78",
+                "heart_rate": "68",
+                "respiratory_rate": "16",
+                "oxygen_saturation": "98",
+                "weight": "185",
+                "height": "5'10\""
+            },
+            "symptoms": ["right shoulder pain", "decreased range of motion", "night pain", "overhead activity limitation"],
+            "lab_results": {
+                "inflammatory_markers": {
+                    "CRP": "1.8 mg/L",
+                    "ESR": "12 mm/hr"
+                },
+                "complete_blood_count": {
+                    "WBC": "6.8 K/uL",
+                    "RBC": "4.7 M/uL",
+                    "platelets": "295 K/uL"
+                }
+            },
+            "imaging_data": [
+                {
+                    "type": "X-ray",
+                    "location": "right shoulder",
+                    "findings": "Mild subacromial spurring, no acute fractures",
+                    "date": "2024-01-20"
+                },
+                {
+                    "type": "MRI",
+                    "location": "right shoulder",
+                    "findings": "Partial thickness rotator cuff tear, subacromial impingement",
+                    "date": "2024-02-05"
+                }
+            ],
+            "genetic_data": {
+                "regenerative_markers": {
+                    "VEGF_polymorphism": "positive",
+                    "collagen_synthesis_genes": "normal"
+                }
+            }
+        }
+
+        success, response = self.run_test(
+            "Create Austin C Crowder Patient (Name Truncation Test)",
+            "POST",
+            "patients",
+            200,
+            data=austin_patient_data
+        )
+        
+        if success and 'patient_id' in response:
+            self.austin_c_crowder_id = response['patient_id']
+            patient_name = response.get('demographics', {}).get('name', 'Unknown')
+            print(f"   Created Austin C Crowder Patient ID: {self.austin_c_crowder_id}")
+            print(f"   Patient Name in Response: '{patient_name}'")
+            
+            # CRITICAL VALIDATION: Check for name truncation in API response
+            if patient_name == "Austin C Crowder":
+                print("   ✅ CRITICAL SUCCESS: Full name 'Austin C Crowder' preserved in API response")
+                return True
+            elif patient_name == "Austin C C":
+                print("   ❌ CRITICAL FAILURE: Name truncated to 'Austin C C' in API response")
+                return False
+            else:
+                print(f"   ⚠️  UNEXPECTED: Name returned as '{patient_name}' - needs investigation")
+                return False
+        return False
+
+    def test_get_austin_c_crowder_patient(self):
+        """Test retrieving Austin C Crowder patient data to validate name integrity"""
+        if not self.austin_c_crowder_id:
+            print("❌ No Austin C Crowder patient ID available for testing")
+            return False
+
+        success, response = self.run_test(
+            "Get Austin C Crowder Patient Details",
+            "GET",
+            f"patients/{self.austin_c_crowder_id}",
+            200
+        )
+        
+        if success:
+            patient_name = response.get('demographics', {}).get('name', 'Unknown')
+            patient_id = response.get('patient_id', 'Unknown')
+            
+            print(f"   Retrieved Patient Name: '{patient_name}'")
+            print(f"   Patient ID: {patient_id}")
+            print(f"   Chief Complaint: {response.get('chief_complaint', 'None')[:50]}...")
+            
+            # CRITICAL VALIDATION: Verify name integrity
+            if patient_name == "Austin C Crowder":
+                print("   ✅ CRITICAL SUCCESS: Austin C Crowder name integrity maintained")
+                return True
+            elif patient_name == "Austin C C":
+                print("   ❌ CRITICAL FAILURE: Name truncated to 'Austin C C' in patient retrieval")
+                return False
+            else:
+                print(f"   ⚠️  UNEXPECTED: Name retrieved as '{patient_name}' - needs investigation")
+                return False
+        return False
+
+    def test_analyze_austin_c_crowder_patient(self):
+        """Test AI analysis of Austin C Crowder patient data"""
+        if not self.austin_c_crowder_id:
+            print("❌ No Austin C Crowder patient ID available for analysis testing")
+            return False
+
+        print("   This may take 30-60 seconds for AI processing...")
+        success, response = self.run_test(
+            "AI Analysis - Austin C Crowder Patient",
+            "POST",
+            f"patients/{self.austin_c_crowder_id}/analyze",
+            200,
+            data={},
+            timeout=90
+        )
+        
+        if success:
+            diagnostic_results = response.get('diagnostic_results', [])
+            analysis_summary = response.get('analysis_summary', '')
+            
+            print(f"   Generated {len(diagnostic_results)} diagnostic results")
+            print(f"   Analysis Summary Length: {len(str(analysis_summary))} characters")
+            
+            # Check if Austin C Crowder name appears correctly in analysis
+            analysis_text = str(analysis_summary).lower()
+            if 'austin c crowder' in analysis_text:
+                print("   ✅ CRITICAL SUCCESS: Full name 'Austin C Crowder' found in analysis")
+            elif 'austin c c' in analysis_text:
+                print("   ❌ CRITICAL FAILURE: Truncated name 'Austin C C' found in analysis")
+                return False
+            else:
+                print("   ⚠️  Patient name not found in analysis text")
+            
+            if diagnostic_results:
+                top_result = diagnostic_results[0]
+                print(f"   Primary Diagnosis: {top_result.get('diagnosis', 'Unknown')}")
+                print(f"   Confidence Score: {top_result.get('confidence_score', 0):.2f}")
+                print(f"   Regenerative Targets: {len(top_result.get('regenerative_targets', []))}")
+                
+            return True
+        return False
+
+    def test_generate_protocol_austin_c_crowder(self):
+        """Test protocol generation for Austin C Crowder patient"""
+        if not self.austin_c_crowder_id:
+            print("❌ No Austin C Crowder patient ID available for protocol generation")
+            return False
+
+        protocol_data = {
+            "patient_id": self.austin_c_crowder_id,
+            "school_of_thought": "traditional_autologous"
+        }
+
+        print(f"   This may take 30-60 seconds for AI protocol generation...")
+        success, response = self.run_test(
+            "Generate Protocol - Austin C Crowder (Traditional Autologous)",
+            "POST",
+            "protocols/generate",
+            200,
+            data=protocol_data,
+            timeout=90
+        )
+        
+        if success:
+            protocol_id = response.get('protocol_id')
+            ai_reasoning = response.get('ai_reasoning', '')
+            
+            print(f"   Protocol ID: {protocol_id}")
+            print(f"   School: {response.get('school_of_thought', 'Unknown')}")
+            print(f"   Confidence Score: {response.get('confidence_score', 0):.2f}")
+            print(f"   Protocol Steps: {len(response.get('protocol_steps', []))}")
+            print(f"   AI Reasoning Length: {len(str(ai_reasoning))} characters")
+            
+            # CRITICAL VALIDATION: Check for name integrity in protocol
+            reasoning_text = str(ai_reasoning).lower()
+            if 'austin c crowder' in reasoning_text:
+                print("   ✅ CRITICAL SUCCESS: Full name 'Austin C Crowder' found in protocol reasoning")
+            elif 'austin c c' in reasoning_text:
+                print("   ❌ CRITICAL FAILURE: Truncated name 'Austin C C' found in protocol reasoning")
+                return False
+            else:
+                print("   ⚠️  Patient name not found in protocol reasoning")
+            
+            # Store protocol ID for potential cleanup
+            if not self.protocol_id:
+                self.protocol_id = protocol_id
+                
+            return True
+        return False
+
+    def test_list_patients_austin_c_crowder_validation(self):
+        """Test listing patients and validate Austin C Crowder name appears correctly"""
+        success, response = self.run_test(
+            "List Patients - Austin C Crowder Name Validation",
+            "GET",
+            "patients",
+            200
+        )
+        
+        if success:
+            patients = response if isinstance(response, list) else []
+            patient_count = len(patients)
+            print(f"   Found {patient_count} patients")
+            
+            # Look for Austin C Crowder in patient list
+            austin_found = False
+            austin_name_in_list = None
+            
+            for patient in patients:
+                patient_name = patient.get('demographics', {}).get('name', '')
+                if 'austin' in patient_name.lower() and 'crowder' in patient_name.lower():
+                    austin_found = True
+                    austin_name_in_list = patient_name
+                    print(f"   Found Austin C Crowder patient: '{patient_name}'")
+                    break
+                elif 'austin c c' in patient_name.lower():
+                    austin_found = True
+                    austin_name_in_list = patient_name
+                    print(f"   ❌ CRITICAL FAILURE: Found truncated name: '{patient_name}'")
+                    return False
+            
+            if austin_found:
+                if austin_name_in_list == "Austin C Crowder":
+                    print("   ✅ CRITICAL SUCCESS: Austin C Crowder name correct in patient list")
+                    return True
+                else:
+                    print(f"   ⚠️  Austin found but name is: '{austin_name_in_list}'")
+                    return False
+            else:
+                print("   ⚠️  Austin C Crowder patient not found in list")
+                return True  # Not finding is not a failure for this test
+        return False
         """Test comprehensive patient creation with regenerative medicine data"""
         patient_data = {
             "demographics": {
