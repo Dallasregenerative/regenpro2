@@ -5305,18 +5305,7 @@ async def get_performance_metrics():
         }
     }
 
-@api_router.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "timestamp": datetime.utcnow(),
-        "version": "2.0.0",
-        "services": {
-            "database": "connected",
-            "ai_engine": "ready" if (EMERGENT_LLM_KEY or OPENAI_API_KEY) else "not_configured",
-            "knowledge_base": "loaded"
-        }
-    }
+
 
 @api_router.post("/patients", response_model=PatientData)
 async def create_patient(
