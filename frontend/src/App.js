@@ -1059,6 +1059,87 @@ function App() {
         </div>
       </header>
 
+      {/* Onboarding Welcome Modal */}
+      {showOnboarding && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[80] p-4">
+          <div className="bg-white rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="text-center mb-6">
+              <div className="text-4xl mb-4">🧬</div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-2">Welcome to RegenPro.ai</h2>
+              <p className="text-xl text-gray-600">The Ultimate Regenerative Medicine Platform</p>
+            </div>
+            
+            <div className="space-y-6 mb-8">
+              <div className="flex items-start gap-4">
+                <div className="bg-blue-100 p-3 rounded-full">
+                  <Users className="h-6 w-6 text-blue-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">1. Create & Select Patients</h3>
+                  <p className="text-gray-600">Start by creating patient profiles or selecting existing ones from your Patient Records.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="bg-green-100 p-3 rounded-full">
+                  <Brain className="h-6 w-6 text-green-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">2. AI Analysis</h3>
+                  <p className="text-gray-600">Upload medical files and get comprehensive AI analysis with differential diagnosis and regenerative assessments.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="bg-purple-100 p-3 rounded-full">
+                  <Sparkles className="h-6 w-6 text-purple-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">3. Generate Protocols</h3>
+                  <p className="text-gray-600">Choose from 5 Schools of Thought to generate evidence-based treatment protocols with costs and timelines.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="bg-orange-100 p-3 rounded-full">
+                  <Download className="h-6 w-6 text-orange-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">4. Export & Share</h3>
+                  <p className="text-gray-600">Export professional PDF reports or text summaries for patient records and clinical documentation.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="bg-blue-50 p-4 rounded-lg mb-6">
+              <p className="text-sm text-blue-800">
+                <strong>💡 Pro Tip:</strong> Start with the Patient Records tab to select an existing patient, then navigate to AI Analysis to see comprehensive medical insights!
+              </p>
+            </div>
+            
+            <div className="flex gap-3 justify-center">
+              <Button
+                onClick={() => {
+                  setShowOnboarding(false);
+                  setActiveTab("patient-records");
+                }}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3"
+              >
+                <Users className="h-4 w-4 mr-2" />
+                Get Started with Patients
+              </Button>
+              <Button
+                onClick={() => setShowOnboarding(false)}
+                variant="outline"
+                className="px-6 py-3"
+              >
+                Skip & Explore
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-6 py-8">
         {/* Header with Logo and Dropdown Menu */}
