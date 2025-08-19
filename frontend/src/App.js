@@ -995,7 +995,6 @@ function App() {
         patient_id: patientId,
         school_of_thought: schoolOfThought
       }, {
-        ,
         timeout: 90000 // 90 second timeout for comprehensive protocols
       });
       
