@@ -490,7 +490,7 @@ function App() {
 
   const loadPatients = async () => {
     try {
-      const response = await axios.get(`${API}/patients`, {
+      const response = await axios.get(`${API}/patients?limit=200`, {
         headers: { Authorization: `Bearer demo-token` }
       });
       
