@@ -519,7 +519,7 @@ function App() {
   const loadAdvancedSystemStatus = async () => {
     try {
       const response = await axios.get(`${API}/advanced/system-status`, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setAdvancedSystemStatus(response.data);
     } catch (error) {
@@ -530,7 +530,7 @@ function App() {
   const loadLiteratureUpdates = async () => {
     try {
       const response = await axios.get(`${API}/literature/latest-updates`, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setLiteratureUpdates(response.data);
     } catch (error) {
@@ -581,7 +581,7 @@ function App() {
   const loadPatientFiles = async (patientId) => {
     try {
       const response = await axios.get(`${API}/files/patient/${patientId}`, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setUploadedFiles(response.data.uploaded_files || []);
     } catch (error) {
@@ -592,7 +592,7 @@ function App() {
   const loadComprehensiveAnalysis = async (patientId) => {
     try {
       const response = await axios.get(`${API}/files/comprehensive-analysis/${patientId}`, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setComprehensiveAnalysis(response.data.comprehensive_analysis);
     } catch (error) {
@@ -608,7 +608,7 @@ function App() {
         patient_id: patientId,
         school_of_thought: school
       }, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       
       setGeneratedProtocol(response.data.protocol);
@@ -626,7 +626,7 @@ function App() {
   const loadFederatedLearningStatus = async () => {
     try {
       const response = await axios.get(`${API}/federated/global-model-status`, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setFederatedLearningStatus(response.data);
     } catch (error) {
@@ -643,7 +643,7 @@ function App() {
         patient_id: patientId,
         therapy_plan: therapyPlan
       }, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setOutcomePrediction(response.data);
     } catch (error) {
@@ -669,7 +669,7 @@ function App() {
     
     try {
       const response = await axios.post(`${API}/patients`, patientForm, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setSelectedPatient(response.data);
       setActiveTab("patient-analysis");
@@ -689,7 +689,7 @@ function App() {
     
     try {
       const response = await axios.post(`${API}/patients/${patientId}/analyze`, {}, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setPatientAnalysis(response.data);
     } catch (error) {
@@ -719,7 +719,7 @@ function App() {
         patient_id: patientId,
         school_of_thought: schoolOfThought
       }, {
-        headers: { Authorization: `Bearer demo-token` },
+        ,
         timeout: 60000 // 60 second timeout
       });
       
@@ -930,7 +930,7 @@ function App() {
         include_files: true,
         generate_protocol: false
       }, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setPatientAnalysis(analysisResponse.data);
       console.log("✅ Patient analysis completed");
@@ -945,7 +945,7 @@ function App() {
         include_confidence_intervals: true,
         max_diagnoses: 5
       }, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setAiDifferentialDiagnosis(diagnosisResponse.data);
       console.log("✅ Differential diagnosis completed");
@@ -960,7 +960,7 @@ function App() {
         analysis_type: "comprehensive",
         explanation_depth: "detailed"
       }, {
-        headers: { Authorization: `Bearer demo-token` }
+        
       });
       setExplainableAiResults(explainableResponse.data);
       console.log("✅ Explainable AI completed");
@@ -997,7 +997,7 @@ function App() {
         patient_id: patientId,
         school_of_thought: schoolOfThought
       }, {
-        headers: { Authorization: `Bearer demo-token` },
+        ,
         timeout: 90000 // 90 second timeout for comprehensive protocols
       });
       
