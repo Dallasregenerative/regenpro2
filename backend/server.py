@@ -337,7 +337,7 @@ class Practitioner(BaseModel):
 
 class PatientData(BaseModel):
     patient_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    practitioner_id: str
+    practitioner_id: Optional[str] = None  # Make optional for authentication-free access
     demographics: Dict[str, Any]
     chief_complaint: str
     history_present_illness: str
