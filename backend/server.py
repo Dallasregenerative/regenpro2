@@ -5712,17 +5712,10 @@ async def list_patients(limit: int = 200):
     return [PatientData(**patient) for patient in patients]
 
 @api_router.get("/patients/{patient_id}", response_model=PatientData)
-async def get_patient(
-    patient_id: str,
-    practitioner: Practitioner = Depends(get_current_practitioner)
-):
-    """Get detailed patient information"""
+async def get_patient(patient_id: str):
+    """Get specific patient - no authentication required"""
     
-    patient = await db.patients.find_one({
-        "patient_id": patient_id,
-        "practitioner_id": practitioner.id
-    })
-    
+    patient = await db.patients.find_one({"patient_id": patient_id})
     if not patient:
         raise HTTPException(status_code=404, detail="Patient not found")
     
