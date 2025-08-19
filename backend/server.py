@@ -5704,15 +5704,10 @@ async def create_patient(
     return patient
 
 @api_router.get("/patients", response_model=List[PatientData])
-async def list_patients(
-    limit: int = 50,
-    practitioner: Practitioner = Depends(get_current_practitioner)
-):
-    """List patients for current practitioner"""
+async def list_patients(limit: int = 200):
+    """List all patients - no authentication required"""
     
-    patients = await db.patients.find(
-        {"practitioner_id": practitioner.id}
-    ).sort("created_at", -1).to_list(limit)
+    patients = await db.patients.find().sort("created_at", -1).to_list(limit)
     
     return [PatientData(**patient) for patient in patients]
 
