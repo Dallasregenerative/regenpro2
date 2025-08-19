@@ -509,9 +509,7 @@ function App() {
 
   const loadDashboardData = async () => {
     try {
-      const response = await axios.get(`${API}/analytics/dashboard`, {
-        headers: { Authorization: `Bearer demo-token` }
-      });
+      const response = await axios.get(`${API}/analytics/dashboard`);
       setDashboardData(response.data);
     } catch (error) {
       console.error("Failed to load dashboard data:", error);
