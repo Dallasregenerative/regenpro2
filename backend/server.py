@@ -367,7 +367,7 @@ class DiagnosticResult(BaseModel):
     diagnosis: str
     confidence_score: float
     reasoning: str
-    supporting_evidence: List[str]
+    supporting_evidence: List[str] = []  # Make optional with default empty list
     recommended_tests: List[str] = []
     mechanisms_involved: List[str] = []
     regenerative_targets: List[str] = []
