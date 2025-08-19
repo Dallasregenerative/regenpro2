@@ -490,9 +490,7 @@ function App() {
 
   const loadPatients = async () => {
     try {
-      const response = await axios.get(`${API}/patients?limit=200`, {
-        headers: { Authorization: `Bearer demo-token` }
-      });
+      const response = await axios.get(`${API}/patients?limit=200`);
       
       // Deduplicate patients by patient_id to fix React key duplication issue
       const uniquePatients = response.data.reduce((acc, patient) => {
