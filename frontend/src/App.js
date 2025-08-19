@@ -406,7 +406,7 @@ function App() {
   const [aiAnalysisLoading, setAiAnalysisLoading] = useState(false);
   const [protocolGenerationLoading, setProtocolGenerationLoading] = useState(false);
   const [protocolError, setProtocolError] = useState(null);
-  const [showOnboarding, setShowOnboarding] = useState(true); // Re-enabled after bug fix
+  const [showOnboarding, setShowOnboarding] = useState(false); // Disabled for commercial testing
   const [generationProgress, setGenerationProgress] = useState(0);
   const [showHelp, setShowHelp] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
