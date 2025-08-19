@@ -556,7 +556,7 @@ function App() {
         const response = await axios.post(`${API}/files/upload`, formData, {
           headers: {
             'Content-Type': 'multipart/form-data',
-            Authorization: `Bearer demo-token`
+            
           }
         });
 
