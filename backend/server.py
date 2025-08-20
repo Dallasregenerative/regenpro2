@@ -5966,79 +5966,31 @@ async def analyze_patient(
 async def generate_protocol(request_data: Dict[str, Any]):
     """Generate comprehensive regenerative medicine protocol - no authentication required"""
     
-    patient_id = request_data.get("patient_id")
-    school = SchoolOfThought(request_data.get("school_of_thought", "ai_optimized"))
-    
-    # Create cache key without practitioner ID
-    cache_key = f"protocol_{patient_id}_{school.value}"
-    
-    # Check cache first
-    cached_protocol = protocol_cache.get(cache_key)
-    if cached_protocol:
-        logging.info(f"Returning cached protocol for patient {patient_id}, school {school.value}")
-        return cached_protocol
-    
-    # Get patient data with caching (no practitioner filtering)
-    patient_cache_key = f"patient_{patient_id}"
-    patient_data = patient_cache.get(patient_cache_key)
-    
-    if not patient_data:
-        patient_record = await resilient_db.find_patient(patient_id)
+    try:
+        # Extract request data
+        patient_id = request_data.get("patient_id")
+        school_type = request_data.get("school_of_thought", "traditional_autologous")
         
-        if not patient_record:
+        if not patient_id:
+            raise HTTPException(status_code=400, detail="Patient ID is required")
+        
+        # Get patient data
+        patient = await db.patients.find_one({"patient_id": patient_id})
+        if not patient:
             raise HTTPException(status_code=404, detail="Patient not found")
         
-        patient_data = PatientData(**patient_record)
-        patient_cache.set(patient_cache_key, patient_data)
-    
-    # Get or generate diagnoses with retry logic
-    analysis = await resilient_db.find_analysis(patient_id)
-    
-    if not analysis:
-        # Generate fresh analysis
-        diagnostic_results = await regen_ai.analyze_patient_data(patient_data)
-    else:
-        diagnostic_results = [DiagnosticResult(**result) for result in analysis["analysis_results"]]
-    
-    # Generate comprehensive protocol with timeout protection
-    try:
-        # Set a reasonable timeout for protocol generation
-        import asyncio
+        patient_data = PatientData(**patient)
         
-        async def generate_with_timeout():
-            return await regen_ai.generate_comprehensive_protocol(
-                patient_data, school, include_evidence=True
-            )
+        # Create immediate fallback protocol (no AI delays)
+        protocol = await create_immediate_protocol_response(patient_data, school_type)
         
-        # 30-second timeout for protocol generation
-        protocol = await asyncio.wait_for(generate_with_timeout(), timeout=30.0)
+        return protocol
         
-    except asyncio.TimeoutError:
-        logging.warning(f"⏰ Protocol generation timed out for patient {patient_data.patient_id}, using enhanced fallback")
-        protocol = await create_enhanced_fallback_protocol(patient_data, school)
-        
+    except HTTPException:
+        raise
     except Exception as e:
-        logging.error(f"❌ Protocol generation failed: {str(e)}, using enhanced fallback")
-        protocol = await create_enhanced_fallback_protocol(patient_data, school)
-    
-    # Cache the generated protocol
-    protocol_cache.set(cache_key, protocol)
-    
-    # Store protocol in database with retry logic
-    await resilient_db.insert_protocol(protocol.dict())
-    
-    # Audit log without practitioner ID
-    await resilient_db.audit_log({
-        "timestamp": datetime.utcnow(),
-        "practitioner_id": None,  # No authentication required
-        "action": "protocol_generated",
-        "patient_id": patient_id,
-        "protocol_id": protocol.protocol_id,
-        "school_of_thought": school.value
-    })
-    
-    logging.info(f"Generated and cached new protocol for patient {patient_id}, school {school.value}")
-    return protocol
+        logging.error(f"❌ Protocol generation error: {str(e)}")
+        raise HTTPException(status_code=500, detail="Protocol generation failed")
 
 @api_router.get("/protocols/international-search")
 async def search_international_protocols(
