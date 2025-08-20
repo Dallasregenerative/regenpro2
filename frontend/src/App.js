@@ -1307,8 +1307,9 @@ function App() {
             </div>
           </div>
           
-          {/* Reliable Navigation System */}
+          {/* Reliable Navigation System - Fixed z-index issues */}
           <div className="relative">
+            <div className="relative z-[100]">
             {/* Always-visible navigation dropdown for all tabs */}
             <div className="flex items-center gap-2">
               
