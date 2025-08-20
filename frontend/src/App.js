@@ -991,7 +991,7 @@ function App() {
         });
       }, 1500);
 
-      const response = await axios.post(`${API}/protocols/generate-comprehensive`, {
+      const response = await axios.post(`${API}/protocols/generate`, {
         patient_id: patientId,
         school_of_thought: schoolOfThought
       }, {
