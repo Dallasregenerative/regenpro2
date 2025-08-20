@@ -1352,11 +1352,11 @@ function App() {
                   <ChevronDown className="h-4 w-4" />
                 </Button>
 
-                {/* Enhanced Navigation Menu with better z-index management */}
+                {/* Enhanced Navigation Menu with maximum z-index for visibility */}
                 <div 
                   id="nav-menu"
-                  className="absolute top-full right-0 mt-1 w-[200px] bg-white border border-gray-200 rounded-md shadow-lg z-[90] hidden"
-                  style={{ display: 'none' }}
+                  className="absolute top-full right-0 mt-1 w-[200px] bg-white border border-gray-200 rounded-md shadow-xl z-[9999] hidden"
+                  style={{ display: 'none', position: 'absolute', zIndex: 9999 }}
                 >
                   <div className="py-1">
                     <button 
