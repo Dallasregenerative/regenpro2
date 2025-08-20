@@ -15893,3 +15893,27 @@ if __name__ == "__main__":
         sys.exit(0)  # Success
     else:
         sys.exit(1)  # Failure
+
+if __name__ == "__main__":
+    print("🚨 CRITICAL TESTING: Protocol Generation Timeout Fix and Enhanced Fallback")
+    print("=" * 80)
+    
+    # Initialize tester with production URL
+    tester = RegenMedAIProTester()
+    
+    # Run focused timeout fix tests
+    success = tester.run_timeout_fix_tests()
+    
+    if success:
+        print("\n🎉 TIMEOUT FIX VALIDATION: SUCCESS")
+        print("✅ Protocol generation timeout protection is working correctly")
+        print("✅ Enhanced fallback protocols are functional")
+        print("✅ Production-blocking issue has been resolved")
+        print("✅ System ready for commercial deployment")
+        sys.exit(0)
+    else:
+        print("\n❌ TIMEOUT FIX VALIDATION: NEEDS IMPROVEMENT")
+        print("❌ Some critical tests failed")
+        print("❌ Further investigation and fixes required")
+        print("❌ Not ready for production deployment")
+        sys.exit(1)
