@@ -3000,10 +3000,9 @@ async def get_comprehensive_patient_analysis(
 @api_router.post("/protocols/generate-from-files")
 async def generate_protocol_from_files(
     patient_id: str,
-    school_of_thought: str = "ai_optimized",
-    practitioner: Practitioner = Depends(get_current_practitioner)
+    school_of_thought: str = "ai_optimized"
 ):
-    """Generate protocol using comprehensive file analysis"""
+    """Generate protocol using comprehensive file analysis - no authentication required"""
     
     if not file_processor:
         raise HTTPException(status_code=503, detail="File processing service unavailable")
@@ -3040,7 +3039,7 @@ async def generate_protocol_from_files(
         # Audit log
         await db.audit_log.insert_one({
             "timestamp": datetime.utcnow(),
-            "practitioner_id": practitioner.id,
+            "practitioner_id": None,  # No authentication required
             "action": "file_based_protocol_generated",
             "patient_id": patient_id,
             "protocol_id": enhanced_protocol.protocol_id,
