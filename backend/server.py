@@ -5934,10 +5934,26 @@ async def generate_protocol(request_data: Dict[str, Any]):
     else:
         diagnostic_results = [DiagnosticResult(**result) for result in analysis["analysis_results"]]
     
-    # Generate comprehensive protocol
-    protocol = await regen_ai.generate_comprehensive_protocol(
-        patient_data, school, include_evidence=True
-    )
+    # Generate comprehensive protocol with timeout protection
+    try:
+        # Set a reasonable timeout for protocol generation
+        import asyncio
+        
+        async def generate_with_timeout():
+            return await regen_ai.generate_comprehensive_protocol(
+                patient_data, school, include_evidence=True
+            )
+        
+        # 30-second timeout for protocol generation
+        protocol = await asyncio.wait_for(generate_with_timeout(), timeout=30.0)
+        
+    except asyncio.TimeoutError:
+        logging.warning(f"⏰ Protocol generation timed out for patient {patient_data.patient_id}, using enhanced fallback")
+        protocol = await create_enhanced_fallback_protocol(patient_data, school)
+        
+    except Exception as e:
+        logging.error(f"❌ Protocol generation failed: {str(e)}, using enhanced fallback")
+        protocol = await create_enhanced_fallback_protocol(patient_data, school)
     
     # Cache the generated protocol
     protocol_cache.set(cache_key, protocol)
