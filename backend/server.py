@@ -6866,10 +6866,9 @@ async def perform_diagnostic_comparative_analysis(
 
 @api_router.post("/ai/enhanced-explanation")
 async def generate_enhanced_ai_explanation(
-    explanation_request: Dict[str, Any],
-    practitioner: Practitioner = Depends(get_current_practitioner)
+    explanation_request: Dict[str, Any]
 ):
-    """Generate enhanced AI explanation with advanced SHAP/LIME breakdowns"""
+    """Generate enhanced AI explanation with advanced SHAP/LIME breakdowns - no authentication required"""
     
     try:
         # Initialize Enhanced Explainable AI
@@ -6896,10 +6895,10 @@ async def generate_enhanced_ai_explanation(
                 upsert=True
             )
         
-        # Audit log
+        # Audit log - no authentication required
         await db.audit_log.insert_one({
             "timestamp": datetime.utcnow(),
-            "practitioner_id": practitioner.id,
+            "practitioner_id": "anonymous",  # No authentication required
             "action": "enhanced_explanation_generated",
             "patient_id": patient_data.get("patient_id"),
             "explanation_id": explanation_result.get("enhanced_explanation", {}).get("explanation_id"),
