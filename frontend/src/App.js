@@ -1296,7 +1296,7 @@ function App() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-6 py-8">
         {/* Header with Logo and Dropdown Menu */}
-        <header className="flex items-center justify-between bg-white/90 backdrop-blur-sm shadow-sm rounded-xl p-4 mb-6">
+        <header className="relative flex items-center justify-between bg-white/90 backdrop-blur-sm shadow-sm rounded-xl p-4 mb-6 z-50">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-lg flex items-center justify-center">
               <Dna className="h-6 w-6 text-white" />
