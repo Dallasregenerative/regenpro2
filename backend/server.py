@@ -5795,17 +5795,14 @@ async def analyze_patient(
     }
 
 @api_router.post("/protocols/generate")
-async def generate_protocol(
-    request_data: Dict[str, Any],
-    practitioner: Practitioner = Depends(get_current_practitioner)
-):
-    """Generate comprehensive regenerative medicine protocol with caching"""
+async def generate_protocol(request_data: Dict[str, Any]):
+    """Generate comprehensive regenerative medicine protocol - no authentication required"""
     
     patient_id = request_data.get("patient_id")
     school = SchoolOfThought(request_data.get("school_of_thought", "ai_optimized"))
     
-    # Create cache key
-    cache_key = f"protocol_{patient_id}_{school.value}_{practitioner.id}"
+    # Create cache key without practitioner ID
+    cache_key = f"protocol_{patient_id}_{school.value}"
     
     # Check cache first
     cached_protocol = protocol_cache.get(cache_key)
@@ -5813,12 +5810,12 @@ async def generate_protocol(
         logging.info(f"Returning cached protocol for patient {patient_id}, school {school.value}")
         return cached_protocol
     
-    # Get patient data with caching
-    patient_cache_key = f"patient_{patient_id}_{practitioner.id}"
+    # Get patient data with caching (no practitioner filtering)
+    patient_cache_key = f"patient_{patient_id}"
     patient_data = patient_cache.get(patient_cache_key)
     
     if not patient_data:
-        patient_record = await resilient_db.find_patient(patient_id, practitioner.id)
+        patient_record = await resilient_db.find_patient(patient_id)
         
         if not patient_record:
             raise HTTPException(status_code=404, detail="Patient not found")
@@ -5846,10 +5843,10 @@ async def generate_protocol(
     # Store protocol in database with retry logic
     await resilient_db.insert_protocol(protocol.dict())
     
-    # Audit log with retry logic
+    # Audit log without practitioner ID
     await resilient_db.audit_log({
         "timestamp": datetime.utcnow(),
-        "practitioner_id": practitioner.id,
+        "practitioner_id": None,  # No authentication required
         "action": "protocol_generated",
         "patient_id": patient_id,
         "protocol_id": protocol.protocol_id,
