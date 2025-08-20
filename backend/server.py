@@ -6540,10 +6540,9 @@ async def get_clinical_intelligence_status(
 
 @api_router.post("/diagnosis/comprehensive-differential")
 async def perform_comprehensive_differential_diagnosis(
-    diagnosis_request: Dict[str, Any],
-    practitioner: Practitioner = Depends(get_current_practitioner)
+    diagnosis_request: Dict[str, Any]
 ):
-    """Perform comprehensive differential diagnosis with multi-modal AI analysis"""
+    """Perform comprehensive differential diagnosis with multi-modal AI analysis - no authentication required"""
     
     try:
         # Initialize Advanced Differential Diagnosis Engine
@@ -6580,10 +6579,10 @@ async def perform_comprehensive_differential_diagnosis(
                 upsert=True
             )
         
-        # Audit log
+        # Audit log - no authentication required
         await db.audit_log.insert_one({
             "timestamp": datetime.utcnow(),
-            "practitioner_id": practitioner.id,
+            "practitioner_id": "anonymous",
             "action": "comprehensive_differential_diagnosis",
             "patient_id": patient_data.get("patient_id"),
             "diagnosis_id": diagnosis_result.get("comprehensive_diagnosis", {}).get("diagnosis_id"),
