@@ -1496,6 +1496,7 @@ function App() {
               </div>
             </div>
           </div>
+        </div>
         </header>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full">
