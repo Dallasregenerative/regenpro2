@@ -490,7 +490,12 @@ function App() {
 
   const loadPatients = async () => {
     try {
+      console.log(`🔍 Loading patients from: ${API}/patients?limit=200`);
+      console.log(`🔍 Backend URL: ${BACKEND_URL}`);
+      
       const response = await axios.get(`${API}/patients?limit=200`);
+      console.log(`🔍 API Response status: ${response.status}`);
+      console.log(`🔍 API Response data length: ${response.data?.length || 0}`);
       
       // Deduplicate patients by patient_id to fix React key duplication issue
       const uniquePatients = response.data.reduce((acc, patient) => {
@@ -502,8 +507,10 @@ function App() {
       
       setPatients(uniquePatients);
       console.log(`✅ Loaded ${uniquePatients.length} unique patients (deduplicated from ${response.data.length})`);
+      console.log(`🔍 First patient name: ${uniquePatients[0]?.demographics?.name || 'No patients'}`);
     } catch (error) {
-      console.error("Failed to load patients:", error);
+      console.error("❌ Failed to load patients:", error);
+      console.error("❌ Error details:", error.response?.status, error.response?.data);
     }
   };
 
