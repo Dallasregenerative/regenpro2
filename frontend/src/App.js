@@ -493,9 +493,21 @@ function App() {
       console.log(`🔍 Loading patients from: ${API}/patients?limit=200`);
       console.log(`🔍 Backend URL: ${BACKEND_URL}`);
       
-      const response = await axios.get(`${API}/patients?limit=200`);
+      const response = await axios.get(`${API}/patients?limit=200`, {
+        timeout: 30000, // 30 second timeout
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      });
+      
       console.log(`🔍 API Response status: ${response.status}`);
       console.log(`🔍 API Response data length: ${response.data?.length || 0}`);
+      console.log(`🔍 API Response data type: ${typeof response.data}`);
+      
+      if (!response.data || !Array.isArray(response.data)) {
+        console.error("❌ Invalid response data format:", response.data);
+        return;
+      }
       
       // Deduplicate patients by patient_id to fix React key duplication issue
       const uniquePatients = response.data.reduce((acc, patient) => {
@@ -506,11 +518,18 @@ function App() {
       }, []);
       
       setPatients(uniquePatients);
-      console.log(`✅ Loaded ${uniquePatients.length} unique patients (deduplicated from ${response.data.length})`);
+      console.log(`✅ SUCCESS: Loaded ${uniquePatients.length} unique patients (deduplicated from ${response.data.length})`);
       console.log(`🔍 First patient name: ${uniquePatients[0]?.demographics?.name || 'No patients'}`);
+      
     } catch (error) {
-      console.error("❌ Failed to load patients:", error);
-      console.error("❌ Error details:", error.response?.status, error.response?.data);
+      console.error("❌ FAILED to load patients:", error.message);
+      console.error("❌ Error code:", error.code);
+      console.error("❌ Response status:", error.response?.status);
+      console.error("❌ Response data:", error.response?.data);
+      console.error("❌ Full error:", error);
+      
+      // Set empty array to show the error state
+      setPatients([]);
     }
   };
 
