@@ -953,8 +953,8 @@ function App() {
         analysis_type: "comprehensive",
         include_files: true,
         generate_protocol: false
-      }, {
-        
+      }, { 
+        headers: { Authorization: `Bearer demo-token` }
       });
       setPatientAnalysis(analysisResponse.data);
       console.log("✅ Patient analysis completed");
