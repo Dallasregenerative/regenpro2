@@ -713,8 +713,8 @@ function App() {
     setPatientAnalysis(null);
     
     try {
-      const response = await axios.post(`${API}/patients/${patientId}/analyze`, {}, {
-        
+      const response = await axios.post(`${API}/patients/${patientId}/analyze`, {}, { 
+        headers: { Authorization: `Bearer demo-token` }
       });
       setPatientAnalysis(response.data);
     } catch (error) {
