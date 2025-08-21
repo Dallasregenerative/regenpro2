@@ -744,7 +744,8 @@ function App() {
         patient_id: patientId,
         school_of_thought: schoolOfThought
       }, {
-        timeout: 60000 // 60 second timeout
+        timeout: 60000, // 60 second timeout
+        headers: { Authorization: `Bearer demo-token` }
       });
       
       clearInterval(progressInterval);
